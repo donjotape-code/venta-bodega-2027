@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venta de Bodega 2027 — Catálogo de Videojuegos</title>
+
+    <!-- Tipografía Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Animaciones suaves de entrada */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        /* Transiciones para overlays y modales */
+        .overlay-fade {
+            transition: opacity 0.22s ease;
+        }
+
+        .sheet-slide {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .modal-scale {
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Animación breve del badge del carrito */
+        @keyframes cartPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.32); }
+            100% { transform: scale(1); }
+        }
+
+        .cart-pop {
+            animation: cartPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Interacción táctil de tarjetas de consola */
+        .console-card {
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+        }
+
+        .console-card:active {
+            transform: scale(0.985);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white text-[#111827] selection:bg-neutral-900 selection:text-white">
+
+    <!-- ========================================================= -->
+    <!-- TOAST FLOTANTE (AVISOS NO INTRUSIVOS)                     -->
+    <!-- ========================================================= -->
+    <div id="toast-container" class="pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[80] w-full max-w-md px-5 flex justify-center">
+        <div id="toast-box" class="hidden items-center gap-2 rounded-full bg-[#111827] text-white px-4 py-2.5 text-xs font-bold shadow-xl transition-all duration-200 opacity-0 -translate-y-2">
+            <span id="toast-dot" class="h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span id="toast-message">Agregado al carrito</span>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VISTA 1: INDEX PRINCIPAL                                  -->
+    <!-- ========================================================= -->
+    <div id="view-index" class="max-w-md mx-auto px-5 py-7">
+
+        <!-- 1. Barra superior: ¿Cómo funciona? a la izquierda + Carrito a la derecha -->
+        <nav class="flex items-center justify-between gap-3 mb-7 animate-fade-up">
+            <button
+                id="open-info-btn"
+                type="button"
+                class="inline-flex items-center gap-1.5 rounded-full bg-neutral-100 hover:bg-neutral-200 active:scale-95 px-3.5 py-2 text-xs font-semibold text-neutral-700 transition-all cursor-pointer"
+            >
+                <svg class="w-4 h-4 text-neutral-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>¿Cómo funciona?</span>
+            </button>
+
+            <button
+                id="home-cart-btn"
+                type="button"
+                aria-label="Abrir carrito de reserva"
+                class="relative inline-flex items-center gap-2 rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-95 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all cursor-pointer"
+            >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span>Carrito</span>
+                <span id="home-cart-badge" class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#E60012] px-1.5 text-[11px] font-extrabold text-white tabular-nums">0</span>
+            </button>
+        </nav>
+
+        <!-- 2. Cabecera principal -->
+        <header class="mb-7 animate-fade-up" style="animation-delay: 50ms;">
+            <h1 class="text-[32px] sm:text-4xl font-extrabold tracking-tight text-[#111827] leading-[1.1]">
+                Venta de Bodega 2027
+            </h1>
+            <p class="mt-2.5 text-[15px] leading-relaxed text-[#4B5563] font-medium">
+                Elige tus juegos en el catálogo, resérvalos por WhatsApp y coordinamos la venta.
+            </p>
+            <p class="mt-1.5 text-[13px] leading-relaxed text-[#6B7280] font-normal">
+                Son más de 120 juegos; nuevos y usados en perfecto estado.
+            </p>
+        </header>
+
+        <!-- 3. Lista de tarjetas de consolas -->
+        <main id="console-list" class="space-y-4" aria-label="Consolas disponibles"></main>
+
+        <!-- 4. Pie discreto con indicador de sincronización -->
+        <footer class="mt-8 pb-4 text-center space-y-1">
+            <p class="text-[11px] font-medium text-neutral-400">
+                Catálogo personal para amigos y conocidos · Precios en CLP
+            </p>
+            <p id="sync-status-label" class="text-[10px] font-medium text-neutral-400">
+                Sincronizando catálogo...
+            </p>
+        </footer>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VISTA 2: CATÁLOGO DINÁMICO (SWITCH, PS4, PS3 Y WII U)     -->
+    <!-- ========================================================= -->
+    <div id="view-catalog" class="hidden max-w-md mx-auto px-5 pt-5 pb-28">
+
+        <!-- Buscador rápido y filtros -->
+        <section class="mb-5 space-y-3 animate-fade-up" style="animation-delay: 60ms;">
+            <div class="relative">
+                <svg class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+                </svg>
+                <input
+                    id="catalog-search-input"
+                    type="text"
+                    placeholder="Buscar juego..."
+                    class="w-full rounded-2xl border border-neutral-200 bg-neutral-50 pl-10 pr-4 py-2.5 text-sm font-medium text-[#111827] placeholder:text-neutral-400 focus:bg-white focus:border-[#111827] focus:outline-none focus:ring-2 focus:ring-neutral-900/10 transition-all"
+                />
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto pb-0.5">
+                <button type="button" data-filter="Todos" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer bg-[#111827] text-white">
+                    <span id="filter-all-label">Todos</span>
+                </button>
+                <button type="button" data-filter="Disponibles" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer bg-neutral-100 text-neutral-700 hover:bg-neutral-200">
+                    Disponibles
+                </button>
+                <button type="button" data-filter="MenorPrecio" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer bg-neutral-100 text-neutral-700 hover:bg-neutral-200">
+                    Menor precio
+                </button>
+                <button type="button" data-filter="Popular" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer bg-neutral-100 text-neutral-700 hover:bg-neutral-200">
+                    Más popular
+                </button>
+                <button type="button" data-filter="Sellado" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer bg-neutral-100 text-neutral-700 hover:bg-neutral-200">
+                    Juegos nuevos
+                </button>
+                <button type="button" data-filter="Abierto" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer bg-neutral-100 text-neutral-700 hover:bg-neutral-200">
+                    Juegos usados
+                </button>
+            </div>
+        </section>
+
+        <!-- Lista de juegos de la consola seleccionada -->
+        <section id="catalog-games-list" class="space-y-3.5" aria-label="Listado de juegos"></section>
+
+        <!-- Estado vacío cuando la búsqueda o filtro no coincide -->
+        <div id="catalog-empty-state" class="hidden rounded-2xl border border-dashed border-neutral-200 bg-neutral-50 p-8 text-center">
+            <p class="text-sm font-bold text-[#111827]">No encontramos juegos con ese filtro</p>
+            <p class="text-xs text-neutral-500 mt-1">Prueba buscando otro nombre o cambiando a "Todos".</p>
+        </div>
+
+        <footer class="mt-7 mb-4 text-center">
+            <p id="catalog-footer-note" class="text-[11px] font-medium text-neutral-400">
+                Catálogo personal · Precios en CLP
+            </p>
+        </footer>
+
+        <!-- Footer flotante fijo de la consola activa (al alcance del pulgar) -->
+        <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-full max-w-md px-5">
+            <nav id="catalog-footer-bar" aria-label="Navegación de consola" class="relative overflow-hidden rounded-full bg-[#E60012] p-3.5 text-white shadow-2xl transition-colors duration-200">
+                <!-- Marca de agua sutil -->
+                <div id="catalog-watermark" class="pointer-events-none absolute -right-5 -bottom-5 w-32 h-32 text-white/10 flex items-center justify-center [&>svg]:w-full [&>svg]:h-full"></div>
+
+                <!-- Volver + Título con ícono + Carrito -->
+                <div class="relative z-10 flex items-center justify-between gap-2">
+                    <button
+                        id="back-to-index-btn"
+                        type="button"
+                        class="inline-flex items-center gap-1 rounded-full bg-black/20 hover:bg-black/30 active:scale-95 px-3 py-1.5 text-xs font-bold text-white transition-all cursor-pointer shrink-0"
+                    >
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                        <span>Volver</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 min-w-0">
+                        <div id="catalog-console-icon" class="w-8 h-8 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0 text-white [&>svg]:w-5 [&>svg]:h-5"></div>
+                        <div class="min-w-0">
+                            <h1 id="catalog-console-title" class="text-sm sm:text-base font-extrabold tracking-tight leading-tight truncate">
+                                Nintendo Switch
+                            </h1>
+                            <p id="catalog-header-counter" class="text-[11px] font-semibold text-white/85 tabular-nums leading-tight">
+                                0 disponibles
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Botón Carrito en footer del catálogo -->
+                    <button
+                        id="catalog-cart-btn"
+                        type="button"
+                        aria-label="Abrir carrito de reserva"
+                        class="relative inline-flex items-center justify-center h-9 w-9 rounded-full bg-white text-[#E60012] hover:bg-neutral-100 active:scale-95 shadow-sm transition-all cursor-pointer shrink-0"
+                    >
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        <span id="catalog-cart-badge" class="absolute -top-1 -right-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#111827] px-1 text-[10px] font-extrabold text-white tabular-nums border-2 border-[#E60012]">0</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PANTALLA FLOTANTE: DETALLE DEL JUEGO ("VER MÁS")          -->
+    <!-- ========================================================= -->
+    <div id="detail-overlay" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/55 backdrop-blur-[2px] sm:p-5 overlay-fade opacity-0" aria-hidden="true">
+        <div id="detail-panel" class="w-full max-w-md max-h-[90vh] flex flex-col rounded-t-[30px] sm:rounded-[30px] bg-white overflow-hidden shadow-2xl sheet-slide translate-y-full sm:translate-y-0 sm:scale-95">
+            <!-- Barra superior del modal -->
+            <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-neutral-100 shrink-0">
+                <span id="detail-header-label" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#E60012]">
+                    <span id="detail-header-dot" class="h-2 w-2 rounded-full bg-[#E60012]"></span>
+                    Ficha del juego
+                </span>
+                <button
+                    id="close-detail-btn"
+                    type="button"
+                    aria-label="Cerrar ficha"
+                    class="flex h-8 w-8 items-center justify-center rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-600 transition-colors cursor-pointer"
+                >
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Cuerpo scrolleable -->
+            <div id="detail-body" class="overflow-y-auto px-5 py-4 flex-1 space-y-4"></div>
+
+            <!-- Footer de acción fija -->
+            <div id="detail-footer" class="px-5 py-4 border-t border-neutral-100 bg-white shrink-0"></div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL / BOTTOM SHEET: CARRITO DE RESERVAS                 -->
+    <!-- ========================================================= -->
+    <div id="cart-overlay" class="fixed inset-0 z-[60] hidden items-end sm:items-center justify-center bg-black/55 backdrop-blur-[2px] sm:p-5 overlay-fade opacity-0" aria-hidden="true">
+        <div id="cart-panel" class="w-full max-w-md max-h-[90vh] flex flex-col rounded-t-[30px] sm:rounded-[30px] bg-white overflow-hidden shadow-2xl sheet-slide translate-y-full sm:translate-y-0 sm:scale-95">
+            <!-- Header del carrito -->
+            <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-neutral-100 shrink-0">
+                <div class="flex items-center gap-2">
+                    <h3 class="text-base font-extrabold tracking-tight text-[#111827]">Tu carrito de reserva</h3>
+                    <span id="cart-modal-count-pill" class="rounded-full bg-neutral-100 px-2.5 py-0.5 text-[11px] font-extrabold text-neutral-700 tabular-nums">0</span>
+                </div>
+                <button
+                    id="close-cart-btn"
+                    type="button"
+                    aria-label="Cerrar carrito"
+                    class="flex h-8 w-8 items-center justify-center rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-600 transition-colors cursor-pointer"
+                >
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Cuerpo scrolleable del carrito -->
+            <div class="overflow-y-auto px-5 py-4 flex-1">
+                <!-- Estado 1: Carrito vacío -->
+                <div id="cart-empty-view" class="hidden text-center py-8">
+                    <div class="mx-auto mb-3.5 flex h-14 w-14 items-center justify-center rounded-full bg-neutral-100 text-neutral-400">
+                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-base font-extrabold text-[#111827] mb-1">Tu carrito está vacío</h4>
+                    <p class="text-xs text-[#4B5563] mb-5">
+                        Suma uno o más juegos de cualquier consola para reservarlos juntos en un solo mensaje.
+                    </p>
+                    <button
+                        id="cart-explore-btn"
+                        type="button"
+                        class="rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-95 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all cursor-pointer"
+                    >
+                        Seguir explorando
+                    </button>
+                </div>
+
+                <!-- Estado 2: Carrito con juegos + envío directo por WhatsApp -->
+                <div id="cart-content-view" class="hidden space-y-4">
+                    <!-- Lista de juegos agregados (de cualquier consola) -->
+                    <div id="cart-items-list" class="space-y-2.5"></div>
+
+                    <!-- Resumen subtotal -->
+                    <div class="flex items-center justify-between rounded-2xl bg-neutral-50 border border-neutral-200/80 px-4 py-3">
+                        <span id="cart-subtotal-label" class="text-xs font-bold text-neutral-600">Total estimado (0 juegos)</span>
+                        <span id="cart-subtotal-amount" class="text-lg font-extrabold text-[#111827] tabular-nums">$0</span>
+                    </div>
+
+                    <hr class="border-neutral-100">
+
+                    <!-- Acción directa a WhatsApp -->
+                    <div class="space-y-3">
+                        <p class="text-xs text-neutral-500 leading-relaxed text-center">
+                            Al tocar el botón se abrirá WhatsApp con tu lista de juegos ya escrita para enviármela directo.
+                        </p>
+
+                        <a
+                            id="cart-whatsapp-link"
+                            href="https://wa.me/56987560216"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.98] py-3.5 px-5 text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition-all cursor-pointer"
+                        >
+                            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.88 9.89Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+                            </svg>
+                            <span id="cart-whatsapp-btn-text">Reservar por WhatsApp (1 juego)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL: "¿Cómo funciona?"                                  -->
+    <!-- ========================================================= -->
+    <div id="info-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-5 backdrop-blur-[2px] overlay-fade opacity-0" aria-hidden="true">
+        <div id="info-panel" class="w-full max-w-[390px] max-h-[90vh] overflow-y-auto rounded-[28px] bg-white p-6 text-[#111827] shadow-2xl modal-scale scale-95">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-xl font-extrabold tracking-tight">¿Cómo funciona?</h3>
+                <button
+                    id="close-info-x"
+                    type="button"
+                    aria-label="Cerrar modal"
+                    class="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-600 transition-colors cursor-pointer"
+                >
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <ol class="space-y-4 mb-6">
+                <li class="flex items-start gap-3">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#111827] text-xs font-extrabold text-white">1</span>
+                    <div>
+                        <p class="text-sm font-bold text-[#111827]">Explora y suma juegos al carrito</p>
+                        <p class="text-xs text-[#4B5563] mt-0.5 leading-relaxed">
+                            Revisa por consola, mira las carátulas, reseñas y notas de Metacritic, y agrega al carrito todos los juegos que te interesen.
+                        </p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#111827] text-xs font-extrabold text-white">2</span>
+                    <div>
+                        <p class="text-sm font-bold text-[#111827]">Envía tu reserva por WhatsApp</p>
+                        <p class="text-xs text-[#4B5563] mt-0.5 leading-relaxed">
+                            Abre tu carrito, revisa el total y toca "Reservar por WhatsApp" para mandarme tu lista ya armada en un solo mensaje.
+                        </p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#111827] text-xs font-extrabold text-white">3</span>
+                    <div>
+                        <p class="text-sm font-bold text-[#111827]">Coordinamos personalmente</p>
+                        <p class="text-xs text-[#4B5563] mt-0.5 leading-relaxed">
+                            Apenas reciba tu mensaje, te confirmo disponibilidad, aparto tus juegos, coordinamos pago y la entrega.
+                        </p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#111827] text-xs font-extrabold text-white">4</span>
+                    <div>
+                        <p class="text-sm font-bold text-[#111827]">Envío y entrega</p>
+                        <p class="text-xs text-[#4B5563] mt-0.5 leading-relaxed">
+                            Puede ser en persona o te lo mando por Chilexpress (tú pagas el envío).
+                        </p>
+                    </div>
+                </li>
+            </ol>
+
+            <button
+                id="close-info-btn"
+                type="button"
+                class="w-full rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-[0.98] py-3 text-sm font-bold text-white transition-all cursor-pointer"
+            >
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CATÁLOGO BASE DE RESPALDO (122 JUEGOS EN FORMATO CSV)     -->
+    <!-- Se usa instantáneamente mientras sincroniza Google Sheets -->
+    <!-- ========================================================= -->
+    <script id="fallback-csv" type="text/plain">
+id,consola,titulo,estado,precio,precio_ref,disponibilidad,metacritic,genero,descripcion,foto
+sw-001,switch,"SANABI",SELLADO,29500,36848,Disponible,85,"Acción 2D · Cyberpunk · Plataformas","Un vertiginoso juego de acción y plataformas en 2D ambientado en una metrópolis cyberpunk. Usas un brazo prostético con gancho para balancearte a toda velocidad mientras descubres una historia emotiva y llena de giros (edición física japonesa con soporte en inglés).",sw-001.jpg
+sw-002,switch,"TACTICS OGRE: REBORN",SELLADO,24500,30828,Disponible,84,"RPG Táctico · Estrategia · Clásico","La versión definitiva de uno de los RPG tácticos más influyentes de la historia. Combates profundos por turnos, decisiones morales que cambian la trama, música reorquestada y actuación de voz.",sw-002.jpg
+sw-003,switch,"TINY BARBARIAN DX",ABIERTO,14000,17374,Disponible,75,"Retro 16-bit · Acción · Indie","Una carta de amor a los clásicos de acción y plataformas de los 80 y 90, con estética pixel art, dificultad desafiante, espadas, monstruos y humor pulp.",sw-003.jpg
+sw-004,switch,"SUPER TRENCH ATTACK",SELLADO,18000,22222,Disponible,,"Shooter · Comedia · Nicho","Un shooter arcade con humor absurdo ambientado en trincheras caricaturescas. Acción rápida, jefes estrafalarios y edición física muy buscada por coleccionistas de títulos independientes.",sw-004.jpg
+sw-005,switch,"MARVEL VS. CAPCOM FIGHTING COLLECTION",SELLADO,18500,23030,Disponible,84,"Peleas · Arcade · 7 en 1","Recopilación imprescindible con 7 clásicos arcade legendarios (incluyendo Marvel vs. Capcom 2, X-Men vs. Street Fighter y The Punisher), con juego online con rollback netcode y galería de arte.",sw-005.jpg
+sw-006,switch,"MAD RAT DEAD",ABIERTO,26000,32475,Disponible,79,"Ritmo · Plataformas · Indie","Una rata de laboratorio revive su último día de vida saltando y atacando al ritmo de una excelente banda sonora electro-swing. Original, desafiante y muy querido en formato físico.",sw-006.jpg
+sw-007,switch,"NINJA FIVE-O",SELLADO,31000,38919,Disponible,77,"Acción · Retro GBA · Nicho","Rescate oficial de una de las joyas de culto más raras y cotizadas de Game Boy Advance. Acción ninja 2D rápida con gancho de agarre, rescates de rehenes y estilo arcade puro.",sw-007.jpg
+sw-008,switch,"STEEL ASSAULT",SELLADO,81000,101000,Disponible,81,"Acción 2D · Pixel Art · Arcade","Frenético juego de acción retro en un Estados Unidos postapocalíptico, armado con un látigo eléctrico y tirolesas. Edición física limitada de Limited Run Games muy cotizada.",sw-008.jpg
+sw-009,switch,"DANGANRONPA DECADENCE",SELLADO,37500,47182,Disponible,84,"Novela Visual · Misterio · 4 en 1","Incluye la trilogía principal completa de Danganronpa más el juego de tablero Danganronpa S. Misterios de asesinato escolar con juicios llenos de giros inesperados y personajes inolvidables.",sw-009.jpg
+sw-010,switch,"TANUKI JUSTICE",SELLADO,25500,32091,Disponible,72,"Run & Gun · Retro · Cooperativo","Acción 2D directa y sin rodeos protagonizada por dos mapaches ninja lanzando shurikens en 8 direcciones. Ideal para partidas cortas, solo o en cooperativo local.",sw-010.jpg
+sw-011,switch,"LOVERS IN A DANGEROUS SPACETIME",SELLADO,39000,48990,Disponible,82,"Cooperativo · Acción · Fiesta","Uno de los mejores cooperativos de sofá de Switch: de 1 a 4 jugadores deben correr dentro de una nave espacial rosa manejando escudos, motores y torretas para rescatar conejos espaciales.",sw-011.jpg
+sw-012,switch,"TAILS OF IRON",ABIERTO,29500,36646,Disponible,81,"Acción RPG · Soulslike 2D · Ilustrado","Aventura dibujada a mano con combates exigentes tipo soulslike donde encarnas a Redgi, heredero al trono de las ratas, narrado por la voz de Geralt de Rivia.",sw-012.jpg
+sw-013,switch,"THE MESSENGER",ABIERTO,19500,24242,Disponible,86,"Acción · Plataformas · Metroidvania","Comienza como un homenaje brillante a Ninja Gaiden en 8-bit y se transforma en un metroidvania en 16-bit con saltos precisos, humor afilado y una banda sonora chiptune memorable.",sw-013.jpg
+sw-014,switch,"MEGA MAN BATTLE NETWORK LEGACY COLLECTION",SELLADO,20500,25747,Disponible,81,"RPG Acción · Táctico · 10 Juegos","Reúne las 10 entregas completas de la saga Battle Network de GBA en un solo cartucho. Combates en cuadrícula que mezclan acción en tiempo real con cartas estratégicas.",sw-014.jpg
+sw-015,switch,"BROFORCE",SELLADO,41000,51253,Disponible,82,"Run & Gun · Caos · Cooperativo","Parodia explosiva de los héroes de acción de los 80 y 90 con escenarios completamente destructibles. Pura adrenalina arcade para jugar solo o hasta 4 personas.",sw-015.jpg
+sw-016,switch,"PERSONA 4 GOLDEN",SELLADO,85000,106061,Disponible,90,"JRPG · Misterio · Obra Maestra","Uno de los JRPG más aclamados de la historia: vida escolar de día, investigación de asesinatos y mazmorras de noche. Edición física de Limited Run Games muy buscada.",sw-016.jpg
+sw-017,switch,"TEVI",SELLADO,31500,39394,Disponible,78,"Metroidvania · Bullet Hell · Anime","Metroidvania rapidísimo que combina combos cuerpo a cuerpo con patrones bullet hell, exploración enorme y jefes memorables de los creadores de Rabi-Ribi.",sw-017.jpg
+sw-018,switch,"THIS WAY MADNESS LIES",SELLADO,26500,33343,Disponible,79,"RPG por Turnos · Comedia · Indie","RPG por turnos ágil y muy divertido protagonizado por chicas mágicas que reinterpretan las obras clásicas de William Shakespeare con un sistema de combate ingenioso.",sw-018.jpg
+sw-019,switch,"EASTWARD",ABIERTO,22500,28273,Disponible,81,"Aventura · Pixel Art · Historia","Preciosa aventura con pixel art cinematográfico sobre un minero y una misteriosa niña que viajan por un mundo en decadencia, mezclando exploración estilo Zelda con cocina y narrativa.",sw-019.jpg
+sw-020,switch,"TUNIC",ABIERTO,32000,39788,Disponible,88,"Aventura · Secretos · Acción","Un zorrito armado con espada explora un mundo isométrico lleno de misterios mientras recolectas páginas de un manual antiguo lleno de secretos por descifrar.",sw-020.jpg
+sw-021,switch,"PERKY LITTLE THINGS",ABIERTO,29000,36354,Disponible,,"Objetos Ocultos · Humor Adulto · Nicho","Juego de búsqueda de objetos ocultos con ilustraciones tipo cómic y humor pícaro para adultos. Edición física europea difícil de ver por estos lados.",sw-021.jpg
+sw-022,switch,"SAVE ME MR TAKO: DEFINITIVE EDITION",SELLADO,36500,45455,Disponible,74,"Plataformas · Estilo Game Boy · Indie","Homenaje encantador a los juegos clásicos de Game Boy donde un pequeño pulpo viaja por el mundo ayudando a humanos usando sombreros con distintos poderes.",sw-022.jpg
+sw-023,switch,"GUNVEIN",SELLADO,88000,110000,Disponible,85,"Shoot 'em Up · Bullet Hell · Arcade","Aclamado matamarcianos vertical de los creadores de NGDEV, diseñado para ser intenso pero accesible gracias a tutoriales claros y sistemas de riesgo-recompensa adictivos.",sw-023.jpg
+sw-024,switch,"GUNLORD X",SELLADO,99000,123960,Disponible,80,"Run & Gun · Exploración · Retro","Sucesor espiritual de Turrican nacido en Neo Geo, con niveles gigantescos llenos de secretos, jefes enormes y acción 16-bit de altísimo nivel. Pieza de colección.",sw-024.jpg
+sw-025,switch,"RAZION EX",SELLADO,117000,146465,Disponible,81,"Shoot 'em Up · Arcade · Coleccionismo","Espectacular shoot 'em up horizontal estilo arcade de NGDEV con gráficos pre-renderizados de lujo y una de las tiradas físicas más escasas y codiciadas de Switch.",sw-025.jpg
+sw-026,switch,"ASTRONITE",ABIERTO,16000,20192,Disponible,68,"Metroidvania · 1-Bit · Sci-Fi","Metroidvania minimalista en blanco y negro donde exploras un planeta infestado de criaturas para recuperar tu hogar. Reto clásico, directo y con mucha atmósfera.",sw-026.jpg
+sw-027,switch,"TO THE MOON",SELLADO,52500,65657,Disponible,84,"Aventura Narrativa · Emotivo · Indie","Una de las historias más conmovedoras de los videojuegos: dos doctores recorren hacia atrás los recuerdos de un anciano para cumplir su último deseo de viajar a la Luna.",sw-027.jpg
+sw-028,switch,"SOL CRESTA: DRAMATIC EDITION",SELLADO,40500,50505,Disponible,75,"Shoot 'em Up · PlatinumGames · Arcade","Matamarcianos vertical dirigido por Hideki Kamiya donde acoplas y separas tres naves en pleno vuelo para cambiar de formación y ataque. Incluye modo historia dramático.",sw-028.jpg
+sw-029,switch,"DREDGE",ABIERTO,19500,24242,Disponible,84,"Pesca · Misterio · Lovecraft","Una mezcla adictiva de pesca relajante de día y horror cósmico al caer la noche. Mejora tu barco, vende tu captura y descubre qué se esconde bajo un archipiélago inquietante.",sw-029.jpg
+sw-030,switch,"DRAGON QUEST BUILDERS",SELLADO,77000,95960,Disponible,81,"Construcción · RPG · Aventura","Combina la libertad de construir pueblos bloque a bloque con una campaña estructurada de RPG en el universo de Dragon Quest. La primera entrega física en Switch está descontinuada.",sw-030.jpg
+sw-031,switch,"IRON MEAT",SELLADO,80000,99727,Disponible,83,"Run & Gun · Estilo Contra · Arcade","Pura acción 16-bit inspirada directamente en Contra, con jefes grotescos, ritmo frenético y cooperativo local. Edición física de Strictly Limited muy valorada.",sw-031.jpg
+sw-032,switch,"SYBERIA",ABIERTO,28500,35354,Disponible,73,"Aventura Gráfica · Misterio · Clásico","Aventura gráfica clásica de Benoit Sokal llena de autómatas, puzles y un viaje melancólico por Europa del Este tras la pista de un excéntrico inventor.",sw-032.jpg
+sw-033,switch,"DEMON TURF",SELLADO,36500,45455,Disponible,76,"Plataformas 3D · Indie · Estilo Cómic","Plataformas 3D con actitud y estética 2D sobre mundos 3D donde pones tus propios puntos de control y compites por convertirte en la reina del reino demoníaco.",sw-033.jpg
+sw-034,switch,"MONSTER CROWN",ABIERTO,12000,15152,Disponible,62,"RPG · Captura de Monstruos · Retro","RPG indie de estética Game Boy Color con historia más oscura donde pactas con monstruos y los cruzas genéticamente para crear especies únicas.",sw-034.jpg
+sw-035,switch,"ALEX KIDD IN MIRACLE WORLD DX",SELLADO,18000,22222,Disponible,64,"Plataformas · Remake · Clásico","Remake completo del clásico de Sega Master System con gráficos dibujados a mano, niveles nuevos y un botón para alternar en vivo al estilo retro original de 8-bit.",sw-035.jpg
+sw-036,switch,"NECROBARISTA: FINAL POUR",SELLADO,36500,45455,Disponible,77,"Novela Visual · Cinematográfico · Indie","Novela visual 3D con estética anime situada en una cafetería de Melbourne donde los muertos pasan sus últimas 24 horas charlando con los vivos. Edición Super Rare Games.",sw-036.jpg
+sw-037,switch,"CASSETTE BEASTS",SELLADO,68500,85859,Disponible,85,"RPG · Captura de Monstruos · Indie","Considerado uno de los mejores RPG tipo Pokémon modernos: grabas monstruos en casetes retro, te transformas en ellos y puedes fusionar dos criaturas cualesquiera. Edición Super Rare Games.",sw-037.jpg
+sw-038,switch,"SOURCE OF MADNESS",SELLADO,34000,42424,Disponible,70,"Roguelite · Acción · Oscuro","Roguelite de acción oscura ambientado en un mundo lovecraftiano donde los monstruos son generados proceduralmente, haciendo que cada partida sea distinta. Edición Super Rare Games.",sw-038.jpg
+sw-039,switch,"TRANSIRUBY",SELLADO,36500,45455,Disponible,74,"Metroidvania · Retro · Acción","Metroidvania compacto y súper ágil de los creadores de Fairune y Kamiko. Exploras una dimensión desconocida congelando enemigos para usarlos como plataformas.",sw-039.jpg
+sw-040,switch,"HELL IS OTHER DEMONS",ABIERTO,28500,35354,Disponible,78,"Shooter Arcade · Roguelite · Synthwave","Shooter de arena vertical con estética neón, música synthwave potente y acción rapidísima por oleadas. Edición física limitada de Super Rare Games.",sw-040.jpg
+sw-041,switch,"LIL GATOR GAME",SELLADO,48500,60606,Disponible,84,"Aventura · Cozy · Exploración","Aventura adorable y relajante al estilo A Short Hike donde un pequeño cocodrilo escala, planea y juega con sus amigos en una isla para convencer a su hermana mayor de jugar con él.",sw-041.jpg
+sw-042,switch,"PLANET OF LANA",SELLADO,52500,65657,Disponible,82,"Puzles · Plataformas · Cinematográfico","Aventura cinematográfica pintada a mano sobre una niña y su fiel criatura enfrentando una invasión de máquinas, con música orquestal de gran nivel. Edición Super Rare Games.",sw-042.jpg
+sw-043,switch,"UMIHARA KAWASE FRESH!",SELLADO,24000,30303,Disponible,69,"Plataformas · Físicas · Japonés","Plataformas japonés de culto basado en lanzar una caña de pescar elástica para balancearte por el aire, esta vez con estructura de misiones y estética colorida.",sw-043.jpg
+sw-044,switch,"VALFARIS",ABIERTO,18000,22222,Disponible,79,"Acción 2D · Heavy Metal · Pixel Art","Plataformas de acción brutal bañado en heavy metal, pixel art espectacular, armas pesadas y jefes gigantescos en una fortaleza espacial maldita.",sw-044.jpg
+sw-045,switch,"ESPGALUDA II",SELLADO,48500,60606,Disponible,83,"Shoot 'em Up · Bullet Hell · Cave","Obra maestra del bullet hell arcade creada por Cave, con su icónica mecánica de ralentizar las balas enemigas para convertirlas en oro y puntos. Edición Limited Run Games.",sw-045.jpg
+sw-046,switch,"DODONPACHI RESURRECTION",SELLADO,52500,65657,Disponible,84,"Shoot 'em Up · Bullet Hell · Cave","Uno de los matamarcianos más famosos y espectaculares de Cave, con múltiples modos arcade, pantallas cubiertas de láseres y altísima rejugabilidad. Edición Limited Run Games.",sw-046.jpg
+sw-047,switch,"POKÉMON SHINING PEARL",SELLADO,30500,38384,Disponible,73,"RPG · Aventura · Pokémon","Remake fiel del clásico Pokémon Perla de Nintendo DS para recorrer la región de Sinnoh, explorar el renovado Subsuelo y enfrentarte a la Liga Pokémon.",sw-047.jpg
+sw-048,switch,"THE DIOFIELD CHRONICLE",SELLADO,20000,25253,Disponible,69,"Estrategia · Tiempo Real · Square Enix","RPG táctico de Square Enix con estética de diorama en miniatura y combates estratégicos en tiempo real pausable protagonizados por un escuadrón de mercenarios.",sw-048.jpg
+sw-049,switch,"THE CALIGULA EFFECT: OVERDOSE",SELLADO,72500,90909,Disponible,64,"JRPG · Sci-Fi · Nicho","JRPG de culto con combate táctico donde previsualizas tus combos antes de ejecutarlos, ambientado en una realidad virtual controlada por una idol digital. Muy raro sellado.",sw-049.jpg
+sw-050,switch,"#DRIVE",SELLADO,16000,20202,Disponible,,"Conducción · Arcade · Infinito","Juego de conducción arcade sin fin inspirado en las películas de carreteras de los 70, con estética minimalista, autos desbloqueables y paisajes variados.",sw-050.jpg
+sw-051,switch,"DRAGON QUEST MONSTERS: THE DARK PRINCE",SELLADO,32500,40404,Disponible,73,"JRPG · Captura de Monstruos · Dragon Quest","Recluta y sintetiza cientos de monstruos clásicos de Dragon Quest para armar tu equipo definitivo en la historia de origen de Psaro.",sw-051.jpg
+sw-052,switch,"CAPCOM FIGHTING COLLECTION",SELLADO,24000,30293,Disponible,80,"Peleas · Arcade · 10 en 1","Colección de 10 juegos arcade de Capcom centrada en la saga Darkstalkers completa, Red Earth, Cyberbots y Super Puzzle Fighter II Turbo, con modo online y museo.",sw-052.jpg
+sw-053,switch,"PUYO PUYO TETRIS",ABIERTO,12000,15152,Disponible,81,"Puzles · Multijugador · Fiesta","El cruce definitivo entre dos reyes del puzle: juega Tetris contra Puyo Puyo o alterna ambos en un mismo tablero. Infaltable para jugar con amigos.",sw-053.jpg
+sw-054,switch,"SHADOWVERSE: CHAMPION'S BATTLE",SELLADO,16000,20202,Disponible,77,"Cartas · RPG · Anime","Un RPG sorprendentemente adictivo de cartas coleccionables estilo anime, con campaña completa, combates muy ágiles y cero microtransacciones.",sw-054.jpg
+sw-055,switch,"SINE MORA EX",ABIERTO,14500,18182,Disponible,70,"Shoot 'em Up · Sci-Fi · Desafiante","Matamarcianos horizontal visualmente impactante donde el tiempo es tu barra de vida: eliminar enemigos te da segundos extra mientras manipulas la cámara lenta.",sw-055.jpg
+sw-056,switch,"RAIDEN IV X MIKADO REMIX",SELLADO,24000,30303,Disponible,77,"Shoot 'em Up · Clásico · Arcade","Regreso de un clásico del matamarcianos vertical con banda sonora remezclada por grandes artistas arcade japoneses y soporte para jugar con pantalla en vertical (TATE).",sw-056.jpg
+sw-057,switch,"RIVER CITY GIRLS ZERO",SELLADO,36500,45455,Disponible,67,"Beat 'em Up · Retro 16-bit · Cooperativo","Primera localización oficial de la entrega de 1994 de Super Famicom donde nacieron Misako y Kyoko, con nuevas escenas tipo cómic y modo cooperativo local.",sw-057.jpg
+sw-058,switch,"DOUBLE DRAGON & KUNIO-KUN RETRO BRAWLER BUNDLE",SELLADO,44500,55556,Disponible,76,"Beat 'em Up · Retro · 18 Juegos","Caja histórica con 18 clásicos de 8-bit de las sagas Double Dragon y Kunio-kun (incluyendo varios que nunca habían salido oficialmente en Occidente). Edición Limited Run Games.",sw-058.jpg
+sw-059,switch,"THE ALLIANCE ALIVE HD REMASTERED",SELLADO,56500,70707,Disponible,75,"JRPG · Clásico · 9 Protagonistas","JRPG tradicional escrito por Yoshitaka Murayama (Suikoden) con 9 protagonistas que unen fuerzas contra una invasión demoníaca y progresión libre al estilo SaGa.",sw-059.jpg
+sw-060,switch,"DISGAEA 5 COMPLETE",SELLADO,36500,45455,Disponible,81,"RPG Táctico · Humor · Infinito","Estrategia por turnos absurda y exagerada donde puedes subir personajes al nivel 9999, hacer millones de puntos de daño y jugar cientos de horas con todos los DLC incluidos.",sw-060.jpg
+sw-061,switch,"F.I.S.T. (STEELBOOK EDITION)",ABIERTO,22500,28283,Disponible,78,"Metroidvania · Acción · Dieselpunk","Metroidvania con gráficos de alto nivel donde un conejo veterano empuña un gigantesco puño mecánico para liberar Ciudad Antorcha. Incluye caja metálica Steelbook.",sw-061.jpg
+sw-062,switch,"LANGRISSER I & II",SELLADO,60500,75758,Disponible,71,"RPG Táctico · Clásico · 2 en 1","Remakes completos de dos leyendas japonesas de la estrategia militar por turnos con comandantes, escuadrones y múltiples finales según tus decisiones.",sw-062.jpg
+sw-063,switch,"WORLD'S END CLUB",SELLADO,22500,28283,Disponible,56,"Aventura · Plataformas · Narrativa","Aventura de viaje por carretera creada por los autores de Danganronpa y Zero Escape, siguiendo a un grupo de niños atrapados en un extraño juego de supervivencia por Japón.",sw-063.jpg
+sw-064,switch,"DEATHSMILES I & II (STRICTLY LIMITED)",SELLADO,52500,65657,Disponible,79,"Shoot 'em Up · Gótico · Cave","Doble entrega del famoso matamarcianos horizontal de estilo gótico-anime de Cave, accesible para principiantes y profundo para expertos. Edición de Strictly Limited Games.",sw-064.jpg
+sw-065,switch,"BAKERU",ABIERTO,26000,32323,Disponible,76,"Acción 3D · Plataformas · Folclore","Colorida aventura 3D de Good-Feel (heredera espiritual de Mystical Ninja Goemon) donde recorres las 47 prefecturas de Japón tocando tambores taiko y derrotando espíritus.",sw-065.jpg
+sw-066,switch,"DEEMO",SELLADO,22500,28283,Disponible,77,"Ritmo · Piano · Emotivo","Uno de los juegos musicales más queridos, centrado en piezas de piano preciosas y una historia melancólica donde cada canción hace crecer un árbol misterioso.",sw-066.jpg
+sw-067,switch,"HAPPY BIRTHDAYS",SELLADO,28500,35354,Disponible,67,"Simulación · Sandbox · Evolución","Simulador de ecosistemas creado por el autor de Harvest Moon: moldea montañas, mares y temperaturas en un cubo viviente para guiar la evolución desde bacterias hasta dinosaurios.",sw-067.jpg
+sw-068,switch,"POTION PERMIT",SELLADO,22500,28283,Disponible,72,"Simulador · Cozy · Pixel Art","Eres el nuevo químico de un pueblito encantador: recolecta ingredientes, prepara pociones con minijuegos, cura a los vecinos y hazte amigo de todos (con perro incluido).",sw-068.jpg
+sw-069,switch,"DISASTER REPORT 4: SUMMER MEMORIES",SELLADO,36500,45455,Disponible,55,"Supervivencia · Aventura · Culto","Singular aventura japonesa de supervivencia tras un gran terremoto en una ciudad moderna, centrada en decisiones morales excéntricas y situaciones impredecibles.",sw-069.jpg
+sw-070,switch,"MINECRAFT DUNGEONS ULTIMATE EDITION",ABIERTO,20000,25253,Disponible,70,"Acción RPG · Cooperativo · Familiar","Aventura estilo Diablo en el universo de Minecraft pensada para jugar solo o hasta 4 personas en el mismo televisor. Esta edición incluye los 6 DLC completos.",sw-070.jpg
+sw-071,switch,"SAMURAI JACK: BATTLE THROUGH TIME",SELLADO,89000,111111,Disponible,71,"Acción 3D · Hack & Slash · Culto","Hack and slash escrito por el creador de la serie animada que sirve como aventura definitiva de Samurai Jack. Descatalogado digitalmente, muy buscado en formato físico.",sw-071.jpg
+sw-072,switch,"RUNNER3",ABIERTO,14500,18182,Disponible,73,"Ritmo · Plataformas · Indie","Tercera entrega de la serie BIT.TRIP RUNNER: corre, salta y deslízate al compás de la música en escenarios surrealistas con humor disparatado.",sw-072.jpg
+sw-073,switch,"KAMIWAZA: WAY OF THE THIEF",SELLADO,24000,30303,Disponible,58,"Sigilo · Japón Feudal · Culto","Remasterización de un peculiar clásico de sigilo de PS2 donde juegas como un ladrón estilo Robin Hood que hace piruetas acrobáticas para robar sin violencia.",sw-073.jpg
+sw-074,switch,"RIVER CITY GIRLS 1 + 2",SELLADO,34000,42424,Disponible,81,"Beat 'em Up · Cooperativo · 2 en 1","Doble pack físico con las dos aclamadas entregas de beat 'em up moderno de WayForward, con animación espectacular, banda sonora synthpop y cooperativo local (edición japonesa con inglés).",sw-074.jpg
+sw-075,switch,"THE SWORDS OF DITTO: MORMO'S CURSE",SELLADO,44500,55556,Disponible,74,"Acción RPG · Roguelite · Cooperativo","Aventura dibujada como serie animada estilo Zelda donde cada partida es una nueva generación de héroes luchando contra la maldición de Mormo. Edición física limitada.",sw-075.jpg
+sw-076,switch,"IDOL MANAGER",SELLADO,24000,30303,Disponible,74,"Gestión · Simulador · Nicho","Simulador sorprendentemente profundo donde diriges una agencia de idols japonesas: maneja finanzas, conciertos, relaciones y escándalos mediáticos (edición japonesa con inglés).",sw-076.jpg
+sw-077,switch,"MEGA MAN X ANNIVERSARY COLLECTION",ABIERTO,20000,25253,Disponible,80,"Acción · Plataformas · Clásicos","Colección con las entregas clásicas de Mega Man X, acción rápida de 16 y 32 bits, modo X Challenge contra dos jefes a la vez y galería histórica (edición japonesa con inglés).",sw-077.jpg
+sw-078,switch,"WARGROOVE",ABIERTO,14500,18182,Disponible,84,"Estrategia · Por Turnos · Indie","Heredero espiritual de Advance Wars ambientado en un reino medieval fantástico con pixel art impecable, campaña larga, editor de mapas y multijugador local.",sw-078.jpg
+sw-079,switch,"WONDER BOY: ASHA IN MONSTER WORLD",SELLADO,24000,30303,Disponible,72,"Acción · Plataformas · Remake","Remake 3D del querido Monster World IV de Sega Genesis, protagonizado por la guerrera Asha y su adorable criatura Pepelogoo. Incluye el juego clásico original.",sw-079.jpg
+sw-080,switch,"MONKEY BARRELS",SELLADO,28500,35354,Disponible,73,"Twin-Stick Shooter · Acción · Indie","Divertido shooter de vista cenital con estética pixel art 3D donde unos monos armados hasta los dientes enfrentan a un ejército de electrodomésticos malvados.",sw-080.jpg
+sw-081,switch,"VALIS: THE FANTASM SOLDIER COLLECTION",SELLADO,40500,50505,Disponible,67,"Acción · Retro · 3 en 1","Recopilación histórica de los tres primeros títulos clásicos de PC Engine de la saga Valis, con sus famosas escenas de anime noventero y modo rebobinado.",sw-081.jpg
+sw-082,switch,"INDIVISIBLE",ABIERTO,16000,20202,Disponible,76,"Acción RPG · Plataformas · Animado","RPG de acción y plataformas con animación 2D tradicional espectacular de los creadores de Skullgirls, donde cada botón controla a un miembro de tu equipo en combos rápidos.",sw-082.jpg
+sw-083,switch,"SUPER DRAGON BALL HEROES: WORLD MISSION",ABIERTO,18000,22222,Disponible,72,"Cartas · Estrategia · Dragon Ball","Juego táctico de cartas con más de 1.000 cartas y 350 personajes de toda la historia de Dragon Ball, transformaciones exclusivas y una campaña muy extensa.",sw-083.jpg
+sw-084,switch,"G-DARIUS HD",SELLADO,24000,30303,Disponible,79,"Shoot 'em Up · Clásico · Arcade","Edición remasterizada en alta definición de la leyenda de Taito donde puedes capturar enemigos para convertirlos en tus aliados y lanzar rayos gigantes contra jefes mecánicos marinos.",sw-084.jpg
+sw-085,switch,"PERSONA 5 STRIKERS",ABIERTO,16000,20202,Disponible,81,"Acción RPG · Musou · Persona","Secuela directa de Persona 5 en formato de acción en tiempo real durante un viaje de verano por Japón con todos los Ladrones Fantasma, manteniendo el estilo y música de la saga.",sw-085.jpg
+sw-086,switch,"ESP RA.DE. PSI",SELLADO,52500,65657,Disponible,83,"Shoot 'em Up · Bullet Hell · M2","Edición de lujo programada por M2 de uno de los matamarcianos más venerados de Cave, protagonizado por jóvenes con poderes psíquicos en el Tokio de 2018.",sw-086.jpg
+sw-087,switch,"SHIN MEGAMI TENSEI III NOCTURNE HD REMASTER",SELLADO,20000,25253,Disponible,77,"JRPG · Oscuro · Clásico","Uno de los JRPG más influyentes y desafiantes de la historia: sobrevive a un Tokio postapocalíptico reclutando y fusionando demonios en combates tácticos por turnos.",sw-087.jpg
+sw-088,switch,"CROSSCODE",ABIERTO,26000,32323,Disponible,82,"Acción RPG · Puzles · Pixel Art","Una joya indie descomunal inspirada en los RPG de 16-bit: combates rapidísimos con rebotes de esferas, mazmorras estilo Zelda llenas de ingenio y una historia fascinante.",sw-088.jpg
+sw-089,switch,"LATER ALLIGATOR",SELLADO,26000,32323,Disponible,78,"Aventura · Comedia · Minijuegos","Aventura point-and-click dibujada con animación tradicional hilarante donde recorres una ciudad de caimanes resolviendo minijuegos para frustrar una supuesta conspiración.",sw-089.jpg
+sw-090,switch,"TRÜBERBROOK",ABIERTO,14500,18182,Disponible,67,"Aventura Gráfica · Misterio · Maquetas","Aventura de ciencia ficción y misterio en la Alemania de los años 60 cuyos escenarios fueron construidos completamente a mano como maquetas reales escaneadas.",sw-090.jpg
+sw-091,switch,"COTTON REBOOT!",SELLADO,24000,30303,Disponible,78,"Shoot 'em Up · Fantasía · Arcade","Renacimiento colorido del adorable matamarcianos clásico de brujas sobre escobas, incluyendo tanto el modo original retro como el nuevo modo Arrange frenético.",sw-091.jpg
+sw-092,switch,"TURRICAN FLASHBACK",SELLADO,20000,25253,Disponible,76,"Acción · Retro · 4 Juegos","Colección con 4 entregas clásicas de la legendaria saga europea Turrican (Amiga, SNES y Mega Drive), famosa por su acción explosiva y la música de Chris Huelsbeck.",sw-092.jpg
+sw-093,switch,"CHICKEN POLICE: PAINT IT RED!",SELLADO,20000,25253,Disponible,82,"Novela Visual · Cine Negro · Detectives","Thriller detectivesco en blanco y negro con un toque rojo al estilo Sin City, protagonizado por dos gallos policías veteranos con actuaciones de voz brillantes.",sw-093.jpg
+sw-094,switch,"DIGIMON SURVIVE",SELLADO,18000,22222,Disponible,74,"Novela Visual · RPG Táctico · Digimon","Historia más madura y misteriosa de Digimon donde tus decisiones afectan el destino de los personajes y las digievoluciones, intercalada con combates tácticos por turnos.",sw-094.jpg
+sw-095,switch,"HORGIHUGH AND FRIENDS",SELLADO,22500,28283,Disponible,73,"Shoot 'em Up · Retro · Pixel Art","Encantador matamarcianos horizontal 16-bit de ritmo amigable con animales pilotos y una banda sonora compuesta por veteranos de clásicos de Konami.",sw-095.jpg
+sw-096,switch,"ENTER THE GUNGEON",SELLADO,26000,32323,Disponible,87,"Roguelike · Bullet Hell · Cooperativo","Uno de los roguelikes más adictivos de la última década: mazmorras llenas de balas, cientos de armas absurdas, secretos infinitos y cooperativo para 2 jugadores.",sw-096.jpg
+sw-097,switch,"GANRYU 2: HAKUMA KOJIRO",SELLADO,30500,38384,Disponible,71,"Acción 2D · Samurái · Retro","Secuela directa del clásico de Neo Geo protagonizada por Miyamoto Musashi, con estética pixel art cuidada, combates con katana y espíritu de salón arcade.",sw-097.jpg
+sw-098,switch,"R-TYPE FINAL 2 (INAUGURAL FLIGHT ED.)",SELLADO,36500,45455,Disponible,74,"Shoot 'em Up · Sci-Fi · Coleccionismo","Regreso moderno de la mítica saga de naves espaciales con decenas de cazas desbloqueables, escenarios que evolucionan y el desafío estratégico clásico de R-Type.",sw-098.jpg
+sw-099,switch,"MALDITA CASTILLA EX (COLLECTOR'S ED.)",ABIERTO,52500,65657,Disponible,82,"Acción 2D · Arcade · Coleccionista","Homenaje español impecable a Ghosts 'n Goblins lleno de mitología ibérica, caballeros y demonios. Edición coleccionista abierta completa, muy buscada.",sw-099.jpg
+sw-100,switch,"LA-MULANA 1 & 2 (COLLECTOR'S ED.)",ABIERTO,56500,70707,Disponible,83,"Metroidvania · Arqueología · Coleccionista","Dos de los metroidvanias más profundos y desafiantes jamás hechos, centrados en explorar ruinas antiguas, descifrar acertijos y sobrevivir trampas. Edición Hidden Treasures completa.",sw-100.jpg
+ps4-001,ps4,"CASTLEVANIA REQUIEM",ABIERTO,44500,55556,Disponible,74,"Metroidvania · Acción · 2 Clásicos","Reúne dos obras maestras absolutas: Symphony of the Night y Rondo of Blood. Edición física de Limited Run Games muy cotizada en PlayStation 4.",ps4-001.jpg
+ps4-002,ps4,"MORTAL SHELL",SELLADO,18000,22222,Disponible,76,"Soulslike · Acción Oscura · RPG","Aventura soulslike intensa y atmosférica donde puedes endurecer tu cuerpo en piedra en medio del combate y poseer distintos guerreros caídos.",ps4-002.jpg
+ps4-003,ps4,".HACK//G.U. LAST RECODE",SELLADO,20000,25253,Disponible,76,"JRPG · Acción · 4 Volúmenes","Colección remasterizada de los 3 títulos originales de PS2 más un cuarto volumen epílogo inédito, ambientada dentro de un misterioso juego online ficticio.",ps4-003.jpg
+ps4-004,ps4,"SHENMUE III",SELLADO,12000,15152,Disponible,67,"Aventura · Artes Marciales · Culto","La esperada continuación de la saga de culto de Yu Suzuki: sigue el viaje de Ryo Hazuki por la China rural entrenando kung-fu e investigando los espejos Fénix y Dragón.",ps4-004.jpg
+ps4-005,ps4,"FAIRY TAIL",ABIERTO,32500,40404,Disponible,71,"JRPG · Anime · Por Turnos","RPG por turnos desarrollado por Gust que adapta los arcos favoritos del anime, permitiéndote reconstruir el gremio y desatar ataques combinados con Natsu, Lucy y Erza.",ps4-005.jpg
+ps4-006,ps4,"THE DARK PICTURES: MAN OF MEDAN",ABIERTO,12000,15152,Disponible,69,"Terror · Cinematográfico · Cooperativo","Película interactiva de terror de los creadores de Until Dawn a bordo de un barco fantasma. Cada decisión decide quién vive o muere; ideal para jugar en grupo.",ps4-006.jpg
+ps4-007,ps4,"THE DARK PICTURES: LITTLE HOPE",ABIERTO,12000,15152,Disponible,71,"Terror · Cinematográfico · Cooperativo","Segunda entrega de la antología de terror narrativo: un grupo de estudiantes queda atrapado en un pueblo neblinoso perseguido por visiones del pasado.",ps4-007.jpg
+ps4-008,ps4,"THE DARK PICTURES: HOUSE OF ASHES",ABIERTO,14500,18182,Disponible,72,"Terror · Acción · Cooperativo","Considerada una de las entregas más intensas de la saga: soldados atrapados en un templo subterráneo sumerio deben cooperar para sobrevivir a criaturas ancestrales.",ps4-008.jpg
+ps4-009,ps4,"DRAGON QUEST HEROES",SELLADO,20000,25253,Disponible,77,"Acción RPG · Musou · Dragon Quest","Combates masivos llenos de encanto contra oleadas de limos y monstruos clásicos de Dragon Quest con el arte de Akira Toriyama y ritmo ágil de Omega Force.",ps4-009.jpg
+ps4-010,ps4,"HYPER LIGHT DRIFTER",ABIERTO,52500,65657,Disponible,84,"Acción · Pixel Art · Coleccionismo","Obra maestra indie de acción rápida, exploración silenciosa y estética neón con una banda sonora inolvidable de Disasterpeace. Rara edición física de iam8bit.",ps4-010.jpg
+wiiu-001,wiiu,"RODEA THE SKY SOLDIER (COLLECTOR'S ED.)",ABIERTO,56500,70707,Disponible,45,"Acción · Vuelo · Coleccionista","Aventura aérea del creador de Sonic y NiGHTS. Esta edición limitada de Wii U es muy buscada por coleccionistas ya que incluye la versión original de Wii en disco.",wiiu-001.jpg
+wiiu-002,wiiu,"GAME & WARIO",SELLADO,97000,121212,Disponible,61,"Minijuegos · Fiesta · Coleccionismo","Original colección de 16 minijuegos que explotan al máximo la pantalla táctil del Wii U GamePad. Uno de los exclusivos más raros y cotizados del catálogo sellado de Wii U.",wiiu-002.jpg
+wiiu-003,wiiu,"BAYONETTA 2 + BAYONETTA 1",ABIERTO,22500,28283,Disponible,91,"Hack & Slash · Acción · Obra Maestra","Uno de los mejores juegos de acción de la historia con combates coreografiados espectaculares. Esta edición física original de Wii U incluye ambos discos (Bayonetta 1 y 2).",wiiu-003.jpg
+wiiu-004,wiiu,"XENOBLADE CHRONICLES X (COLLECTOR'S ED.)",ABIERTO,77000,95960,Disponible,84,"JRPG · Mundo Abierto · Mechas","Colosal RPG de ciencia ficción donde exploras un planeta alienígena gigantesco a pie y pilotando mechas gigantes (Skells). Edición especial de colección completa.",wiiu-004.jpg
+wiiu-005,wiiu,"TOKYO MIRAGE SESSIONS #FE (COLLECTOR'S ED.)",ABIERTO,60500,75758,Disponible,80,"JRPG · Música · Coleccionista","Colorido cruce entre el sistema de combate de Shin Megami Tensei/Persona y personajes de Fire Emblem en el mundo del pop japonés. Edición especial de colección.",wiiu-005.jpg
+ps3-001,ps3,"LOST DIMENSION",SELLADO,52500,65657,Disponible,72,"RPG Táctico · Misterio · Nicho","Original RPG táctico donde un grupo de jóvenes psíquicos sube una torre misteriosa mientras deben descubrir y votar quién entre ellos es el traidor. Muy raro sellado en PS3.",ps3-001.jpg
+ps3-002,ps3,"CROSS EDGE",ABIERTO,28500,35354,Disponible,51,"JRPG · Crossover · Nicho","Crossover masivo de culto que reúne personajes de Capcom, Nippon Ichi, Gust y Namco (Darkstalkers, Disgaea, Atelier y más) en un RPG por turnos centrado en combos.",ps3-002.jpg
+ps3-003,ps3,"FINAL FANTASY X/X-2 HD REMASTER",ABIERTO,9500,12121,Disponible,85,"JRPG · Clásico · 2 Juegos","Dos clásicos inolvidables de Square Enix remasterizados en HD: acompaña a Tidus y Yuna en uno de los viajes más emotivos de la historia de los videojuegos.",ps3-003.jpg
+ps3-004,ps3,"METAL GEAR SOLID HD COLLECTION",ABIERTO,22500,28283,Disponible,89,"Sigilo · Acción · 3 Clásicos","Recopilación imprescindible de Hideo Kojima que reúne Metal Gear Solid 2, Metal Gear Solid 3: Snake Eater y Peace Walker remasterizados en alta definición.",ps3-004.jpg
+ps3-005,ps3,"TESLAGRAD",ABIERTO,28500,35354,Disponible,77,"Plataformas · Puzles · Steampunk","Elegante aventura 2D dibujada a mano sin textos donde resuelves puzles y enfrentas jefes usando el magnetismo y la electricidad dentro de una enorme torre europea.",ps3-005.jpg
+ps3-006,ps3,"ROCK BAND",ABIERTO,8000,10101,Disponible,92,"Música · Fiesta · Clásico","El legendario juego musical de Harmonix que revolucionó las juntas con amigos (solo juego en caja, ideal si ya tienes los instrumentos).",ps3-006.jpg
+ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Adulta · Atlus","Única mezcla de novela interactiva adulta y puzles frenéticos de escalar bloques en pesadillas, creada por el equipo principal de Persona.",ps3-007.jpg
+    </script>
+
+    <script>
+        // =========================================================
+        // 1. CONFIGURACIÓN PRINCIPAL
+        // =========================================================
+
+        // Enlace CSV publicado desde Google Sheets (Archivo -> Compartir -> Publicar en la web -> CATALOGO -> .csv)
+        const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSjlWJ6LUycz6xsIIgjolU1-Tda4i8F-wHIjMuE5OEMN_iwZjjGXnD_bWANzUwJ7Q/pub?gid=909930728&single=true&output=csv';
+
+        // Carpeta relativa donde se alojan las carátulas (ej: fotos/sw-001.jpg)
+        const FOTO_BASE_PATH = 'fotos/';
+
+        // Teléfono WhatsApp destino en formato internacional sin "+" ni espacios
+        const WHATSAPP_PHONE = '56987560216';
+
+        // =========================================================
+        // 2. ÍCONOS SVG OFICIALES DE PLATAFORMA
+        // =========================================================
+        const PLATFORM_ICONS = {
+            // Logo oficial de los Joy-Con de Nintendo Switch
+            switch: `
+                <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M31.5 12.5H45.5C47.7 12.5 48.8 13.6 48.8 15.8V84.2C48.8 86.4 47.7 87.5 45.5 87.5H31.5C20.2 87.5 12.5 79.4 12.5 68.2V31.8C12.5 20.6 20.2 12.5 31.5 12.5ZM31.5 18.7C24 18.7 18.7 24.3 18.7 31.8V68.2C18.7 75.7 24 81.3 31.5 81.3H42.6V18.7H31.5Z"/>
+                    <circle cx="31.2" cy="34.8" r="7.2"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M59.5 12.5H68.5C79.8 12.5 87.5 20.6 87.5 31.8V68.2C87.5 79.4 79.8 87.5 68.5 87.5H59.5C57.3 87.5 56.2 86.4 56.2 84.2V15.8C56.2 13.6 57.3 12.5 59.5 12.5ZM71 46.2C66.9 46.2 63.6 49.5 63.6 53.6C63.6 57.7 66.9 61 71 61C75.1 61 78.4 57.7 78.4 53.6C78.4 49.5 75.1 46.2 71 46.2Z"/>
+                </svg>
+            `,
+            // Logotipo oficial PS4
+            ps4: `
+                <svg viewBox="0 0 228 80" fill="none" aria-hidden="true">
+                    <path d="M6 14 H56 A13 13 0 0 1 56 40 H23 A13 13 0 0 0 10 53 V70" stroke="currentColor" stroke-width="8" stroke-linecap="butt"/>
+                    <path d="M72 66 H94 A13 13 0 0 0 107 53 V27 A13 13 0 0 1 120 14 H142" stroke="currentColor" stroke-width="8" stroke-linecap="butt"/>
+                    <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M197 10 H208 V54 H222 V62 H208 V70 H200 V62 H152 C144 62 142 54.5 150 48 L197 10 Z M200 54 V18.4 L156 54 H200 Z"/>
+                </svg>
+            `,
+            // Logotipo oficial PS3
+            ps3: `
+                <svg viewBox="0 0 222 80" fill="none" aria-hidden="true">
+                    <path d="M6 14 H56 A13 13 0 0 1 56 40 H23 A13 13 0 0 0 10 53 V70" stroke="currentColor" stroke-width="8" stroke-linecap="butt"/>
+                    <path d="M72 66 H94 A13 13 0 0 0 107 53 V27 A13 13 0 0 1 120 14 H142" stroke="currentColor" stroke-width="8" stroke-linecap="butt"/>
+                    <path d="M152 14 H198 A13 13 0 0 1 198 40 H152 M198 40 A13 13 0 0 1 198 66 H152" stroke="currentColor" stroke-width="8" stroke-linecap="butt"/>
+                </svg>
+            `,
+            // Emblema clásico de PlayStation (para marca de agua derecha de PS4 y PS3)
+            psMark: `
+                <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                    <path d="M41.2 20.5 V74.5 L53.0 79.5 V30.6 L58.8 33.1 V50.0 C61.2 52.6 64.8 53.3 67.6 51.7 C70.5 50.0 71.3 45.6 71.2 39.8 C71.0 33.5 68.2 28.8 61.5 25.8 C55.5 23.1 48.2 21.5 41.2 20.5 Z"/>
+                    <path d="M38.3 53.9 C27.2 55.8 17.6 58.6 13.8 62.5 C11.4 64.9 11.5 68.1 14.4 70.4 C17.8 73.1 24.4 74.1 32.0 72.7 C34.3 72.3 36.4 71.7 38.3 71.0 V65.6 C34.5 66.9 29.8 67.8 26.2 67.7 C24.0 67.6 23.1 66.6 23.8 65.0 C24.5 63.6 27.6 62.4 38.3 60.1 Z"/>
+                    <path d="M55.9 59.3 C63.2 56.7 69.8 55.3 74.6 55.8 C80.2 56.4 85.4 59.6 87.3 62.5 C88.6 64.5 87.7 66.5 84.8 67.8 L55.9 78.5 V71.6 L78.8 63.6 C76.6 62.0 74.2 60.8 72.0 61.0 C67.8 61.4 61.8 63.3 55.9 65.5 Z"/>
+                </svg>
+            `,
+            // GamePad característico de Wii U
+            wiiu: `
+                <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M22 25H78C86.8 25 93 31.2 93 40V60C93 68.8 86.8 75 78 75H22C13.2 75 7 68.8 7 60V40C7 31.2 13.2 25 22 25ZM31 35C29.3 35 28 36.3 28 38V62C28 63.7 29.3 65 31 65H69C70.7 65 72 63.7 72 62V38C72 36.3 70.7 35 69 35H31ZM17.5 42C14.7 42 12.5 44.2 12.5 47C12.5 49.8 14.7 52 17.5 52C20.3 52 22.5 49.8 22.5 47C22.5 44.2 20.3 42 17.5 42ZM82.5 42C79.7 42 77.5 44.2 77.5 47C77.5 49.8 79.7 52 82.5 52C85.3 52 87.5 49.8 87.5 47C87.5 44.2 85.3 42 82.5 42ZM16 57H19V63H16V57ZM14.5 58.5H20.5V61.5H14.5V58.5ZM80.5 57.5C79.1 57.5 78 58.6 78 60C78 61.4 79.1 62.5 80.5 62.5C81.9 62.5 83 61.4 83 60C83 58.6 81.9 57.5 80.5 57.5ZM85 55C83.6 55 82.5 56.1 82.5 57.5C82.5 58.9 83.6 60 85 60C86.4 60 87.5 58.9 87.5 57.5C87.5 56.1 86.4 55 85 55Z"/>
+                </svg>
+            `
+        };
+
+        // =========================================================
+        // 3. METADATOS VISUALES DE LAS 4 CONSOLAS
+        // =========================================================
+        const CONSOLES = [
+            {
+                id: 'switch',
+                name: 'Nintendo Switch',
+                shortName: 'Switch',
+                bg: '#E60012',
+                badgeBg: 'rgba(255, 255, 255, 0.16)',
+                shadow: '0 14px 28px -10px rgba(230, 0, 18, 0.38)',
+                icon: PLATFORM_ICONS.switch,
+                badgeIconClass: '[&>svg]:w-7 [&>svg]:h-7',
+                footerIconClass: '[&>svg]:w-5 [&>svg]:h-5',
+                coverGradient: 'from-[#E60012] via-[#b8000e] to-[#4a040a]'
+            },
+            {
+                id: 'ps4',
+                name: 'PlayStation 4',
+                shortName: 'PS4',
+                bg: '#0070D1',
+                badgeBg: 'rgba(255, 255, 255, 0.16)',
+                shadow: '0 14px 28px -10px rgba(0, 112, 209, 0.36)',
+                icon: PLATFORM_ICONS.ps4,
+                watermarkIcon: PLATFORM_ICONS.psMark,
+                badgeIconClass: '[&>svg]:w-10 [&>svg]:h-10',
+                footerIconClass: '[&>svg]:w-7 [&>svg]:h-7',
+                coverGradient: 'from-[#0070D1] via-[#004c91] to-[#021b36]'
+            },
+            {
+                id: 'ps3',
+                name: 'PlayStation 3',
+                shortName: 'PS3',
+                bg: '#18181B',
+                badgeBg: 'rgba(255, 255, 255, 0.14)',
+                shadow: '0 14px 28px -10px rgba(24, 24, 27, 0.36)',
+                icon: PLATFORM_ICONS.ps3,
+                watermarkIcon: PLATFORM_ICONS.psMark,
+                badgeIconClass: '[&>svg]:w-10 [&>svg]:h-10',
+                footerIconClass: '[&>svg]:w-7 [&>svg]:h-7',
+                coverGradient: 'from-[#27272a] via-[#18181b] to-[#09090b]'
+            },
+            {
+                id: 'wiiu',
+                name: 'WII U',
+                shortName: 'Wii U',
+                bg: '#009AC7',
+                badgeBg: 'rgba(255, 255, 255, 0.18)',
+                shadow: '0 14px 28px -10px rgba(0, 154, 199, 0.36)',
+                icon: PLATFORM_ICONS.wiiu,
+                badgeIconClass: '[&>svg]:w-7 [&>svg]:h-7',
+                footerIconClass: '[&>svg]:w-5 [&>svg]:h-5',
+                coverGradient: 'from-[#009AC7] via-[#006d8f] to-[#042d3d]'
+            }
+        ];
+
+        const CONSOLES_BY_ID = Object.fromEntries(CONSOLES.map(c => [c.id, c]));
+
+        // =========================================================
+        // 4. ESTADO DE LA APLICACIÓN
+        // =========================================================
+        let allGames = [];
+        let activeConsoleId = null;
+        let currentFilter = 'Todos';
+        let currentSearch = '';
+        let cartIds = [];
+        let activeDetailGameId = null;
+        let toastTimer = null;
+
+        // =========================================================
+        // 5. REFERENCIAS AL DOM
+        // =========================================================
+        const viewIndex = document.getElementById('view-index');
+        const viewCatalog = document.getElementById('view-catalog');
+        const consoleListEl = document.getElementById('console-list');
+        const syncStatusLabel = document.getElementById('sync-status-label');
+
+        const catalogSearchInput = document.getElementById('catalog-search-input');
+        const catalogGamesList = document.getElementById('catalog-games-list');
+        const catalogEmptyState = document.getElementById('catalog-empty-state');
+        const catalogFooterBar = document.getElementById('catalog-footer-bar');
+        const catalogWatermark = document.getElementById('catalog-watermark');
+        const catalogConsoleIcon = document.getElementById('catalog-console-icon');
+        const catalogConsoleTitle = document.getElementById('catalog-console-title');
+        const catalogHeaderCounter = document.getElementById('catalog-header-counter');
+        const catalogFooterNote = document.getElementById('catalog-footer-note');
+        const filterAllLabel = document.getElementById('filter-all-label');
+
+        const homeCartBadge = document.getElementById('home-cart-badge');
+        const catalogCartBtn = document.getElementById('catalog-cart-btn');
+        const catalogCartBadge = document.getElementById('catalog-cart-badge');
+
+        const detailOverlay = document.getElementById('detail-overlay');
+        const detailPanel = document.getElementById('detail-panel');
+        const detailHeaderLabel = document.getElementById('detail-header-label');
+        const detailHeaderDot = document.getElementById('detail-header-dot');
+        const detailBody = document.getElementById('detail-body');
+        const detailFooter = document.getElementById('detail-footer');
+
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartPanel = document.getElementById('cart-panel');
+        const cartModalCountPill = document.getElementById('cart-modal-count-pill');
+        const cartEmptyView = document.getElementById('cart-empty-view');
+        const cartContentView = document.getElementById('cart-content-view');
+        const cartItemsList = document.getElementById('cart-items-list');
+        const cartSubtotalLabel = document.getElementById('cart-subtotal-label');
+        const cartSubtotalAmount = document.getElementById('cart-subtotal-amount');
+        const cartWhatsappLink = document.getElementById('cart-whatsapp-link');
+        const cartWhatsappBtnText = document.getElementById('cart-whatsapp-btn-text');
+
+        const infoOverlay = document.getElementById('info-overlay');
+        const infoPanel = document.getElementById('info-panel');
+
+        // =========================================================
+        // 6. UTILIDADES DE FORMATO, CSV Y DATOS
+        // =========================================================
+        function escapeHTML(str) {
+            return String(str === null || str === undefined ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatCLP(value) {
+            const num = Math.round(Number(value) || 0);
+            return '$' + num.toLocaleString('es-CL');
+        }
+
+        function parseCleanInt(raw) {
+            let str = String(raw || '').trim();
+            if (!str) return 0;
+            // Elimina decimales finales (ej. .00 o ,00) si Google Sheets exporta moneda con centavos
+            str = str.replace(/[.,]\d{1,2}$/, '');
+            const digits = str.replace(/[^\d]/g, '');
+            return digits ? parseInt(digits, 10) : 0;
+        }
+
+        function normalizeConsoleId(raw) {
+            const cleaned = String(raw || '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]/g, '');
+            if (cleaned.includes('switch') || cleaned === 'nsw') return 'switch';
+            if (cleaned.includes('ps4') || cleaned.includes('playstation4')) return 'ps4';
+            if (cleaned.includes('ps3') || cleaned.includes('playstation3')) return 'ps3';
+            if (cleaned.includes('wiiu')) return 'wiiu';
+            return '';
+        }
+
+        function getGameStatus(game) {
+            const raw = String(game.availability || 'Disponible').trim().toLowerCase();
+            if (raw.includes('vendid') || raw.includes('agotad') || raw === 'sold') return 'Vendido';
+            if (raw.includes('reserv') || raw.includes('apartad') || raw === 'reserved') return 'Reservado';
+            return 'Disponible';
+        }
+
+        function isGameAvailable(game) {
+            return getGameStatus(game) === 'Disponible';
+        }
+
+        function getGamesByConsole(consoleId) {
+            return allGames.filter(g => g.consoleId === consoleId);
+        }
+
+        function getAvailableCount(consoleId) {
+            return allGames.filter(g => g.consoleId === consoleId && isGameAvailable(g)).length;
+        }
+
+        function findGameById(gameId) {
+            return allGames.find(g => g.id === gameId) || null;
+        }
+
+        /**
+         * Parser CSV RFC-4180 robusto (soporta comillas, comas internas, saltos de línea y BOM)
+         */
+        function parseCSVRows(csvText) {
+            const rows = [];
+            let currentRow = [];
+            let currentVal = '';
+            let inQuotes = false;
+            const clean = String(csvText || '').replace(/^\uFEFF/, '').trim();
+
+            for (let i = 0; i < clean.length; i++) {
+                const ch = clean[i];
+                const next = clean[i + 1];
+
+                if (inQuotes) {
+                    if (ch === '"' && next === '"') {
+                        currentVal += '"';
+                        i++;
+                    } else if (ch === '"') {
+                        inQuotes = false;
+                    } else {
+                        currentVal += ch;
+                    }
+                } else {
+                    if (ch === '"') {
+                        inQuotes = true;
+                    } else if (ch === ',') {
+                        currentRow.push(currentVal);
+                        currentVal = '';
+                    } else if (ch === '\r' && next === '\n') {
+                        currentRow.push(currentVal);
+                        rows.push(currentRow);
+                        currentRow = [];
+                        currentVal = '';
+                        i++;
+                    } else if (ch === '\n' || ch === '\r') {
+                        currentRow.push(currentVal);
+                        rows.push(currentRow);
+                        currentRow = [];
+                        currentVal = '';
+                    } else {
+                        currentVal += ch;
+                    }
+                }
+            }
+
+            if (currentVal.length > 0 || currentRow.length > 0) {
+                currentRow.push(currentVal);
+                rows.push(currentRow);
+            }
+
+            return rows;
+        }
+
+        /**
+         * Convierte texto CSV (local o de Google Sheets) en el arreglo tipado de juegos
+         */
+        function parseCSVToGames(csvText) {
+            const rows = parseCSVRows(csvText);
+            if (rows.length < 2) return [];
+
+            const rawHeaders = rows[0].map(h => String(h || '').trim().toLowerCase());
+            const headerIndex = {};
+            rawHeaders.forEach((h, idx) => {
+                headerIndex[h] = idx;
+            });
+
+            const getCol = (row, ...names) => {
+                for (const name of names) {
+                    const idx = headerIndex[name];
+                    if (idx !== undefined && row[idx] !== undefined) {
+                        return String(row[idx]).trim();
+                    }
+                }
+                return '';
+            };
+
+            const parsed = [];
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                if (!row || row.length < 3) continue;
+
+                const title = getCol(row, 'titulo', 'título', 'nombre', 'juego');
+                const consoleId = normalizeConsoleId(getCol(row, 'consola', 'plataforma'));
+                if (!title || !consoleId || !CONSOLES_BY_ID[consoleId]) continue;
+
+                const consoleInfo = CONSOLES_BY_ID[consoleId];
+                const id = getCol(row, 'id') || `${consoleId}-${String(i).padStart(3, '0')}`;
+                const rawCondition = getCol(row, 'estado', 'condicion', 'condición').toUpperCase();
+                const condition = rawCondition.includes('ABIERTO') ? 'ABIERTO' : 'SELLADO';
+
+                const priceNum = parseCleanInt(getCol(row, 'precio', 'precio (clp)', 'precio_clp', 'precio bodega'));
+                const refPriceNum = parseCleanInt(getCol(row, 'precio_ref', 'referencia', 'precio ref'));
+
+                const availability = getCol(row, 'disponibilidad', 'stock', 'status') || 'Disponible';
+                const mcRaw = getCol(row, 'metacritic', 'nota', 'score');
+                const mcDigits = mcRaw.replace(/[^\d]/g, '');
+                const parsedMc = mcDigits ? Math.min(100, parseInt(mcDigits, 10)) : null;
+
+                const genre = getCol(row, 'genero', 'género', 'tags');
+                const description = getCol(row, 'descripcion', 'descripción', 'resena', 'reseña');
+                const photo = getCol(row, 'foto', 'imagen', 'caratula', 'carátula');
+
+                parsed.push({
+                    id,
+                    consoleId,
+                    consoleName: consoleInfo.name,
+                    title,
+                    condition,
+                    priceNum,
+                    refPriceNum,
+                    availability,
+                    metacritic: parsedMc,
+                    genre,
+                    description,
+                    photo
+                });
+            }
+
+            return parsed;
+        }
+
+        // =========================================================
+        // 7. AVISOS TOAST Y CARRITO
+        // =========================================================
+        function showToast(message, isSuccess = true) {
+            const box = document.getElementById('toast-box');
+            const dot = document.getElementById('toast-dot');
+            const text = document.getElementById('toast-message');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            text.textContent = message;
+            dot.className = 'h-2 w-2 rounded-full shrink-0 ' + (isSuccess ? 'bg-emerald-400' : 'bg-amber-400');
+
+            box.classList.remove('hidden');
+            box.classList.add('inline-flex');
+            requestAnimationFrame(() => {
+                box.classList.remove('opacity-0', '-translate-y-2');
+            });
+
+            toastTimer = setTimeout(() => {
+                box.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => {
+                    box.classList.add('hidden');
+                    box.classList.remove('inline-flex');
+                }, 200);
+            }, 2200);
+        }
+
+        function isInCart(gameId) {
+            return cartIds.includes(gameId);
+        }
+
+        function animateCartBadges() {
+            [homeCartBadge, catalogCartBadge].forEach(badge => {
+                if (!badge) return;
+                badge.classList.remove('cart-pop');
+                void badge.offsetWidth;
+                badge.classList.add('cart-pop');
+            });
+        }
+
+        function updateCartUI() {
+            // Limpia del carrito cualquier juego que ya no esté disponible o ya no exista
+            cartIds = cartIds.filter(id => {
+                const g = findGameById(id);
+                return g && isGameAvailable(g);
+            });
+
+            const count = cartIds.length;
+            homeCartBadge.textContent = count;
+            catalogCartBadge.textContent = count;
+            cartModalCountPill.textContent = count;
+        }
+
+        function toggleCartItem(gameId) {
+            const game = findGameById(gameId);
+            if (!game) return;
+
+            if (!isGameAvailable(game)) {
+                showToast('Este juego ya no está disponible', false);
+                return;
+            }
+
+            const idx = cartIds.indexOf(gameId);
+            if (idx === -1) {
+                cartIds.push(gameId);
+                showToast(`Agregado: ${game.title}`);
+            } else {
+                cartIds.splice(idx, 1);
+                showToast(`Quitado del carrito`, false);
+            }
+
+            updateCartUI();
+            animateCartBadges();
+            if (activeConsoleId) renderCatalog();
+            if (activeDetailGameId === gameId && !detailOverlay.classList.contains('hidden')) {
+                renderDetailModal();
+            }
+            if (!cartOverlay.classList.contains('hidden')) {
+                renderCartModal();
+            }
+        }
+
+        function buildWhatsAppURL(items) {
+            const lines = ['Hola! Quiero reservar estos juegos de la venta de bodega:', ''];
+            let total = 0;
+
+            items.forEach(item => {
+                const consoleInfo = CONSOLES_BY_ID[item.consoleId];
+                const condLabel = item.condition === 'SELLADO' ? 'Sellado' : 'Abierto';
+                total += item.priceNum;
+                lines.push(`• ${item.title} (${consoleInfo.shortName} · ${condLabel}) — ${formatCLP(item.priceNum)}`);
+            });
+
+            lines.push('');
+            lines.push(`Total estimado: ${formatCLP(total)}`);
+            return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
+        }
+
+        // =========================================================
+        // 8. COMPONENTE DE CARÁTULA (CON RESPALDO ILUSTRADO)
+        // =========================================================
+        function resolvePhotoSrc(photo) {
+            const clean = String(photo || '').trim();
+            if (!clean) return '';
+            if (/^https?:\/\//i.test(clean)) return clean;
+            if (clean.includes('/')) return clean;
+            return FOTO_BASE_PATH + clean;
+        }
+
+        function buildCoverMarkup(game, size = 'card', isSold = false) {
+            const consoleInfo = CONSOLES_BY_ID[game.consoleId] || CONSOLES[0];
+            const src = resolvePhotoSrc(game.photo);
+
+            const sizeClasses = size === 'detail'
+                ? 'w-28 h-40 rounded-2xl'
+                : size === 'mini'
+                    ? 'w-11 h-16 rounded-lg'
+                    : 'w-[76px] h-[112px] rounded-xl';
+
+            const frameClasses = isSold
+                ? 'border-neutral-300/70 grayscale opacity-55'
+                : 'border-neutral-200/80 shadow-sm';
+
+            const fallbackHtml = `
+                <div class="cover-fallback absolute inset-0 bg-gradient-to-br ${consoleInfo.coverGradient} p-2 flex flex-col justify-start text-white select-none">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="inline-flex items-center justify-center rounded-md bg-white/20 px-1.5 py-0.5 text-[7px] font-black tracking-wider uppercase">
+                            ${escapeHTML(consoleInfo.shortName)}
+                        </span>
+                    </div>
+                </div>
+            `;
+
+            const imgHtml = src
+                ? `<img
+                    src="${escapeHTML(src)}"
+                    alt="${escapeHTML(game.title)}"
+                    loading="lazy"
+                    class="relative z-10 w-full h-full object-cover"
+                    onerror="this.style.display='none'"
+                />`
+                : '';
+
+            return `
+                <div class="relative ${sizeClasses} shrink-0 overflow-hidden bg-neutral-100 border ${frameClasses} transition-all">
+                    ${fallbackHtml}
+                    ${imgHtml}
+                </div>
+            `;
+        }
+
+        function getMetacriticStyles(score) {
+            if (score === null || score === undefined || Number.isNaN(score)) {
+                return { bg: 'bg-neutral-100', text: 'text-neutral-500', label: 'Sin nota' };
+            }
+            if (score >= 75) {
+                return { bg: 'bg-[#66CC33]', text: 'text-white', label: 'Aclamado' };
+            }
+            if (score >= 50) {
+                return { bg: 'bg-[#FFCC33]', text: 'text-[#111827]', label: 'Mixto' };
+            }
+            return { bg: 'bg-[#FF0000]', text: 'text-white', label: 'Nicho' };
+        }
+
+        // =========================================================
+        // 9. RENDERIZADO: VISTA 1 (INDEX DE 4 CONSOLAS)
+        // =========================================================
+        function renderCards() {
+            consoleListEl.innerHTML = CONSOLES.map((c, idx) => {
+                const available = getAvailableCount(c.id);
+                const total = getGamesByConsole(c.id).length;
+                const availText = available === 1 ? '1 disponible' : `${available} disponibles`;
+
+                return `
+                    <button
+                        type="button"
+                        data-console-id="${c.id}"
+                        class="console-card group relative w-full overflow-hidden rounded-[28px] p-5 text-left text-white cursor-pointer animate-fade-up focus:outline-none focus-visible:ring-4 focus-visible:ring-neutral-900/20"
+                        style="background-color: ${c.bg}; box-shadow: ${c.shadow}; animation-delay: ${80 + idx * 55}ms;"
+                    >
+                        <!-- Marca de agua gigante sutil -->
+                        <div class="pointer-events-none absolute -right-6 -bottom-7 w-40 h-40 text-white/10 transition-transform duration-300 group-hover:scale-105 [&>svg]:w-full [&>svg]:h-full">
+                            ${c.watermarkIcon || c.icon}
+                        </div>
+
+                        <!-- Fila superior: ícono + nombre + contador -->
+                        <div class="relative z-10 flex items-center gap-3.5 mb-5">
+                            <div
+                                class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 text-white backdrop-blur-sm ${c.badgeIconClass}"
+                                style="background-color: ${c.badgeBg};"
+                            >
+                                ${c.icon}
+                            </div>
+                            <div class="min-w-0">
+                                <h2 class="text-[21px] font-extrabold tracking-tight leading-tight">
+                                    ${escapeHTML(c.name)}
+                                </h2>
+                                <p class="text-xs font-semibold text-white/85 mt-0.5 tabular-nums">
+                                    ${availText}${total > available ? ` · ${total} en total` : ''}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Barra blanca inferior alineada -->
+                        <div class="relative z-10 flex items-center justify-between rounded-full bg-white px-4 py-2.5 text-[#111827] shadow-sm transition-transform duration-200 group-hover:translate-x-0.5">
+                            <span class="text-xs font-extrabold tracking-tight">Ver catálogo</span>
+                            <svg class="w-4 h-4 text-[#111827] transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // =========================================================
+        // 10. RENDERIZADO: VISTA 2 (CATÁLOGO DE LA CONSOLA ACTIVA)
+        // =========================================================
+        function updateCatalogTheme(consoleInfo) {
+            catalogFooterBar.style.backgroundColor = consoleInfo.bg;
+            catalogWatermark.innerHTML = consoleInfo.watermarkIcon || consoleInfo.icon;
+            catalogConsoleIcon.className = `w-8 h-8 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0 text-white ${consoleInfo.footerIconClass}`;
+            catalogConsoleIcon.innerHTML = consoleInfo.icon;
+            catalogConsoleTitle.textContent = consoleInfo.name;
+            catalogSearchInput.placeholder = `Buscar en ${consoleInfo.name}...`;
+            catalogCartBtn.style.color = consoleInfo.bg;
+            catalogCartBadge.style.borderColor = consoleInfo.bg;
+            catalogFooterNote.textContent = `Catálogo ${consoleInfo.name} · Precios en CLP`;
+        }
+
+        function updateFilterPillsUI() {
+        // Filtros del catálogo (Todos, Disponibles, Menor precio, Más popular, Juegos nuevos, Juegos usados)
+        document.querySelectorAll('.filter-pill').forEach(pill => {
+                const isActive = pill.dataset.filter === currentFilter;
+                pill.classList.toggle('bg-[#111827]', isActive);
+                pill.classList.toggle('text-white', isActive);
+                pill.classList.toggle('bg-neutral-100', !isActive);
+                pill.classList.toggle('text-neutral-700', !isActive);
+                pill.classList.toggle('hover:bg-neutral-200', !isActive);
+            });
+        }
+
+        function renderCatalog() {
+            if (!activeConsoleId || !CONSOLES_BY_ID[activeConsoleId]) return;
+
+            const consoleInfo = CONSOLES_BY_ID[activeConsoleId];
+            const consoleGames = getGamesByConsole(activeConsoleId);
+            const availableCount = getAvailableCount(activeConsoleId);
+
+            catalogHeaderCounter.textContent = availableCount === 1
+                ? '1 disponible'
+                : `${availableCount} disponibles`;
+            filterAllLabel.textContent = `Todos (${consoleGames.length})`;
+            updateFilterPillsUI();
+
+            // 1. Filtrado por búsqueda y estado
+            const q = currentSearch.trim().toLowerCase();
+            let list = consoleGames.filter(game => {
+                if (currentFilter === 'Disponibles' && !isGameAvailable(game)) return false;
+                if (currentFilter === 'Sellado' && game.condition !== 'SELLADO') return false;
+                if (currentFilter === 'Abierto' && game.condition !== 'ABIERTO') return false;
+                if (q) {
+                    const haystack = `${game.title} ${game.genre} ${game.description}`.toLowerCase();
+                    if (!haystack.includes(q)) return false;
+                }
+                return true;
+            });
+
+            // 2. Ordenamiento según filtro seleccionado
+            if (currentFilter === 'Popular') {
+                list = [...list].sort((a, b) => {
+                    const scoreA = a.metacritic !== null ? a.metacritic : -1;
+                    const scoreB = b.metacritic !== null ? b.metacritic : -1;
+                    if (scoreB !== scoreA) return scoreB - scoreA;
+                    return a.priceNum - b.priceNum;
+                });
+            } else if (currentFilter === 'MenorPrecio') {
+                list = [...list].sort((a, b) => a.priceNum - b.priceNum);
+            }
+
+            if (list.length === 0) {
+                catalogGamesList.innerHTML = '';
+                catalogEmptyState.classList.remove('hidden');
+                return;
+            }
+
+            catalogEmptyState.classList.add('hidden');
+
+            catalogGamesList.innerHTML = list.map(game => {
+                const status = getGameStatus(game);
+                const isReserved = status === 'Reservado';
+                const isSold = status === 'Vendido';
+                const inCart = isInCart(game.id);
+                const mcStyle = getMetacriticStyles(game.metacritic);
+                const mcText = game.metacritic !== null ? game.metacritic : 'N/A';
+
+                // =======================================================
+                // ESTADO: VENDIDO (sin botones, tarjeta gris y misma altura)
+                // =======================================================
+                if (isSold) {
+                    return `
+                        <article class="rounded-[24px] border border-neutral-200 bg-neutral-100/95 p-3.5 select-none transition-all">
+                            <div class="flex gap-3.5">
+                                <div class="shrink-0 flex items-center">
+                                    ${buildCoverMarkup(game, 'card', true)}
+                                </div>
+
+                                <div class="flex-1 min-w-0 flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-start justify-between gap-2">
+                                            <h3 class="text-[14px] font-extrabold text-neutral-500 leading-snug line-clamp-2">
+                                                ${escapeHTML(game.title)}
+                                            </h3>
+                                            <span title="Nota Metacritic" class="shrink-0 inline-flex items-center justify-center rounded-lg px-1.5 py-0.5 text-[10px] font-black tabular-nums bg-neutral-200 text-neutral-500">
+                                                ${mcText}
+                                            </span>
+                                        </div>
+
+                                        <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                                            <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide bg-neutral-200/80 text-neutral-500 border border-neutral-300/60">
+                                                ${escapeHTML(game.condition)}
+                                            </span>
+                                        </div>
+
+                                        ${game.genre ? `<p class="text-[11px] font-medium text-neutral-400 mt-1 truncate">${escapeHTML(game.genre)}</p>` : ''}
+                                    </div>
+
+                                    <!-- Misma estructura de 2 filas (precio + estado) para mantener exactamente la altura -->
+                                    <div class="mt-2.5 space-y-2">
+                                        <div class="flex items-baseline gap-1.5 flex-wrap">
+                                            <span class="text-[17px] font-black text-neutral-400 line-through tabular-nums tracking-tight">
+                                                ${formatCLP(game.priceNum)}
+                                            </span>
+                                        </div>
+
+                                        <div class="flex items-center justify-end gap-2 w-full min-h-[30px]">
+                                            <div class="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-neutral-200/90 border border-neutral-300/80 px-2.5 py-1.5 text-[11px] font-extrabold tracking-tight text-neutral-500 select-none cursor-default">
+                                                <svg class="w-3 h-3 text-neutral-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                                </svg>
+                                                <span>Vendido</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }
+
+                // =======================================================
+                // ESTADOS: DISPONIBLE Y RESERVADO
+                // =======================================================
+                const condBadge = game.condition === 'SELLADO'
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'
+                    : 'bg-sky-50 text-sky-700 border border-sky-200/70';
+
+                const cardFrameClass = isReserved
+                    ? 'border-amber-200/90 bg-white shadow-[0_2px_10px_rgba(217,119,6,0.06)]'
+                    : inCart
+                        ? 'border-emerald-300 bg-emerald-50/20 shadow-[0_2px_10px_rgba(17,24,39,0.04)]'
+                        : 'border-neutral-200/90 bg-white shadow-[0_2px_10px_rgba(17,24,39,0.04)]';
+
+                const refHtml = game.refPriceNum > game.priceNum
+                    ? `<span class="text-[11px] font-medium text-neutral-400 line-through tabular-nums">${formatCLP(game.refPriceNum)}</span>`
+                    : '';
+
+                const rightSlotHtml = isReserved
+                    ? `<div class="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-amber-300/90 bg-amber-50 px-2.5 py-1.5 text-[11px] font-extrabold tracking-tight text-amber-800 select-none cursor-default">
+                           <span class="h-1.5 w-1.5 rounded-full bg-amber-500 shrink-0"></span>
+                           <span>Reservado</span>
+                       </div>`
+                    : inCart
+                        ? `<button type="button" data-cart-toggle="${escapeHTML(game.id)}" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-3 py-1.5 text-[11px] font-bold shadow-sm transition-all cursor-pointer">
+                               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                               <span>En carrito</span>
+                           </button>`
+                        : `<button type="button" data-cart-toggle="${escapeHTML(game.id)}" class="shrink-0 whitespace-nowrap rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-95 text-white px-3 py-1.5 text-[11px] font-bold shadow-sm transition-all cursor-pointer">+ Al carrito</button>`;
+
+                return `
+                    <article class="rounded-[24px] border p-3.5 transition-all ${cardFrameClass}">
+                        <div class="flex gap-3.5">
+                            <!-- Carátula clickeable centrada verticalmente para mantener alineación en todos los estados -->
+                            <button type="button" data-detail-id="${escapeHTML(game.id)}" class="flex items-center text-left focus:outline-none cursor-pointer shrink-0">
+                                ${buildCoverMarkup(game, 'card', false)}
+                            </button>
+
+                            <!-- Información del juego -->
+                            <div class="flex-1 min-w-0 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-start justify-between gap-2">
+                                        <button type="button" data-detail-id="${escapeHTML(game.id)}" class="text-left cursor-pointer group">
+                                            <h3 class="text-[14px] font-extrabold text-[#111827] leading-snug group-hover:underline line-clamp-2">
+                                                ${escapeHTML(game.title)}
+                                            </h3>
+                                        </button>
+                                        <!-- Mini nota Metacritic -->
+                                        <span title="Nota Metacritic" class="shrink-0 inline-flex items-center justify-center rounded-lg px-1.5 py-0.5 text-[10px] font-black tabular-nums ${mcStyle.bg} ${mcStyle.text}">
+                                            ${mcText}
+                                        </span>
+                                    </div>
+
+                                    <!-- Etiqueta de estado físico -->
+                                    <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                                        <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${condBadge}">
+                                            ${escapeHTML(game.condition)}
+                                        </span>
+                                    </div>
+
+                                    ${game.genre ? `<p class="text-[11px] font-medium text-neutral-500 mt-1 truncate">${escapeHTML(game.genre)}</p>` : ''}
+                                </div>
+
+                                <!-- Precio en línea propia + barra inferior de acciones alineada a extremos -->
+                                <div class="mt-2.5 space-y-2">
+                                    <div class="flex items-baseline gap-1.5 flex-wrap">
+                                        <span class="text-[17px] font-black ${isReserved ? 'text-neutral-700' : 'text-[#111827]'} tabular-nums tracking-tight">
+                                            ${formatCLP(game.priceNum)}
+                                        </span>
+                                        ${refHtml}
+                                    </div>
+
+                                    <div class="flex items-center justify-between gap-2 w-full min-h-[30px]">
+                                        <button
+                                            type="button"
+                                            data-detail-id="${escapeHTML(game.id)}"
+                                            class="shrink-0 whitespace-nowrap rounded-full bg-neutral-100 hover:bg-neutral-200 active:scale-95 text-neutral-700 px-3 py-1.5 text-[11px] font-bold transition-all cursor-pointer"
+                                        >
+                                            Ver más
+                                        </button>
+                                        ${rightSlotHtml}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // =========================================================
+        // 11. NAVEGACIÓN ENTRE INDEX Y CATÁLOGO
+        // =========================================================
+        function openConsoleCatalog(consoleId) {
+            const consoleInfo = CONSOLES_BY_ID[consoleId];
+            if (!consoleInfo) return;
+
+            activeConsoleId = consoleId;
+            currentFilter = 'Todos';
+            currentSearch = '';
+            catalogSearchInput.value = '';
+
+            updateCatalogTheme(consoleInfo);
+            renderCatalog();
+
+            viewIndex.classList.add('hidden');
+            viewCatalog.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function goBackToIndex() {
+            activeConsoleId = null;
+            viewCatalog.classList.add('hidden');
+            viewIndex.classList.remove('hidden');
+            renderCards();
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        // =========================================================
+        // 12. MODAL DE DETALLE ("VER MÁS")
+        // =========================================================
+        function renderDetailModal() {
+            const game = findGameById(activeDetailGameId);
+            if (!game) return;
+
+            const status = getGameStatus(game);
+            if (status === 'Vendido') {
+                closeDetailModal();
+                return;
+            }
+
+            const consoleInfo = CONSOLES_BY_ID[game.consoleId] || CONSOLES[0];
+            const isReserved = status === 'Reservado';
+            const inCart = isInCart(game.id);
+            const mcStyle = getMetacriticStyles(game.metacritic);
+            const mcScoreText = game.metacritic !== null ? game.metacritic : 'N/A';
+
+            detailHeaderLabel.style.color = consoleInfo.bg;
+            detailHeaderDot.style.backgroundColor = consoleInfo.bg;
+            detailHeaderLabel.lastChild.textContent = ` ${consoleInfo.name}`;
+
+            const condBadge = game.condition === 'SELLADO'
+                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                : 'bg-sky-50 text-sky-700 border border-sky-200';
+
+            const savings = game.refPriceNum > game.priceNum ? game.refPriceNum - game.priceNum : 0;
+            const tags = game.genre
+                ? game.genre.split('·').map(t => t.trim()).filter(Boolean)
+                : [];
+
+            detailBody.innerHTML = `
+                <div class="flex gap-4">
+                    ${buildCoverMarkup(game, 'detail', false)}
+                    <div class="flex-1 min-w-0 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                                <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${condBadge}">
+                                    ${escapeHTML(game.condition)}
+                                </span>
+                                ${isReserved ? `<span class="inline-flex items-center gap-1 rounded-lg border border-amber-300/90 bg-amber-50 text-amber-800 px-2 py-0.5 text-[10px] font-extrabold uppercase"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>Reservado</span>` : ''}
+                            </div>
+                            <h3 class="text-lg font-extrabold text-[#111827] leading-tight">
+                                ${escapeHTML(game.title)}
+                            </h3>
+                        </div>
+
+                        <div class="mt-3">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Precio venta de bodega</p>
+                            <div class="flex items-baseline gap-2 mt-0.5">
+                                <span class="text-2xl font-black text-[#111827] tabular-nums">${formatCLP(game.priceNum)}</span>
+                                ${game.refPriceNum > game.priceNum ? `<span class="text-xs font-semibold text-neutral-400 line-through tabular-nums">${formatCLP(game.refPriceNum)}</span>` : ''}
+                            </div>
+                            ${savings > 0 ? `<p class="text-[11px] font-bold text-emerald-600 mt-0.5">Ahorras ${formatCLP(savings)} vs. referencia</p>` : ''}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caja Metacritic -->
+                <div class="flex items-center justify-between rounded-2xl bg-neutral-50 border border-neutral-200/80 p-3.5">
+                    <div>
+                        <p class="text-xs font-extrabold text-[#111827]">Nota promedio en Metacritic</p>
+                        <p class="text-[11px] text-neutral-500 mt-0.5">
+                            ${game.metacritic !== null ? `Recepción crítica: ${mcStyle.label}` : 'Juego de nicho sin puntaje consolidado'}
+                        </p>
+                    </div>
+                    <div class="flex h-11 min-w-[44px] px-2 items-center justify-center rounded-xl font-black text-base tabular-nums shadow-sm ${mcStyle.bg} ${mcStyle.text}">
+                        ${mcScoreText}
+                    </div>
+                </div>
+
+                <!-- Etiquetas -->
+                ${tags.length > 0 ? `
+                    <div class="flex flex-wrap gap-1.5">
+                        ${tags.map(tag => `<span class="rounded-full bg-neutral-100 px-3 py-1 text-[11px] font-semibold text-neutral-700">${escapeHTML(tag)}</span>`).join('')}
+                    </div>
+                ` : ''}
+
+                <!-- Reseña -->
+                <div class="rounded-2xl bg-neutral-50/70 border border-neutral-100 p-4">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-neutral-400 mb-1.5">¿De qué trata?</h4>
+                    <p class="text-sm leading-relaxed text-[#374151]">
+                        ${escapeHTML(game.description || 'Edición física disponible en la venta de bodega. Escríbeme por WhatsApp si quieres fotos reales de la caja o más detalles.')}
+                    </p>
+                </div>
+            `;
+
+            if (isReserved) {
+                detailFooter.innerHTML = `
+                    <div class="w-full rounded-xl border border-amber-300/90 bg-amber-50 px-4 py-3 text-center">
+                        <p class="text-xs font-extrabold text-amber-800 inline-flex items-center gap-1.5">
+                            <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+                            Juego actualmente reservado
+                        </p>
+                        <p class="text-[11px] text-amber-700/80 mt-0.5">
+                            Si se libera la reserva volverá a habilitarse para el carrito.
+                        </p>
+                    </div>
+                `;
+            } else if (inCart) {
+                detailFooter.innerHTML = `
+                    <div class="flex gap-2">
+                        <button type="button" data-cart-toggle="${escapeHTML(game.id)}" class="flex-1 rounded-full bg-neutral-100 hover:bg-neutral-200 active:scale-[0.98] py-3.5 text-xs font-extrabold text-neutral-700 transition-all cursor-pointer">
+                            Quitar del carrito
+                        </button>
+                        <button type="button" id="detail-open-cart-btn" class="flex-1 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] py-3.5 text-xs font-extrabold text-white shadow-sm transition-all cursor-pointer">
+                            Ir al carrito (${cartIds.length})
+                        </button>
+                    </div>
+                `;
+            } else {
+                detailFooter.innerHTML = `
+                    <button type="button" data-cart-toggle="${escapeHTML(game.id)}" class="w-full rounded-full py-3.5 text-sm font-extrabold text-white shadow-md active:scale-[0.98] transition-all cursor-pointer" style="background-color: ${consoleInfo.bg};">
+                        + Agregar al carrito · ${formatCLP(game.priceNum)}
+                    </button>
+                `;
+            }
+        }
+
+        function openDetailModal(gameId) {
+            const game = findGameById(gameId);
+            if (!game || getGameStatus(game) === 'Vendido') return;
+
+            activeDetailGameId = gameId;
+            renderDetailModal();
+
+            detailOverlay.classList.remove('hidden');
+            detailOverlay.classList.add('flex');
+            detailOverlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+
+            requestAnimationFrame(() => {
+                detailOverlay.classList.remove('opacity-0');
+                detailPanel.classList.remove('translate-y-full', 'sm:scale-95');
+            });
+        }
+
+        function closeDetailModal() {
+            detailOverlay.classList.add('opacity-0');
+            detailPanel.classList.add('translate-y-full', 'sm:scale-95');
+            detailOverlay.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+
+            setTimeout(() => {
+                detailOverlay.classList.add('hidden');
+                detailOverlay.classList.remove('flex');
+            }, 220);
+        }
+
+        // =========================================================
+        // 13. MODAL DEL CARRITO + ENLACE DIRECTO WHATSAPP
+        // =========================================================
+        function renderCartModal() {
+            updateCartUI();
+            const items = cartIds.map(findGameById).filter(Boolean);
+
+            if (items.length === 0) {
+                cartEmptyView.classList.remove('hidden');
+                cartContentView.classList.add('hidden');
+                return;
+            }
+
+            cartEmptyView.classList.add('hidden');
+            cartContentView.classList.remove('hidden');
+
+            let total = 0;
+            cartItemsList.innerHTML = items.map(game => {
+                const consoleInfo = CONSOLES_BY_ID[game.consoleId] || CONSOLES[0];
+                total += game.priceNum;
+
+                return `
+                    <div class="flex items-center gap-3 rounded-2xl border border-neutral-200/80 bg-white p-2.5">
+                        ${buildCoverMarkup(game, 'mini')}
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-1.5 mb-0.5">
+                                <span class="inline-block h-2 w-2 rounded-full shrink-0" style="background-color: ${consoleInfo.bg};"></span>
+                                <span class="text-[10px] font-bold uppercase tracking-wide text-neutral-500">${escapeHTML(consoleInfo.shortName)} · ${escapeHTML(game.condition)}</span>
+                            </div>
+                            <p class="text-xs font-extrabold text-[#111827] truncate">${escapeHTML(game.title)}</p>
+                            <p class="text-xs font-black text-[#111827] mt-0.5 tabular-nums">${formatCLP(game.priceNum)}</p>
+                        </div>
+                        <button
+                            type="button"
+                            data-cart-remove="${escapeHTML(game.id)}"
+                            aria-label="Quitar ${escapeHTML(game.title)}"
+                            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-neutral-100 hover:bg-rose-50 hover:text-rose-600 text-neutral-500 transition-colors cursor-pointer"
+                        >
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            const countLabel = items.length === 1 ? '1 juego' : `${items.length} juegos`;
+            cartSubtotalLabel.textContent = `Total estimado (${countLabel})`;
+            cartSubtotalAmount.textContent = formatCLP(total);
+            cartWhatsappLink.href = buildWhatsAppURL(items);
+            cartWhatsappBtnText.textContent = `Reservar por WhatsApp (${countLabel})`;
+        }
+
+        function openCartModal() {
+            renderCartModal();
+
+            cartOverlay.classList.remove('hidden');
+            cartOverlay.classList.add('flex');
+            cartOverlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+
+            requestAnimationFrame(() => {
+                cartOverlay.classList.remove('opacity-0');
+                cartPanel.classList.remove('translate-y-full', 'sm:scale-95');
+            });
+        }
+
+        function closeCartModal() {
+            cartOverlay.classList.add('opacity-0');
+            cartPanel.classList.add('translate-y-full', 'sm:scale-95');
+            cartOverlay.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+
+            setTimeout(() => {
+                cartOverlay.classList.add('hidden');
+                cartOverlay.classList.remove('flex');
+            }, 220);
+        }
+
+        // =========================================================
+        // 14. MODAL "¿CÓMO FUNCIONA?"
+        // =========================================================
+        function openInfoModal() {
+            infoOverlay.classList.remove('hidden');
+            infoOverlay.classList.add('flex');
+            infoOverlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+
+            requestAnimationFrame(() => {
+                infoOverlay.classList.remove('opacity-0');
+                infoPanel.classList.remove('scale-95');
+            });
+        }
+
+        function closeInfoModal() {
+            infoOverlay.classList.add('opacity-0');
+            infoPanel.classList.add('scale-95');
+            infoOverlay.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+
+            setTimeout(() => {
+                infoOverlay.classList.add('hidden');
+                infoOverlay.classList.remove('flex');
+            }, 200);
+        }
+
+        // =========================================================
+        // 15. EVENTOS DE INTERFAZ
+        // =========================================================
+        // Clic en tarjetas de consolas (Index)
+        consoleListEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-console-id]');
+            if (!btn) return;
+            openConsoleCatalog(btn.dataset.consoleId);
+        });
+
+        // Volver desde el catálogo al Index
+        document.getElementById('back-to-index-btn').addEventListener('click', goBackToIndex);
+
+        // Buscador del catálogo
+        catalogSearchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderCatalog();
+        });
+
+        // Filtros del catálogo (Todos, Disponibles, Menor precio, Más popular, Juegos sellados, Juegos abiertos)
+        document.querySelectorAll('.filter-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                currentFilter = pill.dataset.filter;
+                renderCatalog();
+            });
+        });
+
+        // Delegación de clics en las tarjetas de juegos (Ver más / Agregar al carrito)
+        catalogGamesList.addEventListener('click', (e) => {
+            const cartBtn = e.target.closest('[data-cart-toggle]');
+            if (cartBtn) {
+                toggleCartItem(cartBtn.dataset.cartToggle);
+                return;
+            }
+            const detailBtn = e.target.closest('[data-detail-id]');
+            if (detailBtn) {
+                openDetailModal(detailBtn.dataset.detailId);
+            }
+        });
+
+        // Delegación de clics dentro del footer del modal de detalle
+        detailFooter.addEventListener('click', (e) => {
+            const cartBtn = e.target.closest('[data-cart-toggle]');
+            if (cartBtn) {
+                toggleCartItem(cartBtn.dataset.cartToggle);
+                return;
+            }
+            if (e.target.closest('#detail-open-cart-btn')) {
+                closeDetailModal();
+                setTimeout(openCartModal, 180);
+            }
+        });
+
+        // Delegación para quitar ítems dentro del carrito
+        cartItemsList.addEventListener('click', (e) => {
+            const removeBtn = e.target.closest('[data-cart-remove]');
+            if (!removeBtn) return;
+            toggleCartItem(removeBtn.dataset.cartRemove);
+        });
+
+        // Botones abrir/cerrar Carrito
+        document.getElementById('home-cart-btn').addEventListener('click', openCartModal);
+        catalogCartBtn.addEventListener('click', openCartModal);
+        document.getElementById('close-cart-btn').addEventListener('click', closeCartModal);
+        document.getElementById('cart-explore-btn').addEventListener('click', closeCartModal);
+        cartOverlay.addEventListener('click', (e) => {
+            if (e.target === cartOverlay) closeCartModal();
+        });
+
+        // Botones cerrar modal Detalle
+        document.getElementById('close-detail-btn').addEventListener('click', closeDetailModal);
+        detailOverlay.addEventListener('click', (e) => {
+            if (e.target === detailOverlay) closeDetailModal();
+        });
+
+        // Botones abrir/cerrar modal "¿Cómo funciona?"
+        document.getElementById('open-info-btn').addEventListener('click', openInfoModal);
+        document.getElementById('close-info-x').addEventListener('click', closeInfoModal);
+        document.getElementById('close-info-btn').addEventListener('click', closeInfoModal);
+        infoOverlay.addEventListener('click', (e) => {
+            if (e.target === infoOverlay) closeInfoModal();
+        });
+
+        // Cierre con tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            if (!cartOverlay.classList.contains('hidden')) closeCartModal();
+            else if (!detailOverlay.classList.contains('hidden')) closeDetailModal();
+            else if (!infoOverlay.classList.contains('hidden')) closeInfoModal();
+        });
+
+        // =========================================================
+        // 16. CARGA INICIAL Y SINCRONIZACIÓN CON GOOGLE SHEETS
+        // =========================================================
+        async function initCatalog() {
+            // 1. Carga inmediata del catálogo base (cero pantalla en blanco)
+            try {
+                const fallbackEl = document.getElementById('fallback-csv');
+                allGames = parseCSVToGames(fallbackEl ? fallbackEl.textContent : '');
+            } catch (err) {
+                console.error('Error leyendo catálogo base:', err);
+                allGames = [];
+            }
+
+            renderCards();
+            updateCartUI();
+
+            // 2. Sincronización en vivo con Google Sheets publicado como CSV
+            if (GOOGLE_SHEET_CSV_URL && GOOGLE_SHEET_CSV_URL.trim() !== '') {
+                try {
+                    const response = await fetch(GOOGLE_SHEET_CSV_URL.trim(), { cache: 'no-store' });
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    const liveCsv = await response.text();
+                    const liveGames = parseCSVToGames(liveCsv);
+
+                    if (liveGames.length > 0) {
+                        allGames = liveGames;
+                        renderCards();
+                        updateCartUI();
+                        if (activeConsoleId) renderCatalog();
+                        if (!cartOverlay.classList.contains('hidden')) renderCartModal();
+                        if (activeDetailGameId && !detailOverlay.classList.contains('hidden')) renderDetailModal();
+                        if (syncStatusLabel) {
+                            syncStatusLabel.textContent = `Precios sincronizados en vivo (${liveGames.length} juegos)`;
+                        }
+                    } else if (syncStatusLabel) {
+                        syncStatusLabel.textContent = 'Mostrando catálogo base';
+                    }
+                } catch (err) {
+                    console.warn('No se pudo cargar el Google Sheet en vivo; usando catálogo base:', err);
+                    if (syncStatusLabel) {
+                        syncStatusLabel.textContent = 'Mostrando catálogo base (modo sin conexión)';
+                    }
+                }
+            }
+        }
+
+        initCatalog();
+    </script>
+</body>
+</html>
