@@ -67,6 +67,15 @@
         .console-card:active {
             transform: scale(0.985);
         }
+
+        /* Ocultar scrollbar horizontal en filtros */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 </head>
 <body class="min-h-screen bg-white text-[#111827] selection:bg-neutral-900 selection:text-white">
@@ -84,16 +93,16 @@
     <!-- ========================================================= -->
     <!-- VISTA 1: INDEX PRINCIPAL                                  -->
     <!-- ========================================================= -->
-    <div id="view-index" class="max-w-md mx-auto px-5 py-7">
+    <div id="view-index" class="w-full max-w-md md:max-w-3xl lg:max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
         <!-- 1. Barra superior: ¿Cómo funciona? a la izquierda + Carrito a la derecha -->
         <nav class="flex items-center justify-between gap-3 mb-7 animate-fade-up">
             <button
                 id="open-info-btn"
                 type="button"
-                class="inline-flex items-center gap-1.5 rounded-full bg-neutral-100 hover:bg-neutral-200 active:scale-95 px-3.5 py-2 text-xs font-semibold text-neutral-700 transition-all cursor-pointer"
+                class="inline-flex items-center gap-1.5 md:gap-2 rounded-full bg-neutral-100 hover:bg-neutral-200 active:scale-95 px-3.5 py-2 md:px-[17px] md:py-2.5 text-xs md:text-sm font-semibold text-neutral-700 transition-all cursor-pointer"
             >
-                <svg class="w-4 h-4 text-neutral-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <svg class="w-4 h-4 md:w-[19px] md:h-[19px] text-neutral-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span>¿Cómo funciona?</span>
@@ -103,39 +112,47 @@
                 id="home-cart-btn"
                 type="button"
                 aria-label="Abrir carrito de reserva"
-                class="relative inline-flex items-center gap-2 rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-95 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all cursor-pointer"
+                class="relative inline-flex items-center gap-2 md:gap-2.5 rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-95 px-3.5 py-2 md:px-[18px] md:py-2.5 text-xs md:text-base font-bold text-white shadow-sm transition-all cursor-pointer"
             >
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <svg class="w-4 h-4 md:w-[21px] md:h-[21px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
                 <span>Carrito</span>
-                <span id="home-cart-badge" class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#E60012] px-1.5 text-[11px] font-extrabold text-white tabular-nums">0</span>
+                <span id="home-cart-badge" class="inline-flex h-5 min-w-[20px] md:h-[26px] md:min-w-[26px] items-center justify-center rounded-full bg-[#E60012] px-1.5 md:px-2 text-[11px] md:text-sm font-extrabold text-white tabular-nums">0</span>
             </button>
         </nav>
 
         <!-- 2. Cabecera principal -->
-        <header class="mb-7 animate-fade-up" style="animation-delay: 50ms;">
-            <h1 class="text-[32px] sm:text-4xl font-extrabold tracking-tight text-[#111827] leading-[1.1]">
+        <header class="mb-7 max-w-2xl animate-fade-up" style="animation-delay: 50ms;">
+            <h1 class="text-[30px] sm:text-4xl font-extrabold tracking-tight text-[#111827] leading-[1.1]">
                 Venta de Bodega 2027
             </h1>
             <p class="mt-2.5 text-[15px] leading-relaxed text-[#4B5563] font-medium">
                 Elige tus juegos en el catálogo, resérvalos por WhatsApp y coordinamos la venta.
             </p>
             <p class="mt-1.5 text-[13px] leading-relaxed text-[#6B7280] font-normal">
-                Son más de 120 juegos; nuevos y usados en perfecto estado.
+                Son más de 120 juegos; nuevos y usados en perfecto estado. Solo vendo porque necesito liberar espacio 🧹
             </p>
         </header>
 
-        <!-- 3. Lista de tarjetas de consolas -->
-        <main id="console-list" class="space-y-4" aria-label="Consolas disponibles"></main>
+        <!-- 3. Lista de tarjetas de consolas (1 col móvil, 2x2 en iPad y Desktop) -->
+        <main id="console-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5" aria-label="Consolas disponibles"></main>
 
-        <!-- 4. Pie discreto con indicador de sincronización -->
-        <footer class="mt-8 pb-4 text-center space-y-1">
-            <p class="text-[11px] font-medium text-neutral-400">
-                Catálogo personal para amigos y conocidos · Precios en CLP
+        <!-- 4. Pie discreto con contacto WhatsApp y crédito -->
+        <footer class="mt-8 pb-4 text-center space-y-2">
+            <p class="text-[11px] font-medium text-neutral-500 flex flex-wrap items-center justify-center gap-1.5 leading-relaxed">
+                <span>Si necesitas ayuda</span>
+                <a
+                    href="https://wa.me/56987560216?text=%C2%A1Hola!%20Necesito%20ayuda%20con%20la%20Venta%20de%20Bodega%202027."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center rounded-full bg-[#25D366] hover:bg-[#1ebe5d] active:scale-95 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm transition-all"
+                >
+                    escríbeme por WhatsApp
+                </a>
             </p>
-            <p id="sync-status-label" class="text-[10px] font-medium text-neutral-400">
-                Sincronizando catálogo...
+            <p class="text-[10px] font-medium text-neutral-400">
+                Catálogo online desarrollado por Jotapé con la ayuda de la IA
             </p>
         </footer>
     </div>
@@ -143,23 +160,36 @@
     <!-- ========================================================= -->
     <!-- VISTA 2: CATÁLOGO DINÁMICO (SWITCH, PS4, PS3 Y WII U)     -->
     <!-- ========================================================= -->
-    <div id="view-catalog" class="hidden max-w-md mx-auto px-5 pt-5 pb-28">
+    <div id="view-catalog" class="hidden w-full max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-28 lg:pb-40">
 
-        <!-- Buscador rápido y filtros -->
+        <!-- Buscador rápido con botón volver a la izquierda + filtros -->
         <section class="mb-5 space-y-3 animate-fade-up" style="animation-delay: 60ms;">
-            <div class="relative">
-                <svg class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
-                </svg>
-                <input
-                    id="catalog-search-input"
-                    type="text"
-                    placeholder="Buscar juego..."
-                    class="w-full rounded-2xl border border-neutral-200 bg-neutral-50 pl-10 pr-4 py-2.5 text-sm font-medium text-[#111827] placeholder:text-neutral-400 focus:bg-white focus:border-[#111827] focus:outline-none focus:ring-2 focus:ring-neutral-900/10 transition-all"
-                />
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <button
+                    id="catalog-top-back-btn"
+                    type="button"
+                    aria-label="Volver al inicio"
+                    class="self-stretch w-[56px] sm:w-[66px] md:w-auto md:px-5 shrink-0 inline-flex items-center justify-center gap-1.5 rounded-2xl bg-[#E60012] hover:brightness-95 active:scale-95 text-white shadow-sm transition-all cursor-pointer"
+                >
+                    <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                    <span class="hidden md:inline text-sm font-bold whitespace-nowrap">Volver</span>
+                </button>
+                <div class="relative flex-1 min-w-0">
+                    <svg class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+                    </svg>
+                    <input
+                        id="catalog-search-input"
+                        type="text"
+                        placeholder="Buscar juego..."
+                        class="w-full rounded-2xl border border-neutral-200 bg-neutral-50 pl-10 pr-4 py-2.5 text-sm font-medium text-[#111827] placeholder:text-neutral-400 focus:bg-white focus:border-[#111827] focus:outline-none focus:ring-2 focus:ring-neutral-900/10 transition-all"
+                    />
+                </div>
             </div>
 
-            <div class="flex items-center gap-2 overflow-x-auto pb-0.5">
+            <div class="flex items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar">
                 <button type="button" data-filter="Todos" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer bg-[#111827] text-white">
                     <span id="filter-all-label">Todos</span>
                 </button>
@@ -181,8 +211,8 @@
             </div>
         </section>
 
-        <!-- Lista de juegos de la consola seleccionada -->
-        <section id="catalog-games-list" class="space-y-3.5" aria-label="Listado de juegos"></section>
+        <!-- Lista de juegos (1 col móvil, 2 cols iPad/tablet, 3 cols desktop) -->
+        <section id="catalog-games-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 md:gap-4" aria-label="Listado de juegos"></section>
 
         <!-- Estado vacío cuando la búsqueda o filtro no coincide -->
         <div id="catalog-empty-state" class="hidden rounded-2xl border border-dashed border-neutral-200 bg-neutral-50 p-8 text-center">
@@ -197,31 +227,31 @@
         </footer>
 
         <!-- Footer flotante fijo de la consola activa (al alcance del pulgar) -->
-        <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-full max-w-md px-5">
-            <nav id="catalog-footer-bar" aria-label="Navegación de consola" class="relative overflow-hidden rounded-full bg-[#E60012] p-3.5 text-white shadow-2xl transition-colors duration-200">
+        <div class="fixed bottom-4 lg:bottom-6 left-1/2 -translate-x-1/2 z-40 w-full max-w-md md:max-w-lg lg:max-w-3xl px-4 sm:px-5">
+            <nav id="catalog-footer-bar" aria-label="Navegación de consola" class="relative overflow-hidden rounded-full bg-[#E60012] p-3 sm:p-3.5 lg:px-6 lg:py-5 text-white shadow-2xl transition-colors duration-200">
                 <!-- Marca de agua sutil -->
-                <div id="catalog-watermark" class="pointer-events-none absolute -right-5 -bottom-5 w-32 h-32 text-white/10 flex items-center justify-center [&>svg]:w-full [&>svg]:h-full"></div>
+                <div id="catalog-watermark" class="pointer-events-none absolute -right-5 -bottom-5 w-32 h-32 lg:w-48 lg:h-48 text-white/10 flex items-center justify-center [&>svg]:w-full [&>svg]:h-full"></div>
 
                 <!-- Volver + Título con ícono + Carrito -->
-                <div class="relative z-10 flex items-center justify-between gap-2">
+                <div class="relative z-10 flex items-center justify-between gap-2 lg:gap-4">
                     <button
                         id="back-to-index-btn"
                         type="button"
-                        class="inline-flex items-center gap-1 rounded-full bg-black/20 hover:bg-black/30 active:scale-95 px-3 py-1.5 text-xs font-bold text-white transition-all cursor-pointer shrink-0"
+                        class="inline-flex items-center gap-1 lg:gap-2 rounded-full bg-black/20 hover:bg-black/30 active:scale-95 px-3 py-1.5 lg:px-5 lg:py-2.5 text-xs lg:text-base font-bold text-white transition-all cursor-pointer shrink-0"
                     >
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <svg class="w-4 h-4 lg:w-5 lg:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                         </svg>
                         <span>Volver</span>
                     </button>
 
-                    <div class="flex items-center gap-2 min-w-0">
-                        <div id="catalog-console-icon" class="w-8 h-8 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0 text-white [&>svg]:w-5 [&>svg]:h-5"></div>
+                    <div class="flex items-center gap-2 lg:gap-3.5 min-w-0">
+                        <div id="catalog-console-icon" class="w-8 h-8 lg:w-12 lg:h-12 rounded-xl lg:rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0 text-white [&>svg]:w-5 [&>svg]:h-5 lg:[&>svg]:w-7 lg:[&>svg]:h-7"></div>
                         <div class="min-w-0">
-                            <h1 id="catalog-console-title" class="text-sm sm:text-base font-extrabold tracking-tight leading-tight truncate">
+                            <h1 id="catalog-console-title" class="text-sm sm:text-base lg:text-2xl font-extrabold tracking-tight leading-tight truncate">
                                 Nintendo Switch
                             </h1>
-                            <p id="catalog-header-counter" class="text-[11px] font-semibold text-white/85 tabular-nums leading-tight">
+                            <p id="catalog-header-counter" class="text-[11px] lg:text-sm font-semibold text-white/85 tabular-nums leading-tight">
                                 0 disponibles
                             </p>
                         </div>
@@ -232,12 +262,12 @@
                         id="catalog-cart-btn"
                         type="button"
                         aria-label="Abrir carrito de reserva"
-                        class="relative inline-flex items-center justify-center h-9 w-9 rounded-full bg-white text-[#E60012] hover:bg-neutral-100 active:scale-95 shadow-sm transition-all cursor-pointer shrink-0"
+                        class="relative inline-flex items-center justify-center h-9 w-9 lg:h-14 lg:w-14 rounded-full bg-white text-[#E60012] hover:bg-neutral-100 active:scale-95 shadow-sm transition-all cursor-pointer shrink-0"
                     >
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                        <svg class="w-4 h-4 lg:w-6 lg:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                         </svg>
-                        <span id="catalog-cart-badge" class="absolute -top-1 -right-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#111827] px-1 text-[10px] font-extrabold text-white tabular-nums border-2 border-[#E60012]">0</span>
+                        <span id="catalog-cart-badge" class="absolute -top-1 -right-1 lg:-top-1.5 lg:-right-1.5 inline-flex h-5 min-w-[20px] lg:h-7 lg:min-w-[28px] items-center justify-center rounded-full bg-[#111827] px-1 text-[10px] lg:text-xs font-extrabold text-white tabular-nums border-2 border-[#E60012]">0</span>
                     </button>
                 </div>
             </nav>
@@ -248,7 +278,7 @@
     <!-- PANTALLA FLOTANTE: DETALLE DEL JUEGO ("VER MÁS")          -->
     <!-- ========================================================= -->
     <div id="detail-overlay" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/55 backdrop-blur-[2px] sm:p-5 overlay-fade opacity-0" aria-hidden="true">
-        <div id="detail-panel" class="w-full max-w-md max-h-[90vh] flex flex-col rounded-t-[30px] sm:rounded-[30px] bg-white overflow-hidden shadow-2xl sheet-slide translate-y-full sm:translate-y-0 sm:scale-95">
+        <div id="detail-panel" class="w-full max-w-md sm:max-w-lg max-h-[90vh] flex flex-col rounded-t-[30px] sm:rounded-[30px] bg-white overflow-hidden shadow-2xl sheet-slide translate-y-full sm:translate-y-0 sm:scale-95">
             <!-- Barra superior del modal -->
             <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-neutral-100 shrink-0">
                 <span id="detail-header-label" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#E60012]">
@@ -279,23 +309,7 @@
     <!-- VISOR DE PORTADA EN DETALLE (SIN RECORTES)                -->
     <!-- ========================================================= -->
     <div id="cover-viewer-overlay" class="fixed inset-0 z-[75] hidden flex-col bg-black/95 backdrop-blur-sm overlay-fade opacity-0" aria-hidden="true">
-        <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-white/10 shrink-0">
-            <button
-                id="cover-viewer-back-btn"
-                type="button"
-                class="inline-flex items-center gap-1.5 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 px-4 py-2 text-xs font-extrabold text-white transition-all cursor-pointer"
-            >
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                </svg>
-                <span>Volver</span>
-            </button>
-            <p id="cover-viewer-title" class="text-xs font-extrabold text-white/90 truncate max-w-[65%] text-right">
-                Portada
-            </p>
-        </div>
-
-        <div class="flex-1 flex items-center justify-center p-5 overflow-auto">
+        <div class="flex-1 min-h-0 flex items-center justify-center px-5 pt-8 pb-4">
             <img
                 id="cover-viewer-img"
                 src=""
@@ -303,102 +317,110 @@
                 class="max-h-full max-w-full w-auto h-auto object-contain rounded-2xl shadow-2xl select-none"
             />
         </div>
+
+        <div class="shrink-0 flex justify-center px-5 pt-2 pb-8">
+            <button
+                id="cover-viewer-back-btn"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#111827] hover:bg-neutral-100 active:scale-95 px-9 py-3.5 text-sm font-extrabold shadow-xl transition-all cursor-pointer min-w-[180px]"
+            >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                <span>Volver</span>
+            </button>
+        </div>
     </div>
 
     <!-- ========================================================= -->
-    <!-- MODAL / BOTTOM SHEET: CARRITO DE RESERVAS                 -->
+    <!-- MODAL CARRITO DE RESERVA                                  -->
     <!-- ========================================================= -->
     <div id="cart-overlay" class="fixed inset-0 z-[60] hidden items-end sm:items-center justify-center bg-black/55 backdrop-blur-[2px] sm:p-5 overlay-fade opacity-0" aria-hidden="true">
-        <div id="cart-panel" class="w-full max-w-md max-h-[90vh] flex flex-col rounded-t-[30px] sm:rounded-[30px] bg-white overflow-hidden shadow-2xl sheet-slide translate-y-full sm:translate-y-0 sm:scale-95">
-            <!-- Header del carrito -->
-            <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-neutral-100 shrink-0">
-                <div class="flex items-center gap-2">
-                    <h3 class="text-base font-extrabold tracking-tight text-[#111827]">Tu carrito de reserva</h3>
-                    <span id="cart-modal-count-pill" class="rounded-full bg-neutral-100 px-2.5 py-0.5 text-[11px] font-extrabold text-neutral-700 tabular-nums">0</span>
+        <div id="cart-panel" class="w-full max-w-md sm:max-w-lg md:max-w-[680px] max-h-[88vh] flex flex-col rounded-t-[30px] sm:rounded-[30px] bg-white overflow-hidden shadow-2xl sheet-slide translate-y-full sm:translate-y-0 sm:scale-95">
+            <!-- Cabecera del carrito -->
+            <div class="flex items-center justify-between px-5 md:px-7 pt-4 md:pt-6 pb-3 md:pb-4 border-b border-neutral-100 shrink-0">
+                <div>
+                    <h2 class="text-base md:text-xl font-extrabold text-[#111827]">Tu carrito de reserva</h2>
+                    <p id="cart-subtitle" class="text-[11px] md:text-sm font-medium text-neutral-500">0 juegos seleccionados</p>
                 </div>
                 <button
                     id="close-cart-btn"
                     type="button"
                     aria-label="Cerrar carrito"
-                    class="flex h-8 w-8 items-center justify-center rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-600 transition-colors cursor-pointer"
+                    class="flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-600 transition-colors cursor-pointer"
                 >
-                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <svg class="h-4 w-4 md:h-5 md:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
             </div>
 
-            <!-- Cuerpo scrolleable del carrito -->
-            <div class="overflow-y-auto px-5 py-4 flex-1">
-                <!-- Estado 1: Carrito vacío -->
-                <div id="cart-empty-view" class="hidden text-center py-8">
-                    <div class="mx-auto mb-3.5 flex h-14 w-14 items-center justify-center rounded-full bg-neutral-100 text-neutral-400">
-                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                        </svg>
+            <!-- Estado vacío -->
+            <div id="cart-empty-state" class="hidden px-6 py-12 text-center space-y-3">
+                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-neutral-100 text-neutral-400">
+                    <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-sm font-extrabold text-[#111827]">Tu carrito está vacío</p>
+                    <p class="text-xs text-neutral-500 mt-1">Agrega los juegos que te interesen y envíame tu lista por WhatsApp.</p>
+                </div>
+                <button
+                    id="cart-explore-btn"
+                    type="button"
+                    class="inline-flex items-center justify-center rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-95 text-white px-5 py-2.5 text-xs font-bold transition-all cursor-pointer"
+                >
+                    Explorar catálogo
+                </button>
+            </div>
+
+            <!-- Lista de juegos en carrito -->
+            <div id="cart-items-list" class="overflow-y-auto px-5 md:px-7 py-3 md:py-4 flex-1 space-y-2.5 md:space-y-3.5"></div>
+
+            <!-- Resumen y botón WhatsApp -->
+            <div id="cart-footer" class="hidden px-5 md:px-7 py-4 md:py-6 border-t border-neutral-100 bg-neutral-50/70 space-y-3 md:space-y-4 shrink-0">
+                <div class="flex items-end justify-between">
+                    <div>
+                        <p class="text-[11px] md:text-sm font-bold uppercase tracking-wider text-neutral-400">Total estimado</p>
+                        <p id="cart-savings-label" class="hidden text-xs md:text-base font-bold text-emerald-600 mt-0.5"></p>
                     </div>
-                    <h4 class="text-base font-extrabold text-[#111827] mb-1">Tu carrito está vacío</h4>
-                    <p class="text-xs text-[#4B5563] mb-5">
-                        Suma uno o más juegos de cualquier consola para reservarlos juntos en un solo mensaje.
-                    </p>
-                    <button
-                        id="cart-explore-btn"
-                        type="button"
-                        class="rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-95 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all cursor-pointer"
-                    >
-                        Seguir explorando
-                    </button>
+                    <p id="cart-total-amount" class="text-2xl md:text-3xl font-black text-[#111827] tabular-nums tracking-tight">$0</p>
                 </div>
 
-                <!-- Estado 2: Carrito con juegos + envío directo por WhatsApp -->
-                <div id="cart-content-view" class="hidden space-y-4">
-                    <!-- Lista de juegos agregados (de cualquier consola) -->
-                    <div id="cart-items-list" class="space-y-2.5"></div>
-
-                    <!-- Resumen subtotal -->
-                    <div class="flex items-center justify-between rounded-2xl bg-neutral-50 border border-neutral-200/80 px-4 py-3">
-                        <span id="cart-subtotal-label" class="text-xs font-bold text-neutral-600">Total estimado (0 juegos)</span>
-                        <span id="cart-subtotal-amount" class="text-lg font-extrabold text-[#111827] tabular-nums">$0</span>
-                    </div>
-
-                    <hr class="border-neutral-100">
-
-                    <!-- Acción directa a WhatsApp -->
-                    <div class="space-y-3">
-                        <p class="text-xs text-neutral-500 leading-relaxed text-center">
-                            Al tocar el botón se abrirá WhatsApp con tu lista de juegos ya escrita para enviármela directo.
-                        </p>
-
-                        <a
-                            id="cart-whatsapp-link"
-                            href="https://wa.me/56987560216"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.98] py-3.5 px-5 text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition-all cursor-pointer"
-                        >
-                            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.88 9.89Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
-                            </svg>
-                            <span id="cart-whatsapp-btn-text">Reservar por WhatsApp (1 juego)</span>
-                        </a>
-                    </div>
-                </div>
+                <a
+                    id="cart-whatsapp-btn"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.98] text-white py-3.5 md:py-4.5 px-5 md:px-7 text-sm md:text-lg font-extrabold shadow-md transition-all cursor-pointer"
+                >
+                    <svg class="w-5 h-5 md:w-6 md:h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.95L0 24l6.31-1.65a11.88 11.88 0 005.75 1.46h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.41zM12.07 21.8h-.01a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 012.9 7c0 5.46-4.44 9.87-9.91 9.87zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+                    </svg>
+                    <span>Reservar por WhatsApp</span>
+                </a>
+                <p class="text-[11px] md:text-sm text-center text-neutral-400">
+                    Se abrirá un mensaje con tu selección para coordinar conmigo.
+                </p>
             </div>
         </div>
     </div>
 
     <!-- ========================================================= -->
-    <!-- MODAL: "¿Cómo funciona?"                                  -->
+    <!-- MODAL "¿CÓMO FUNCIONA?"                                   -->
     <!-- ========================================================= -->
-    <div id="info-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-5 backdrop-blur-[2px] overlay-fade opacity-0" aria-hidden="true">
-        <div id="info-panel" class="w-full max-w-[390px] max-h-[90vh] overflow-y-auto rounded-[28px] bg-white p-6 text-[#111827] shadow-2xl modal-scale scale-95">
-            <div class="flex items-center justify-between mb-5">
-                <h3 class="text-xl font-extrabold tracking-tight">¿Cómo funciona?</h3>
+    <div id="info-overlay" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/55 backdrop-blur-[2px] p-5 overlay-fade opacity-0" aria-hidden="true">
+        <div id="info-panel" class="w-full max-w-sm sm:max-w-md rounded-[30px] bg-white p-6 sm:p-7 shadow-2xl border border-neutral-100 modal-scale scale-95">
+            <div class="flex items-center justify-between gap-3 mb-5">
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#111827] leading-tight">
+                    Comprar es súper fácil 👋
+                </h2>
                 <button
                     id="close-info-x"
                     type="button"
-                    aria-label="Cerrar modal"
-                    class="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-600 transition-colors cursor-pointer"
+                    aria-label="Cerrar información"
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-600 transition-colors cursor-pointer"
                 >
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -406,41 +428,33 @@
                 </button>
             </div>
 
-            <ol class="space-y-4 mb-6">
+            <ol class="space-y-4 text-sm text-[#4B5563]">
                 <li class="flex items-start gap-3">
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#111827] text-xs font-extrabold text-white">1</span>
+                    <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white text-xs font-extrabold">1</span>
                     <div>
-                        <p class="text-sm font-bold text-[#111827]">Explora y suma juegos al carrito</p>
-                        <p class="text-xs text-[#4B5563] mt-0.5 leading-relaxed">
-                            Revisa por consola, mira las carátulas, reseñas y notas de Metacritic, y agrega al carrito todos los juegos que te interesen.
-                        </p>
+                        <p class="font-bold text-[#111827] leading-snug">🛒 Suma tus juegos al carrito</p>
+                        <p class="text-[13px] leading-relaxed text-[#4B5563] mt-0.5">Revisa el catálogo y agrega los juegos que más te tinquen.</p>
                     </div>
                 </li>
                 <li class="flex items-start gap-3">
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#111827] text-xs font-extrabold text-white">2</span>
+                    <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white text-xs font-extrabold">2</span>
                     <div>
-                        <p class="text-sm font-bold text-[#111827]">Envía tu reserva por WhatsApp</p>
-                        <p class="text-xs text-[#4B5563] mt-0.5 leading-relaxed">
-                            Abre tu carrito, revisa el total y toca "Reservar por WhatsApp" para mandarme tu lista ya armada en un solo mensaje.
-                        </p>
+                        <p class="font-bold text-[#111827] leading-snug">💬 Reserva por WhatsApp</p>
+                        <p class="text-[13px] leading-relaxed text-[#4B5563] mt-0.5">Abre tu carrito y toca "Reservar por WhatsApp" para enviarme tu lista por mensaje.</p>
                     </div>
                 </li>
                 <li class="flex items-start gap-3">
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#111827] text-xs font-extrabold text-white">3</span>
+                    <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white text-xs font-extrabold">3</span>
                     <div>
-                        <p class="text-sm font-bold text-[#111827]">Coordinamos personalmente</p>
-                        <p class="text-xs text-[#4B5563] mt-0.5 leading-relaxed">
-                            Apenas reciba tu mensaje, te confirmo disponibilidad, aparto tus juegos, coordinamos pago y la entrega.
-                        </p>
+                        <p class="font-bold text-[#111827] leading-snug">🗣️ Coordinamos</p>
+                        <p class="text-[13px] leading-relaxed text-[#4B5563] mt-0.5">Te confirmo por WhatsApp y acordamos el pago por transferencia.</p>
                     </div>
                 </li>
                 <li class="flex items-start gap-3">
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#111827] text-xs font-extrabold text-white">4</span>
+                    <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white text-xs font-extrabold">4</span>
                     <div>
-                        <p class="text-sm font-bold text-[#111827]">Envío y entrega</p>
-                        <p class="text-xs text-[#4B5563] mt-0.5 leading-relaxed">
-                            Puede ser en persona o te lo mando por Chilexpress (tú pagas el envío).
-                        </p>
+                        <p class="font-bold text-[#111827] leading-snug">🚚 Envío y entrega</p>
+                        <p class="text-[13px] leading-relaxed text-[#4B5563] mt-0.5">En persona o por Chilexpress (tú pagas el envío 😘)</p>
                     </div>
                 </li>
             </ol>
@@ -448,7 +462,7 @@
             <button
                 id="close-info-btn"
                 type="button"
-                class="w-full rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-[0.98] py-3 text-sm font-bold text-white transition-all cursor-pointer"
+                class="mt-6 w-full rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-[0.98] py-3.5 text-sm font-extrabold text-white shadow-sm transition-all cursor-pointer"
             >
                 Entendido
             </button>
@@ -599,11 +613,13 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
         // Teléfono WhatsApp destino en formato internacional sin "+" ni espacios
         const WHATSAPP_PHONE = '56987560216';
 
+        // Clave local para conservar el carrito si recargan la página
+        const CART_STORAGE_KEY = 'venta_bodega_2027_cart';
+
         // =========================================================
         // 2. ÍCONOS SVG OFICIALES DE PLATAFORMA
         // =========================================================
         const PLATFORM_ICONS = {
-            // Logo oficial de los Joy-Con de Nintendo Switch
             switch: `
                 <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
                     <path fill-rule="evenodd" clip-rule="evenodd" d="M31.5 12.5H45.5C47.7 12.5 48.8 13.6 48.8 15.8V84.2C48.8 86.4 47.7 87.5 45.5 87.5H31.5C20.2 87.5 12.5 79.4 12.5 68.2V31.8C12.5 20.6 20.2 12.5 31.5 12.5ZM31.5 18.7C24 18.7 18.7 24.3 18.7 31.8V68.2C18.7 75.7 24 81.3 31.5 81.3H42.6V18.7H31.5Z"/>
@@ -611,7 +627,6 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
                     <path fill-rule="evenodd" clip-rule="evenodd" d="M59.5 12.5H68.5C79.8 12.5 87.5 20.6 87.5 31.8V68.2C87.5 79.4 79.8 87.5 68.5 87.5H59.5C57.3 87.5 56.2 86.4 56.2 84.2V15.8C56.2 13.6 57.3 12.5 59.5 12.5ZM71 46.2C66.9 46.2 63.6 49.5 63.6 53.6C63.6 57.7 66.9 61 71 61C75.1 61 78.4 57.7 78.4 53.6C78.4 49.5 75.1 46.2 71 46.2Z"/>
                 </svg>
             `,
-            // Logotipo oficial PS4
             ps4: `
                 <svg viewBox="0 0 228 80" fill="none" aria-hidden="true">
                     <path d="M6 14 H56 A13 13 0 0 1 56 40 H23 A13 13 0 0 0 10 53 V70" stroke="currentColor" stroke-width="8" stroke-linecap="butt"/>
@@ -619,7 +634,6 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
                     <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M197 10 H208 V54 H222 V62 H208 V70 H200 V62 H152 C144 62 142 54.5 150 48 L197 10 Z M200 54 V18.4 L156 54 H200 Z"/>
                 </svg>
             `,
-            // Logotipo oficial PS3
             ps3: `
                 <svg viewBox="0 0 222 80" fill="none" aria-hidden="true">
                     <path d="M6 14 H56 A13 13 0 0 1 56 40 H23 A13 13 0 0 0 10 53 V70" stroke="currentColor" stroke-width="8" stroke-linecap="butt"/>
@@ -627,7 +641,6 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
                     <path d="M152 14 H198 A13 13 0 0 1 198 40 H152 M198 40 A13 13 0 0 1 198 66 H152" stroke="currentColor" stroke-width="8" stroke-linecap="butt"/>
                 </svg>
             `,
-            // Emblema clásico de PlayStation (para marca de agua derecha de PS4 y PS3)
             psMark: `
                 <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
                     <path d="M41.2 20.5 V74.5 L53.0 79.5 V30.6 L58.8 33.1 V50.0 C61.2 52.6 64.8 53.3 67.6 51.7 C70.5 50.0 71.3 45.6 71.2 39.8 C71.0 33.5 68.2 28.8 61.5 25.8 C55.5 23.1 48.2 21.5 41.2 20.5 Z"/>
@@ -635,7 +648,6 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
                     <path d="M55.9 59.3 C63.2 56.7 69.8 55.3 74.6 55.8 C80.2 56.4 85.4 59.6 87.3 62.5 C88.6 64.5 87.7 66.5 84.8 67.8 L55.9 78.5 V71.6 L78.8 63.6 C76.6 62.0 74.2 60.8 72.0 61.0 C67.8 61.4 61.8 63.3 55.9 65.5 Z"/>
                 </svg>
             `,
-            // GamePad característico de Wii U
             wiiu: `
                 <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
                     <path fill-rule="evenodd" clip-rule="evenodd" d="M22 25H78C86.8 25 93 31.2 93 40V60C93 68.8 86.8 75 78 75H22C13.2 75 7 68.8 7 60V40C7 31.2 13.2 25 22 25ZM31 35C29.3 35 28 36.3 28 38V62C28 63.7 29.3 65 31 65H69C70.7 65 72 63.7 72 62V38C72 36.3 70.7 35 69 35H31ZM17.5 42C14.7 42 12.5 44.2 12.5 47C12.5 49.8 14.7 52 17.5 52C20.3 52 22.5 49.8 22.5 47C22.5 44.2 20.3 42 17.5 42ZM82.5 42C79.7 42 77.5 44.2 77.5 47C77.5 49.8 79.7 52 82.5 52C85.3 52 87.5 49.8 87.5 47C87.5 44.2 85.3 42 82.5 42ZM16 57H19V63H16V57ZM14.5 58.5H20.5V61.5H14.5V58.5ZM80.5 57.5C79.1 57.5 78 58.6 78 60C78 61.4 79.1 62.5 80.5 62.5C81.9 62.5 83 61.4 83 60C83 58.6 81.9 57.5 80.5 57.5ZM85 55C83.6 55 82.5 56.1 82.5 57.5C82.5 58.9 83.6 60 85 60C86.4 60 87.5 58.9 87.5 57.5C87.5 56.1 86.4 55 85 55Z"/>
@@ -656,7 +668,7 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
                 shadow: '0 14px 28px -10px rgba(230, 0, 18, 0.38)',
                 icon: PLATFORM_ICONS.switch,
                 badgeIconClass: '[&>svg]:w-7 [&>svg]:h-7',
-                footerIconClass: '[&>svg]:w-5 [&>svg]:h-5',
+                footerIconClass: '[&>svg]:w-5 [&>svg]:h-5 lg:[&>svg]:w-7 lg:[&>svg]:h-7',
                 coverGradient: 'from-[#E60012] via-[#b8000e] to-[#4a040a]'
             },
             {
@@ -669,7 +681,7 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
                 icon: PLATFORM_ICONS.ps4,
                 watermarkIcon: PLATFORM_ICONS.psMark,
                 badgeIconClass: '[&>svg]:w-10 [&>svg]:h-10',
-                footerIconClass: '[&>svg]:w-7 [&>svg]:h-7',
+                footerIconClass: '[&>svg]:w-7 [&>svg]:h-7 lg:[&>svg]:w-10 lg:[&>svg]:h-10',
                 coverGradient: 'from-[#0070D1] via-[#004c91] to-[#021b36]'
             },
             {
@@ -682,7 +694,7 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
                 icon: PLATFORM_ICONS.ps3,
                 watermarkIcon: PLATFORM_ICONS.psMark,
                 badgeIconClass: '[&>svg]:w-10 [&>svg]:h-10',
-                footerIconClass: '[&>svg]:w-7 [&>svg]:h-7',
+                footerIconClass: '[&>svg]:w-7 [&>svg]:h-7 lg:[&>svg]:w-10 lg:[&>svg]:h-10',
                 coverGradient: 'from-[#27272a] via-[#18181b] to-[#09090b]'
             },
             {
@@ -694,7 +706,7 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
                 shadow: '0 14px 28px -10px rgba(0, 154, 199, 0.36)',
                 icon: PLATFORM_ICONS.wiiu,
                 badgeIconClass: '[&>svg]:w-7 [&>svg]:h-7',
-                footerIconClass: '[&>svg]:w-5 [&>svg]:h-5',
+                footerIconClass: '[&>svg]:w-5 [&>svg]:h-5 lg:[&>svg]:w-7 lg:[&>svg]:h-7',
                 coverGradient: 'from-[#009AC7] via-[#006d8f] to-[#042d3d]'
             }
         ];
@@ -718,8 +730,8 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
         const viewIndex = document.getElementById('view-index');
         const viewCatalog = document.getElementById('view-catalog');
         const consoleListEl = document.getElementById('console-list');
-        const syncStatusLabel = document.getElementById('sync-status-label');
 
+        const catalogTopBackBtn = document.getElementById('catalog-top-back-btn');
         const catalogSearchInput = document.getElementById('catalog-search-input');
         const catalogGamesList = document.getElementById('catalog-games-list');
         const catalogEmptyState = document.getElementById('catalog-empty-state');
@@ -744,24 +756,26 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
 
         const coverViewerOverlay = document.getElementById('cover-viewer-overlay');
         const coverViewerImg = document.getElementById('cover-viewer-img');
-        const coverViewerTitle = document.getElementById('cover-viewer-title');
 
         const cartOverlay = document.getElementById('cart-overlay');
         const cartPanel = document.getElementById('cart-panel');
-        const cartModalCountPill = document.getElementById('cart-modal-count-pill');
-        const cartEmptyView = document.getElementById('cart-empty-view');
-        const cartContentView = document.getElementById('cart-content-view');
+        const cartSubtitle = document.getElementById('cart-subtitle');
+        const cartEmptyState = document.getElementById('cart-empty-state');
         const cartItemsList = document.getElementById('cart-items-list');
-        const cartSubtotalLabel = document.getElementById('cart-subtotal-label');
-        const cartSubtotalAmount = document.getElementById('cart-subtotal-amount');
-        const cartWhatsappLink = document.getElementById('cart-whatsapp-link');
-        const cartWhatsappBtnText = document.getElementById('cart-whatsapp-btn-text');
+        const cartFooter = document.getElementById('cart-footer');
+        const cartTotalAmount = document.getElementById('cart-total-amount');
+        const cartSavingsLabel = document.getElementById('cart-savings-label');
+        const cartWhatsappBtn = document.getElementById('cart-whatsapp-btn');
 
         const infoOverlay = document.getElementById('info-overlay');
         const infoPanel = document.getElementById('info-panel');
 
+        const toastBox = document.getElementById('toast-box');
+        const toastDot = document.getElementById('toast-dot');
+        const toastMessage = document.getElementById('toast-message');
+
         // =========================================================
-        // 6. UTILIDADES DE FORMATO, CSV Y DATOS
+        // 6. UTILIDADES GENERALES Y PARSER CSV
         // =========================================================
         function escapeHTML(str) {
             return String(str === null || str === undefined ? '' : str)
@@ -773,66 +787,62 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
         }
 
         function formatCLP(value) {
-            const num = Math.round(Number(value) || 0);
-            return '$' + num.toLocaleString('es-CL');
+            return '$' + Math.round(Number(value) || 0).toLocaleString('es-CL');
         }
 
-        function parseCleanInt(raw) {
-            let str = String(raw || '').trim();
-            if (!str) return 0;
-            // Elimina decimales finales (ej. .00 o ,00) si Google Sheets exporta moneda con centavos
-            str = str.replace(/[.,]\d{1,2}$/, '');
-            const digits = str.replace(/[^\d]/g, '');
-            return digits ? parseInt(digits, 10) : 0;
+        function resolvePhotoSrc(photo) {
+            const clean = String(photo || '').trim();
+            if (!clean) return '';
+            if (/^https?:\/\//i.test(clean) || clean.startsWith('./') || clean.startsWith('/')) {
+                return clean;
+            }
+            return FOTO_BASE_PATH + clean;
         }
 
-        function normalizeConsoleId(raw) {
-            const cleaned = String(raw || '')
-                .toLowerCase()
-                .replace(/[^a-z0-9]/g, '');
-            if (cleaned.includes('switch') || cleaned === 'nsw') return 'switch';
-            if (cleaned.includes('ps4') || cleaned.includes('playstation4')) return 'ps4';
-            if (cleaned.includes('ps3') || cleaned.includes('playstation3')) return 'ps3';
-            if (cleaned.includes('wiiu')) return 'wiiu';
-            return '';
+        function findGameById(id) {
+            return allGames.find(g => g.id === id) || null;
         }
 
-        function getGameStatus(game) {
-            const raw = String(game.availability || 'Disponible').trim().toLowerCase();
-            if (raw.includes('vendid') || raw.includes('agotad') || raw === 'sold') return 'Vendido';
-            if (raw.includes('reserv') || raw.includes('apartad') || raw === 'reserved') return 'Reservado';
+        function normalizeAvailability(raw) {
+            const val = String(raw || '').trim().toLowerCase();
+            if (val === 'vendido' || val === 'vendida') return 'Vendido';
+            if (val === 'reservado' || val === 'reservada') return 'Reservado';
             return 'Disponible';
         }
 
-        function isGameAvailable(game) {
-            return getGameStatus(game) === 'Disponible';
+        function normalizeCondition(raw) {
+            const val = String(raw || '').trim().toUpperCase();
+            if (val === 'NUEVO' || val === 'SELLADO') return 'SELLADO';
+            return 'ABIERTO';
         }
 
-        function getGamesByConsole(consoleId) {
-            return allGames.filter(g => g.consoleId === consoleId);
-        }
-
-        function getAvailableCount(consoleId) {
-            return allGames.filter(g => g.consoleId === consoleId && isGameAvailable(g)).length;
-        }
-
-        function findGameById(gameId) {
-            return allGames.find(g => g.id === gameId) || null;
+        function getMetacriticMeta(score) {
+            if (score === null || score === undefined || Number.isNaN(score)) {
+                return { badgeClass: 'bg-neutral-200 text-neutral-600', label: 'Sin puntaje registrado' };
+            }
+            if (score >= 75) {
+                return { badgeClass: 'bg-[#66CC33] text-white', label: 'Aclamado' };
+            }
+            if (score >= 50) {
+                return { badgeClass: 'bg-[#FFCC33] text-[#111827]', label: 'Mixto / Favorable' };
+            }
+            return { badgeClass: 'bg-[#FF3B30] text-white', label: 'De nicho' };
         }
 
         /**
-         * Parser CSV RFC-4180 robusto (soporta comillas, comas internas, saltos de línea y BOM)
+         * Parser CSV RFC-4180 confiable para el respaldo y para Google Sheets
          */
-        function parseCSVRows(csvText) {
+        function parseCSVToGames(csvText) {
             const rows = [];
             let currentRow = [];
             let currentVal = '';
             let inQuotes = false;
-            const clean = String(csvText || '').replace(/^\uFEFF/, '').trim();
+            const text = String(csvText || '').replace(/^\uFEFF/, '').trim();
+            if (!text) return [];
 
-            for (let i = 0; i < clean.length; i++) {
-                const ch = clean[i];
-                const next = clean[i + 1];
+            for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
+                const next = text[i + 1];
 
                 if (inQuotes) {
                     if (ch === '"' && next === '"') {
@@ -865,317 +875,297 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
                     }
                 }
             }
-
             if (currentVal.length > 0 || currentRow.length > 0) {
                 currentRow.push(currentVal);
                 rows.push(currentRow);
             }
 
-            return rows;
-        }
-
-        /**
-         * Convierte texto CSV (local o de Google Sheets) en el arreglo tipado de juegos
-         */
-        function parseCSVToGames(csvText) {
-            const rows = parseCSVRows(csvText);
             if (rows.length < 2) return [];
 
-            const rawHeaders = rows[0].map(h => String(h || '').trim().toLowerCase());
-            const headerIndex = {};
-            rawHeaders.forEach((h, idx) => {
-                headerIndex[h] = idx;
-            });
+            const headers = rows[0].map(h => h.trim().toLowerCase());
+            const colIndex = (name) => headers.indexOf(name);
 
-            const getCol = (row, ...names) => {
-                for (const name of names) {
-                    const idx = headerIndex[name];
-                    if (idx !== undefined && row[idx] !== undefined) {
-                        return String(row[idx]).trim();
-                    }
-                }
-                return '';
-            };
+            const idxId = colIndex('id');
+            const idxConsola = colIndex('consola');
+            const idxTitulo = colIndex('titulo');
+            const idxEstado = colIndex('estado');
+            const idxPrecio = colIndex('precio');
+            const idxPrecioRef = colIndex('precio_ref');
+            const idxDisp = colIndex('disponibilidad');
+            const idxMeta = colIndex('metacritic');
+            const idxGenero = colIndex('genero');
+            const idxDesc = colIndex('descripcion');
+            const idxFoto = colIndex('foto');
 
             const parsed = [];
-            for (let i = 1; i < rows.length; i++) {
-                const row = rows[i];
-                if (!row || row.length < 3) continue;
+            for (let r = 1; r < rows.length; r++) {
+                const row = rows[r];
+                const id = (row[idxId] || '').trim();
+                const consoleId = (row[idxConsola] || '').trim().toLowerCase();
+                const title = (row[idxTitulo] || '').trim();
+                if (!id || !title || !CONSOLES_BY_ID[consoleId]) continue;
 
-                const title = getCol(row, 'titulo', 'título', 'nombre', 'juego');
-                const consoleId = normalizeConsoleId(getCol(row, 'consola', 'plataforma'));
-                if (!title || !consoleId || !CONSOLES_BY_ID[consoleId]) continue;
-
-                const consoleInfo = CONSOLES_BY_ID[consoleId];
-                const id = getCol(row, 'id') || `${consoleId}-${String(i).padStart(3, '0')}`;
-                const rawCondition = getCol(row, 'estado', 'condicion', 'condición').toUpperCase();
-                const condition = rawCondition.includes('ABIERTO') ? 'ABIERTO' : 'SELLADO';
-
-                const priceNum = parseCleanInt(getCol(row, 'precio', 'precio (clp)', 'precio_clp', 'precio bodega'));
-                const refPriceNum = parseCleanInt(getCol(row, 'precio_ref', 'referencia', 'precio ref'));
-
-                const availability = getCol(row, 'disponibilidad', 'stock', 'status') || 'Disponible';
-                const mcRaw = getCol(row, 'metacritic', 'nota', 'score');
-                const mcDigits = mcRaw.replace(/[^\d]/g, '');
-                const parsedMc = mcDigits ? Math.min(100, parseInt(mcDigits, 10)) : null;
-
-                const genre = getCol(row, 'genero', 'género', 'tags');
-                const description = getCol(row, 'descripcion', 'descripción', 'resena', 'reseña');
-                const photo = getCol(row, 'foto', 'imagen', 'caratula', 'carátula');
+                const rawPrice = String(row[idxPrecio] || '').replace(/[^\d]/g, '');
+                const rawRef = String(row[idxPrecioRef] || '').replace(/[^\d]/g, '');
+                const rawMeta = String(row[idxMeta] || '').trim();
+                const metaNum = rawMeta !== '' && !Number.isNaN(Number(rawMeta)) ? Number(rawMeta) : null;
 
                 parsed.push({
                     id,
                     consoleId,
-                    consoleName: consoleInfo.name,
                     title,
-                    condition,
-                    priceNum,
-                    refPriceNum,
-                    availability,
-                    metacritic: parsedMc,
-                    genre,
-                    description,
-                    photo
+                    condition: normalizeCondition(row[idxEstado]),
+                    priceNum: Number(rawPrice) || 0,
+                    refPriceNum: Number(rawRef) || 0,
+                    availability: normalizeAvailability(row[idxDisp]),
+                    metacritic: metaNum,
+                    genre: (row[idxGenero] || '').trim() || 'Videojuego físico',
+                    description: (row[idxDesc] || '').trim() || 'Juego físico en excelente estado.',
+                    photo: (row[idxFoto] || '').trim()
                 });
             }
-
             return parsed;
         }
 
-        // =========================================================
-        // 7. AVISOS TOAST Y CARRITO
-        // =========================================================
-        function showToast(message, isSuccess = true) {
-            const box = document.getElementById('toast-box');
-            const dot = document.getElementById('toast-dot');
-            const text = document.getElementById('toast-message');
-
+        function showToast(msg, dotClass = 'bg-emerald-400') {
             if (toastTimer) clearTimeout(toastTimer);
-            text.textContent = message;
-            dot.className = 'h-2 w-2 rounded-full shrink-0 ' + (isSuccess ? 'bg-emerald-400' : 'bg-amber-400');
-
-            box.classList.remove('hidden');
-            box.classList.add('inline-flex');
+            toastMessage.textContent = msg;
+            toastDot.className = `h-2 w-2 rounded-full shrink-0 ${dotClass}`;
+            toastBox.classList.remove('hidden');
+            toastBox.classList.add('inline-flex');
             requestAnimationFrame(() => {
-                box.classList.remove('opacity-0', '-translate-y-2');
+                toastBox.classList.remove('opacity-0', '-translate-y-2');
             });
-
             toastTimer = setTimeout(() => {
-                box.classList.add('opacity-0', '-translate-y-2');
+                toastBox.classList.add('opacity-0', '-translate-y-2');
                 setTimeout(() => {
-                    box.classList.add('hidden');
-                    box.classList.remove('inline-flex');
+                    toastBox.classList.add('hidden');
+                    toastBox.classList.remove('inline-flex');
                 }, 200);
             }, 2200);
         }
 
-        function isInCart(gameId) {
-            return cartIds.includes(gameId);
+        // =========================================================
+        // 7. CARRITO (PERSISTENCIA Y ACTUALIZACIÓN)
+        // =========================================================
+        function loadCartFromStorage() {
+            try {
+                const saved = localStorage.getItem(CART_STORAGE_KEY);
+                if (saved) {
+                    const arr = JSON.parse(saved);
+                    if (Array.isArray(arr)) cartIds = arr;
+                }
+            } catch (err) {
+                cartIds = [];
+            }
         }
 
-        function animateCartBadges() {
-            [homeCartBadge, catalogCartBadge].forEach(badge => {
-                if (!badge) return;
-                badge.classList.remove('cart-pop');
-                void badge.offsetWidth;
-                badge.classList.add('cart-pop');
-            });
+        function saveCartToStorage() {
+            try {
+                localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartIds));
+            } catch (err) {}
         }
 
-        function updateCartUI() {
-            // Limpia del carrito cualquier juego que ya no esté disponible o ya no exista
+        function sanitizeCartIds() {
             cartIds = cartIds.filter(id => {
                 const g = findGameById(id);
-                return g && isGameAvailable(g);
+                return g && g.availability === 'Disponible';
             });
+            saveCartToStorage();
+        }
 
+        function pulseBadge(el) {
+            if (!el) return;
+            el.classList.remove('cart-pop');
+            void el.offsetWidth;
+            el.classList.add('cart-pop');
+        }
+
+        function updateCartUI(shouldPulse = false) {
+            sanitizeCartIds();
             const count = cartIds.length;
             homeCartBadge.textContent = count;
             catalogCartBadge.textContent = count;
-            cartModalCountPill.textContent = count;
+            if (shouldPulse) {
+                pulseBadge(homeCartBadge);
+                pulseBadge(catalogCartBadge);
+            }
         }
 
         function toggleCartItem(gameId) {
             const game = findGameById(gameId);
-            if (!game) return;
-
-            if (!isGameAvailable(game)) {
-                showToast('Este juego ya no está disponible', false);
-                return;
-            }
+            if (!game || game.availability !== 'Disponible') return;
 
             const idx = cartIds.indexOf(gameId);
-            if (idx === -1) {
-                cartIds.push(gameId);
-                showToast(`Agregado: ${game.title}`);
-            } else {
+            if (idx >= 0) {
                 cartIds.splice(idx, 1);
-                showToast(`Quitado del carrito`, false);
+                showToast(`Quitado: ${game.title}`, 'bg-neutral-400');
+            } else {
+                cartIds.push(gameId);
+                showToast(`Agregado: ${game.title}`, 'bg-emerald-400');
             }
 
-            updateCartUI();
-            animateCartBadges();
+            saveCartToStorage();
+            updateCartUI(true);
+
             if (activeConsoleId) renderCatalog();
+            if (!cartOverlay.classList.contains('hidden')) renderCartModal();
             if (activeDetailGameId === gameId && !detailOverlay.classList.contains('hidden')) {
                 renderDetailModal();
             }
-            if (!cartOverlay.classList.contains('hidden')) {
-                renderCartModal();
-            }
-        }
-
-        function buildWhatsAppURL(items) {
-            const lines = ['Hola! Quiero reservar estos juegos de la venta de bodega:', ''];
-            let total = 0;
-
-            items.forEach(item => {
-                const consoleInfo = CONSOLES_BY_ID[item.consoleId];
-                const condLabel = item.condition === 'SELLADO' ? 'Sellado' : 'Abierto';
-                total += item.priceNum;
-                lines.push(`• ${item.title} (${consoleInfo.shortName} · ${condLabel}) — ${formatCLP(item.priceNum)}`);
-            });
-
-            lines.push('');
-            lines.push(`Total estimado: ${formatCLP(total)}`);
-            return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
         }
 
         // =========================================================
-        // 8. COMPONENTE DE CARÁTULA (CON RESPALDO ILUSTRADO)
+        // 8. COMPONENTE DE CARÁTULA (A SANGRE COMPLETA)
         // =========================================================
-        function resolvePhotoSrc(photo) {
-            const clean = String(photo || '').trim();
-            if (!clean) return '';
-            if (/^https?:\/\//i.test(clean)) return clean;
-            if (clean.includes('/')) return clean;
-            return FOTO_BASE_PATH + clean;
-        }
+        function buildCoverHTML(game, sizeClass = 'w-[76px] h-[112px]', isSold = false, showViewBtn = false) {
+            const consoleMeta = CONSOLES_BY_ID[game.consoleId] || CONSOLES[0];
+            const photoSrc = resolvePhotoSrc(game.photo);
 
-        function buildCoverMarkup(game, size = 'card', isSold = false) {
-            const consoleInfo = CONSOLES_BY_ID[game.consoleId] || CONSOLES[0];
-            const src = resolvePhotoSrc(game.photo);
+            const viewBtnHtml = (showViewBtn && photoSrc)
+                ? `<button
+                       type="button"
+                       data-open-cover="${escapeHTML(game.id)}"
+                       class="cover-view-btn inline-flex absolute inset-x-1.5 bottom-1.5 z-20 items-center justify-center gap-1 rounded-full bg-black/75 hover:bg-black/90 active:scale-95 backdrop-blur-sm px-2 py-1 text-[10px] font-bold text-white shadow-md transition-all cursor-pointer"
+                   >
+                       <svg class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+                       </svg>
+                       <span>Ver portada</span>
+                   </button>`
+                : '';
 
-            const sizeClasses = size === 'detail'
-                ? 'w-28 h-40 rounded-2xl'
-                : size === 'mini'
-                    ? 'w-11 h-16 rounded-lg'
-                    : 'w-[76px] h-[112px] rounded-xl';
+            const imgLoading = showViewBtn ? 'eager' : 'lazy';
+            const imgClickAttr = showViewBtn ? `data-open-cover="${escapeHTML(game.id)}"` : '';
+            const imgCursorClass = showViewBtn ? 'cursor-pointer' : '';
 
-            const frameClasses = isSold
-                ? 'border-neutral-300/70 grayscale opacity-55'
-                : 'border-neutral-200/80 shadow-sm';
-
-            const fallbackHtml = `
-                <div class="cover-fallback absolute inset-0 bg-gradient-to-br ${consoleInfo.coverGradient} p-2 flex flex-col justify-start text-white select-none">
-                    <div class="flex items-center justify-between gap-1">
-                        <span class="inline-flex items-center justify-center rounded-md bg-white/20 px-1.5 py-0.5 text-[7px] font-black tracking-wider uppercase">
-                            ${escapeHTML(consoleInfo.shortName)}
-                        </span>
-                    </div>
-                </div>
-            `;
-
-            const imgHtml = src
+            const imgHtml = photoSrc
                 ? `<img
-                    src="${escapeHTML(src)}"
-                    alt="${escapeHTML(game.title)}"
-                    loading="lazy"
-                    class="relative z-10 block w-full h-full object-cover object-center bg-white"
-                    onload="const fb = this.parentElement && this.parentElement.querySelector('.cover-fallback'); if (fb) fb.remove();"
-                    onerror="this.remove()"
-                />`
+                       src="${escapeHTML(photoSrc)}"
+                       alt="Portada de ${escapeHTML(game.title)}"
+                       loading="${imgLoading}"
+                       ${imgClickAttr}
+                       onload="this.style.opacity='1'; const fb=this.previousElementSibling; if(fb) fb.style.opacity='0';"
+                       onerror="this.style.display='none'; const btn=this.nextElementSibling; if(btn && btn.classList.contains('cover-view-btn')) btn.style.display='none';"
+                       class="absolute inset-0 z-10 w-full h-full object-cover object-center opacity-0 transition-opacity duration-200 ${imgCursorClass}"
+                   />`
                 : '';
 
             return `
-                <div class="relative ${sizeClasses} shrink-0 overflow-hidden bg-neutral-100 border ${frameClasses} transition-all">
-                    ${fallbackHtml}
+                <div class="relative ${sizeClass} rounded-xl shrink-0 overflow-hidden border ${isSold ? 'border-neutral-300/70 grayscale opacity-55' : 'border-neutral-200/80 shadow-sm'} bg-neutral-100 transition-all">
+                    <div class="absolute inset-0 bg-gradient-to-br ${consoleMeta.coverGradient} p-2 flex flex-col justify-start text-white select-none transition-opacity duration-200">
+                        <span class="inline-flex self-start items-center justify-center rounded-md bg-white/20 px-1.5 py-0.5 text-[7px] font-black tracking-wider uppercase">
+                            ${escapeHTML(consoleMeta.shortName)}
+                        </span>
+                    </div>
                     ${imgHtml}
+                    ${viewBtnHtml}
                 </div>
             `;
         }
 
-        function getMetacriticStyles(score) {
-            if (score === null || score === undefined || Number.isNaN(score)) {
-                return { bg: 'bg-neutral-100', text: 'text-neutral-500', label: 'Sin nota' };
-            }
-            if (score >= 75) {
-                return { bg: 'bg-[#66CC33]', text: 'text-white', label: 'Aclamado' };
-            }
-            if (score >= 50) {
-                return { bg: 'bg-[#FFCC33]', text: 'text-[#111827]', label: 'Mixto' };
-            }
-            return { bg: 'bg-[#FF0000]', text: 'text-white', label: 'Nicho' };
-        }
-
         // =========================================================
-        // 9. RENDERIZADO: VISTA 1 (INDEX DE 4 CONSOLAS)
+        // 9. RENDERIZADO DE VISTA 1: TARJETAS DE CONSOLAS
         // =========================================================
         function renderCards() {
-            consoleListEl.innerHTML = CONSOLES.map((c, idx) => {
-                const available = getAvailableCount(c.id);
-                const total = getGamesByConsole(c.id).length;
-                const availText = available === 1 ? '1 disponible' : `${available} disponibles`;
+            const html = CONSOLES.map((c, index) => {
+                const consoleGames = allGames.filter(g => g.consoleId === c.id);
+                const availCount = consoleGames.filter(g => g.availability === 'Disponible').length;
+                const watermark = c.watermarkIcon || c.icon;
 
                 return `
                     <button
                         type="button"
                         data-console-id="${c.id}"
-                        class="console-card group relative w-full overflow-hidden rounded-[28px] p-5 text-left text-white cursor-pointer animate-fade-up focus:outline-none focus-visible:ring-4 focus-visible:ring-neutral-900/20"
-                        style="background-color: ${c.bg}; box-shadow: ${c.shadow}; animation-delay: ${80 + idx * 55}ms;"
+                        style="background-color: ${c.bg}; box-shadow: ${c.shadow}; animation-delay: ${90 + index * 55}ms;"
+                        class="console-card animate-fade-up relative w-full overflow-hidden rounded-[28px] p-5 text-left text-white cursor-pointer focus:outline-none"
                     >
-                        <!-- Marca de agua gigante sutil -->
-                        <div class="pointer-events-none absolute -right-6 -bottom-7 w-40 h-40 text-white/10 transition-transform duration-300 group-hover:scale-105 [&>svg]:w-full [&>svg]:h-full">
-                            ${c.watermarkIcon || c.icon}
+                        <!-- Marca de agua decorativa -->
+                        <div class="pointer-events-none absolute -right-4 -bottom-4 w-40 h-40 text-white/10 flex items-center justify-center [&>svg]:w-full [&>svg]:h-full">
+                            ${watermark}
                         </div>
 
-                        <!-- Fila superior: ícono + nombre + contador -->
-                        <div class="relative z-10 flex items-center gap-3.5 mb-5">
-                            <div
-                                class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 text-white backdrop-blur-sm ${c.badgeIconClass}"
-                                style="background-color: ${c.badgeBg};"
-                            >
-                                ${c.icon}
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div style="background-color: ${c.badgeBg};" class="h-14 w-14 rounded-2xl backdrop-blur-sm flex items-center justify-center shrink-0 text-white ${c.badgeIconClass}">
+                                    ${c.icon}
+                                </div>
+                                <div class="min-w-0">
+                                    <h2 class="text-2xl font-extrabold tracking-tight leading-tight truncate">
+                                        ${escapeHTML(c.name)}
+                                    </h2>
+                                    <p class="text-sm font-bold text-white/90 mt-0.5 tabular-nums">
+                                        ${availCount} ${availCount === 1 ? 'disponible' : 'disponibles'}
+                                    </p>
+                                </div>
                             </div>
-                            <div class="min-w-0">
-                                <h2 class="text-[21px] font-extrabold tracking-tight leading-tight">
-                                    ${escapeHTML(c.name)}
-                                </h2>
-                                <p class="text-xs font-semibold text-white/85 mt-0.5 tabular-nums">
-                                    ${availText}${total > available ? ` · ${total} en total` : ''}
-                                </p>
-                            </div>
-                        </div>
 
-                        <!-- Barra blanca inferior alineada -->
-                        <div class="relative z-10 flex items-center justify-between rounded-full bg-white px-4 py-2.5 text-[#111827] shadow-sm transition-transform duration-200 group-hover:translate-x-0.5">
-                            <span class="text-xs font-extrabold tracking-tight">Ver catálogo</span>
-                            <svg class="w-4 h-4 text-[#111827] transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                            </svg>
+                            <div class="mt-5 w-full rounded-full bg-white px-5 py-3 flex items-center justify-between text-sm font-extrabold text-[#111827] shadow-sm">
+                                <span>Ver catálogo</span>
+                                <svg class="w-4 h-4 text-[#111827]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </div>
                         </div>
                     </button>
                 `;
             }).join('');
+
+            consoleListEl.innerHTML = html;
         }
 
         // =========================================================
-        // 10. RENDERIZADO: VISTA 2 (CATÁLOGO DE LA CONSOLA ACTIVA)
+        // 10. NAVEGACIÓN ENTRE INDEX Y CATÁLOGO
         // =========================================================
-        function updateCatalogTheme(consoleInfo) {
-            catalogFooterBar.style.backgroundColor = consoleInfo.bg;
-            catalogWatermark.innerHTML = consoleInfo.watermarkIcon || consoleInfo.icon;
-            catalogConsoleIcon.className = `w-8 h-8 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0 text-white ${consoleInfo.footerIconClass}`;
-            catalogConsoleIcon.innerHTML = consoleInfo.icon;
-            catalogConsoleTitle.textContent = consoleInfo.name;
-            catalogSearchInput.placeholder = `Buscar en ${consoleInfo.name}...`;
-            catalogCartBtn.style.color = consoleInfo.bg;
-            catalogCartBadge.style.borderColor = consoleInfo.bg;
-            catalogFooterNote.textContent = `Catálogo ${consoleInfo.name} · Precios en CLP`;
+        function openConsoleCatalog(consoleId) {
+            const consoleMeta = CONSOLES_BY_ID[consoleId];
+            if (!consoleMeta) return;
+
+            activeConsoleId = consoleId;
+            currentFilter = 'Todos';
+            currentSearch = '';
+            catalogSearchInput.value = '';
+            catalogSearchInput.placeholder = `Buscar en ${consoleMeta.name}...`;
+
+            // Aplicar color e íconos de la consola en el botón volver superior y barra inferior flotante
+            catalogTopBackBtn.style.backgroundColor = consoleMeta.bg;
+            catalogFooterBar.style.backgroundColor = consoleMeta.bg;
+            catalogWatermark.innerHTML = consoleMeta.watermarkIcon || consoleMeta.icon;
+            catalogConsoleIcon.className = `w-8 h-8 lg:w-12 lg:h-12 rounded-xl lg:rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0 text-white ${consoleMeta.footerIconClass}`;
+            catalogConsoleIcon.innerHTML = consoleMeta.icon;
+            catalogConsoleTitle.textContent = consoleMeta.name;
+            catalogCartBtn.style.color = consoleMeta.bg;
+            catalogCartBadge.style.borderColor = consoleMeta.bg;
+            catalogFooterNote.textContent = `${consoleMeta.name} · Catálogo personal · Precios en CLP`;
+
+            viewIndex.classList.add('hidden');
+            viewCatalog.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+
+            renderCatalog();
         }
 
-        function updateFilterPillsUI() {
-        // Filtros del catálogo (Todos, Disponibles, Menor precio, Más popular, Juegos nuevos, Juegos usados)
-        document.querySelectorAll('.filter-pill').forEach(pill => {
+        function goBackToIndex() {
+            activeConsoleId = null;
+            viewCatalog.classList.add('hidden');
+            viewIndex.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        // =========================================================
+        // 11. RENDERIZADO DEL CATÁLOGO DE JUEGOS
+        // =========================================================
+        function renderCatalog() {
+            if (!activeConsoleId) return;
+
+            const consoleGames = allGames.filter(g => g.consoleId === activeConsoleId);
+            const availCount = consoleGames.filter(g => g.availability === 'Disponible').length;
+
+            catalogHeaderCounter.textContent = `${availCount} ${availCount === 1 ? 'disponible' : 'disponibles'}`;
+            filterAllLabel.textContent = `Todos (${consoleGames.length})`;
+
+            // Actualizar estilos de las pastillas de filtro
+            document.querySelectorAll('.filter-pill').forEach(pill => {
                 const isActive = pill.dataset.filter === currentFilter;
                 pill.classList.toggle('bg-[#111827]', isActive);
                 pill.classList.toggle('text-white', isActive);
@@ -1183,370 +1173,202 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
                 pill.classList.toggle('text-neutral-700', !isActive);
                 pill.classList.toggle('hover:bg-neutral-200', !isActive);
             });
-        }
 
-        function renderCatalog() {
-            if (!activeConsoleId || !CONSOLES_BY_ID[activeConsoleId]) return;
-
-            const consoleInfo = CONSOLES_BY_ID[activeConsoleId];
-            const consoleGames = getGamesByConsole(activeConsoleId);
-            const availableCount = getAvailableCount(activeConsoleId);
-
-            catalogHeaderCounter.textContent = availableCount === 1
-                ? '1 disponible'
-                : `${availableCount} disponibles`;
-            filterAllLabel.textContent = `Todos (${consoleGames.length})`;
-            updateFilterPillsUI();
-
-            // 1. Filtrado por búsqueda y estado
-            const q = currentSearch.trim().toLowerCase();
-            let list = consoleGames.filter(game => {
-                if (currentFilter === 'Disponibles' && !isGameAvailable(game)) return false;
-                if (currentFilter === 'Sellado' && game.condition !== 'SELLADO') return false;
-                if (currentFilter === 'Abierto' && game.condition !== 'ABIERTO') return false;
-                if (q) {
-                    const haystack = `${game.title} ${game.genre} ${game.description}`.toLowerCase();
-                    if (!haystack.includes(q)) return false;
+            // Filtrado
+            const query = currentSearch.trim().toLowerCase();
+            let filtered = consoleGames.filter(g => {
+                if (currentFilter === 'Disponibles' && g.availability !== 'Disponible') return false;
+                if (currentFilter === 'Sellado' && g.condition !== 'SELLADO') return false;
+                if (currentFilter === 'Abierto' && g.condition !== 'ABIERTO') return false;
+                if (query) {
+                    const haystack = `${g.title} ${g.genre} ${g.description} ${g.condition}`.toLowerCase();
+                    if (!haystack.includes(query)) return false;
                 }
                 return true;
             });
 
-            // 2. Ordenamiento según filtro seleccionado
-            if (currentFilter === 'Popular') {
-                list = [...list].sort((a, b) => {
-                    const scoreA = a.metacritic !== null ? a.metacritic : -1;
-                    const scoreB = b.metacritic !== null ? b.metacritic : -1;
-                    if (scoreB !== scoreA) return scoreB - scoreA;
-                    return a.priceNum - b.priceNum;
-                });
-            } else if (currentFilter === 'MenorPrecio') {
-                list = [...list].sort((a, b) => a.priceNum - b.priceNum);
+            // Ordenamiento
+            if (currentFilter === 'MenorPrecio') {
+                filtered.sort((a, b) => a.priceNum - b.priceNum);
+            } else if (currentFilter === 'Popular') {
+                filtered.sort((a, b) => (b.metacritic ?? -1) - (a.metacritic ?? -1));
             }
 
-            if (list.length === 0) {
+            if (filtered.length === 0) {
                 catalogGamesList.innerHTML = '';
                 catalogEmptyState.classList.remove('hidden');
                 return;
             }
 
             catalogEmptyState.classList.add('hidden');
+            catalogGamesList.innerHTML = filtered.map(renderGameCard).join('');
+        }
 
-            catalogGamesList.innerHTML = list.map(game => {
-                const status = getGameStatus(game);
-                const isReserved = status === 'Reservado';
-                const isSold = status === 'Vendido';
-                const inCart = isInCart(game.id);
-                const mcStyle = getMetacriticStyles(game.metacritic);
-                const mcText = game.metacritic !== null ? game.metacritic : 'N/A';
+        function renderGameCard(game) {
+            const isReserved = game.availability === 'Reservado';
+            const isSold = game.availability === 'Vendido';
+            const inCart = cartIds.includes(game.id);
+            const meta = getMetacriticMeta(game.metacritic);
 
-                // =======================================================
-                // ESTADO: VENDIDO (sin botones, tarjeta gris y misma altura)
-                // =======================================================
-                if (isSold) {
-                    return `
-                        <article class="rounded-[24px] border border-neutral-200 bg-neutral-100/95 p-3.5 select-none transition-all">
-                            <div class="flex gap-3.5">
-                                <div class="shrink-0 flex items-center">
-                                    ${buildCoverMarkup(game, 'card', true)}
-                                </div>
+            const condBadgeClass = game.condition === 'SELLADO'
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200/70'
+                : 'bg-sky-50 text-sky-700 border-sky-200/70';
 
-                                <div class="flex-1 min-w-0 flex flex-col justify-between">
-                                    <div>
-                                        <div class="flex items-start justify-between gap-2">
-                                            <h3 class="text-[14px] font-extrabold text-neutral-500 leading-snug line-clamp-2">
-                                                ${escapeHTML(game.title)}
-                                            </h3>
-                                            <span title="Nota Metacritic" class="shrink-0 inline-flex items-center justify-center rounded-lg px-1.5 py-0.5 text-[10px] font-black tabular-nums bg-neutral-200 text-neutral-500">
-                                                ${mcText}
-                                            </span>
-                                        </div>
+            const metacriticHtml = game.metacritic !== null
+                ? `<span title="Nota Metacritic" class="shrink-0 inline-flex items-center justify-center rounded-lg px-1.5 py-0.5 text-[10px] font-black tabular-nums ${isSold ? 'bg-neutral-200 text-neutral-500' : meta.badgeClass}">
+                       ${game.metacritic}
+                   </span>`
+                : '';
 
-                                        <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-                                            <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide bg-neutral-200/80 text-neutral-500 border border-neutral-300/60">
-                                                ${escapeHTML(game.condition)}
-                                            </span>
-                                        </div>
-
-                                        ${game.genre ? `<p class="text-[11px] font-medium text-neutral-400 mt-1 truncate">${escapeHTML(game.genre)}</p>` : ''}
-                                    </div>
-
-                                    <!-- Misma estructura de 2 filas (precio + estado) para mantener exactamente la altura -->
-                                    <div class="mt-2.5 space-y-2">
-                                        <div class="flex items-baseline gap-1.5 flex-wrap">
-                                            <span class="text-[17px] font-black text-neutral-400 line-through tabular-nums tracking-tight">
-                                                ${formatCLP(game.priceNum)}
-                                            </span>
-                                        </div>
-
-                                        <div class="flex items-center justify-end gap-2 w-full min-h-[30px]">
-                                            <div class="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-neutral-200/90 border border-neutral-300/80 px-2.5 py-1.5 text-[11px] font-extrabold tracking-tight text-neutral-500 select-none cursor-default">
-                                                <svg class="w-3 h-3 text-neutral-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                                </svg>
-                                                <span>Vendido</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </article>
-                    `;
-                }
-
-                // =======================================================
-                // ESTADOS: DISPONIBLE Y RESERVADO
-                // =======================================================
-                const condBadge = game.condition === 'SELLADO'
-                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'
-                    : 'bg-sky-50 text-sky-700 border border-sky-200/70';
-
-                const cardFrameClass = isReserved
-                    ? 'border-amber-200/90 bg-white shadow-[0_2px_10px_rgba(217,119,6,0.06)]'
-                    : inCart
-                        ? 'border-emerald-300 bg-emerald-50/20 shadow-[0_2px_10px_rgba(17,24,39,0.04)]'
-                        : 'border-neutral-200/90 bg-white shadow-[0_2px_10px_rgba(17,24,39,0.04)]';
-
-                const refHtml = game.refPriceNum > game.priceNum
-                    ? `<span class="text-[11px] font-medium text-neutral-400 line-through tabular-nums">${formatCLP(game.refPriceNum)}</span>`
-                    : '';
-
-                const rightSlotHtml = isReserved
-                    ? `<div class="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-amber-300/90 bg-amber-50 px-2.5 py-1.5 text-[11px] font-extrabold tracking-tight text-amber-800 select-none cursor-default">
-                           <span class="h-1.5 w-1.5 rounded-full bg-amber-500 shrink-0"></span>
-                           <span>Reservado</span>
-                       </div>`
-                    : inCart
-                        ? `<button type="button" data-cart-toggle="${escapeHTML(game.id)}" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-3 py-1.5 text-[11px] font-bold shadow-sm transition-all cursor-pointer">
-                               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                               <span>En carrito</span>
-                           </button>`
-                        : `<button type="button" data-cart-toggle="${escapeHTML(game.id)}" class="shrink-0 whitespace-nowrap rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-95 text-white px-3 py-1.5 text-[11px] font-bold shadow-sm transition-all cursor-pointer">+ Al carrito</button>`;
-
+            // Estado 3: VENDIDO (sin botones, tarjeta gris)
+            if (isSold) {
                 return `
-                    <article class="rounded-[24px] border p-3.5 transition-all ${cardFrameClass}">
-                        <div class="flex gap-3.5">
-                            <!-- Carátula clickeable centrada verticalmente para mantener alineación en todos los estados -->
-                            <button type="button" data-detail-id="${escapeHTML(game.id)}" class="flex items-center text-left focus:outline-none cursor-pointer shrink-0">
-                                ${buildCoverMarkup(game, 'card', false)}
-                            </button>
+                    <article class="h-full rounded-[24px] border border-neutral-200 bg-neutral-100/95 p-3 sm:p-3.5 select-none transition-all overflow-hidden">
+                        <div class="flex gap-3 sm:gap-3.5 h-full">
+                            <div class="shrink-0 flex items-center">
+                                ${buildCoverHTML(game, 'w-[70px] h-[104px] sm:w-[76px] sm:h-[112px]', true, false)}
+                            </div>
 
-                            <!-- Información del juego -->
                             <div class="flex-1 min-w-0 flex flex-col justify-between">
                                 <div>
                                     <div class="flex items-start justify-between gap-2">
-                                        <button type="button" data-detail-id="${escapeHTML(game.id)}" class="text-left cursor-pointer group">
-                                            <h3 class="text-[14px] font-extrabold text-[#111827] leading-snug group-hover:underline line-clamp-2">
-                                                ${escapeHTML(game.title)}
-                                            </h3>
-                                        </button>
-                                        <!-- Mini nota Metacritic -->
-                                        <span title="Nota Metacritic" class="shrink-0 inline-flex items-center justify-center rounded-lg px-1.5 py-0.5 text-[10px] font-black tabular-nums ${mcStyle.bg} ${mcStyle.text}">
-                                            ${mcText}
-                                        </span>
+                                        <h3 class="text-[14px] font-extrabold text-neutral-500 leading-snug line-clamp-2">
+                                            ${escapeHTML(game.title)}
+                                        </h3>
+                                        ${metacriticHtml}
                                     </div>
 
-                                    <!-- Etiqueta de estado físico -->
                                     <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-                                        <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${condBadge}">
+                                        <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide bg-neutral-200/80 text-neutral-500 border border-neutral-300/60">
                                             ${escapeHTML(game.condition)}
                                         </span>
                                     </div>
 
-                                    ${game.genre ? `<p class="text-[11px] font-medium text-neutral-500 mt-1 truncate">${escapeHTML(game.genre)}</p>` : ''}
+                                    <p class="text-[11px] font-medium text-neutral-400 mt-1 truncate">
+                                        ${escapeHTML(game.genre)}
+                                    </p>
                                 </div>
 
-                                <!-- Precio en línea propia + barra inferior de acciones alineada a extremos -->
                                 <div class="mt-2.5 space-y-2">
                                     <div class="flex items-baseline gap-1.5 flex-wrap">
-                                        <span class="text-[17px] font-black ${isReserved ? 'text-neutral-700' : 'text-[#111827]'} tabular-nums tracking-tight">
+                                        <span class="text-[17px] font-black text-neutral-400 line-through tabular-nums tracking-tight">
                                             ${formatCLP(game.priceNum)}
                                         </span>
-                                        ${refHtml}
                                     </div>
 
-                                    <div class="flex items-center justify-between gap-2 w-full min-h-[30px]">
-                                        <button
-                                            type="button"
-                                            data-detail-id="${escapeHTML(game.id)}"
-                                            class="shrink-0 whitespace-nowrap rounded-full bg-neutral-100 hover:bg-neutral-200 active:scale-95 text-neutral-700 px-3 py-1.5 text-[11px] font-bold transition-all cursor-pointer"
-                                        >
-                                            Ver más
-                                        </button>
-                                        ${rightSlotHtml}
+                                    <div class="flex items-center justify-end gap-2 w-full min-h-[30px]">
+                                        <div class="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-neutral-200/90 border border-neutral-300/80 px-2.5 py-1.5 text-[11px] font-extrabold tracking-tight text-neutral-500 select-none cursor-default">
+                                            <svg class="w-3 h-3 text-neutral-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                            <span>Vendido</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </article>
                 `;
-            }).join('');
-        }
-
-        // =========================================================
-        // 11. NAVEGACIÓN ENTRE INDEX Y CATÁLOGO
-        // =========================================================
-        function openConsoleCatalog(consoleId) {
-            const consoleInfo = CONSOLES_BY_ID[consoleId];
-            if (!consoleInfo) return;
-
-            activeConsoleId = consoleId;
-            currentFilter = 'Todos';
-            currentSearch = '';
-            catalogSearchInput.value = '';
-
-            updateCatalogTheme(consoleInfo);
-            renderCatalog();
-
-            viewIndex.classList.add('hidden');
-            viewCatalog.classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'instant' });
-        }
-
-        function goBackToIndex() {
-            activeConsoleId = null;
-            viewCatalog.classList.add('hidden');
-            viewIndex.classList.remove('hidden');
-            renderCards();
-            window.scrollTo({ top: 0, behavior: 'instant' });
-        }
-
-        // =========================================================
-        // 12. MODAL DE DETALLE ("VER MÁS")
-        // =========================================================
-        function renderDetailModal() {
-            const game = findGameById(activeDetailGameId);
-            if (!game) return;
-
-            const status = getGameStatus(game);
-            if (status === 'Vendido') {
-                closeDetailModal();
-                return;
             }
 
-            const consoleInfo = CONSOLES_BY_ID[game.consoleId] || CONSOLES[0];
-            const isReserved = status === 'Reservado';
-            const inCart = isInCart(game.id);
-            const mcStyle = getMetacriticStyles(game.metacritic);
-            const mcScoreText = game.metacritic !== null ? game.metacritic : 'N/A';
+            // Estados 1 y 2: DISPONIBLE y RESERVADO
+            const cardFrameClass = isReserved
+                ? 'border-amber-200/90 bg-white shadow-[0_2px_10px_rgba(217,119,6,0.06)]'
+                : inCart
+                    ? 'border-emerald-300 bg-emerald-50/20 shadow-[0_2px_10px_rgba(17,24,39,0.04)]'
+                    : 'border-neutral-200/90 bg-white shadow-[0_2px_10px_rgba(17,24,39,0.04)]';
 
-            detailHeaderLabel.style.color = consoleInfo.bg;
-            detailHeaderDot.style.backgroundColor = consoleInfo.bg;
-            detailHeaderLabel.lastChild.textContent = ` ${consoleInfo.name}`;
+            const refPriceHtml = (game.refPriceNum > game.priceNum)
+                ? `<span class="text-[11px] font-medium text-neutral-400 line-through tabular-nums">${formatCLP(game.refPriceNum)}</span>`
+                : '';
 
-            const condBadge = game.condition === 'SELLADO'
-                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                : 'bg-sky-50 text-sky-700 border border-sky-200';
+            const rightSlotHtml = isReserved
+                ? `<div class="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-amber-300/90 bg-amber-50 px-2.5 py-1.5 text-[11px] font-extrabold tracking-tight text-amber-800 select-none cursor-default">
+                       <span class="h-1.5 w-1.5 rounded-full bg-amber-500 shrink-0"></span>
+                       <span>Reservado</span>
+                   </div>`
+                : inCart
+                    ? `<button type="button" data-cart-toggle="${escapeHTML(game.id)}" class="w-full min-w-0 whitespace-nowrap inline-flex items-center justify-center gap-1 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-2.5 sm:px-3 py-1.5 text-[11px] font-bold shadow-sm transition-all cursor-pointer">
+                           <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                           <span class="truncate">En carrito</span>
+                       </button>`
+                    : `<button type="button" data-cart-toggle="${escapeHTML(game.id)}" class="w-full min-w-0 whitespace-nowrap inline-flex items-center justify-center rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-95 text-white px-2.5 sm:px-3 py-1.5 text-[11px] font-bold shadow-sm transition-all cursor-pointer">
+                           + Al carrito
+                       </button>`;
 
-            const savings = game.refPriceNum > game.priceNum ? game.refPriceNum - game.priceNum : 0;
-            const tags = game.genre
-                ? game.genre.split('·').map(t => t.trim()).filter(Boolean)
-                : [];
+            const actionsRowHtml = isReserved
+                ? `<div class="flex items-center justify-between gap-2 w-full min-h-[30px]">
+                       <button
+                           type="button"
+                           data-detail-id="${escapeHTML(game.id)}"
+                           class="flex-1 max-w-[48%] min-w-0 whitespace-nowrap inline-flex items-center justify-center rounded-full bg-neutral-100 hover:bg-neutral-200 active:scale-95 text-neutral-700 px-3 py-1.5 text-[11px] font-bold transition-all cursor-pointer"
+                       >
+                           Ver más
+                       </button>
+                       ${rightSlotHtml}
+                   </div>`
+                : `<div class="grid grid-cols-[10fr_11fr] gap-2 w-full min-h-[30px]">
+                       <button
+                           type="button"
+                           data-detail-id="${escapeHTML(game.id)}"
+                           class="w-full min-w-0 whitespace-nowrap inline-flex items-center justify-center rounded-full bg-neutral-100 hover:bg-neutral-200 active:scale-95 text-neutral-700 px-2.5 sm:px-3 py-1.5 text-[11px] font-bold transition-all cursor-pointer"
+                       >
+                           Ver más
+                       </button>
+                       ${rightSlotHtml}
+                   </div>`;
 
-            detailBody.innerHTML = `
-                <div class="flex gap-4">
-                    <div class="relative shrink-0">
-                        ${buildCoverMarkup(game, 'detail', false)}
-                        ${resolvePhotoSrc(game.photo) ? `
-                            <button
-                                type="button"
-                                data-open-cover="${escapeHTML(game.id)}"
-                                class="absolute inset-x-1.5 bottom-1.5 z-20 inline-flex items-center justify-center gap-1 rounded-full bg-black/75 hover:bg-black/90 active:scale-95 px-2.5 py-1 text-[10px] font-extrabold text-white backdrop-blur-xs shadow-md transition-all cursor-pointer"
-                            >
-                                <svg class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35zM10.5 7.5v6m-3-3h6" />
-                                </svg>
-                                <span>Ver portada</span>
-                            </button>
-                        ` : ''}
-                    </div>
-                    <div class="flex-1 min-w-0 flex flex-col justify-between">
-                        <div>
-                            <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                                <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${condBadge}">
-                                    ${escapeHTML(game.condition)}
-                                </span>
-                                ${isReserved ? `<span class="inline-flex items-center gap-1 rounded-lg border border-amber-300/90 bg-amber-50 text-amber-800 px-2 py-0.5 text-[10px] font-extrabold uppercase"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>Reservado</span>` : ''}
+            return `
+                <article class="h-full rounded-[24px] border p-3 sm:p-3.5 transition-all overflow-hidden ${cardFrameClass}">
+                    <div class="flex gap-3 sm:gap-3.5 h-full">
+                        <button type="button" data-detail-id="${escapeHTML(game.id)}" class="flex items-center text-left focus:outline-none cursor-pointer shrink-0">
+                            ${buildCoverHTML(game, 'w-[70px] h-[104px] sm:w-[76px] sm:h-[112px]', false, false)}
+                        </button>
+
+                        <div class="flex-1 min-w-0 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <button type="button" data-detail-id="${escapeHTML(game.id)}" class="text-left cursor-pointer group">
+                                        <h3 class="text-[14px] font-extrabold text-[#111827] leading-snug group-hover:underline line-clamp-2">
+                                            ${escapeHTML(game.title)}
+                                        </h3>
+                                    </button>
+                                    ${metacriticHtml}
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                                    <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide border ${condBadgeClass}">
+                                        ${escapeHTML(game.condition)}
+                                    </span>
+                                </div>
+
+                                <p class="text-[11px] font-medium text-neutral-500 mt-1 truncate">
+                                    ${escapeHTML(game.genre)}
+                                </p>
                             </div>
-                            <h3 class="text-lg font-extrabold text-[#111827] leading-tight">
-                                ${escapeHTML(game.title)}
-                            </h3>
-                        </div>
 
-                        <div class="mt-3">
-                            <p class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Precio venta de bodega</p>
-                            <div class="flex items-baseline gap-2 mt-0.5">
-                                <span class="text-2xl font-black text-[#111827] tabular-nums">${formatCLP(game.priceNum)}</span>
-                                ${game.refPriceNum > game.priceNum ? `<span class="text-xs font-semibold text-neutral-400 line-through tabular-nums">${formatCLP(game.refPriceNum)}</span>` : ''}
+                            <div class="mt-2.5 space-y-2">
+                                <div class="flex items-baseline gap-1.5 flex-wrap">
+                                    <span class="text-[17px] font-black ${isReserved ? 'text-neutral-700' : 'text-[#111827]'} tabular-nums tracking-tight">
+                                        ${formatCLP(game.priceNum)}
+                                    </span>
+                                    ${refPriceHtml}
+                                </div>
+
+                                ${actionsRowHtml}
                             </div>
-                            ${savings > 0 ? `<p class="text-[11px] font-bold text-emerald-600 mt-0.5">Ahorras ${formatCLP(savings)}</p>` : ''}
                         </div>
                     </div>
-                </div>
-
-                <!-- Caja Metacritic -->
-                <div class="flex items-center justify-between rounded-2xl bg-neutral-50 border border-neutral-200/80 p-3.5">
-                    <div>
-                        <p class="text-xs font-extrabold text-[#111827]">Nota promedio en Metacritic</p>
-                        <p class="text-[11px] text-neutral-500 mt-0.5">
-                            ${game.metacritic !== null ? `Recepción crítica: ${mcStyle.label}` : 'Juego de nicho sin puntaje consolidado'}
-                        </p>
-                    </div>
-                    <div class="flex h-11 min-w-[44px] px-2 items-center justify-center rounded-xl font-black text-base tabular-nums shadow-sm ${mcStyle.bg} ${mcStyle.text}">
-                        ${mcScoreText}
-                    </div>
-                </div>
-
-                <!-- Etiquetas -->
-                ${tags.length > 0 ? `
-                    <div class="flex flex-wrap gap-1.5">
-                        ${tags.map(tag => `<span class="rounded-full bg-neutral-100 px-3 py-1 text-[11px] font-semibold text-neutral-700">${escapeHTML(tag)}</span>`).join('')}
-                    </div>
-                ` : ''}
-
-                <!-- Reseña -->
-                <div class="rounded-2xl bg-neutral-50/70 border border-neutral-100 p-4">
-                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-neutral-400 mb-1.5">¿De qué trata?</h4>
-                    <p class="text-sm leading-relaxed text-[#374151]">
-                        ${escapeHTML(game.description || 'Edición física disponible en la venta de bodega. Escríbeme por WhatsApp si quieres fotos reales de la caja o más detalles.')}
-                    </p>
-                </div>
+                </article>
             `;
-
-            if (isReserved) {
-                detailFooter.innerHTML = `
-                    <div class="w-full rounded-xl border border-amber-300/90 bg-amber-50 px-4 py-3 text-center">
-                        <p class="text-xs font-extrabold text-amber-800 inline-flex items-center gap-1.5">
-                            <span class="h-2 w-2 rounded-full bg-amber-500"></span>
-                            Juego actualmente reservado
-                        </p>
-                        <p class="text-[11px] text-amber-700/80 mt-0.5">
-                            Si se libera la reserva volverá a habilitarse para el carrito.
-                        </p>
-                    </div>
-                `;
-            } else if (inCart) {
-                detailFooter.innerHTML = `
-                    <div class="flex gap-2">
-                        <button type="button" data-cart-toggle="${escapeHTML(game.id)}" class="flex-1 rounded-full bg-neutral-100 hover:bg-neutral-200 active:scale-[0.98] py-3.5 text-xs font-extrabold text-neutral-700 transition-all cursor-pointer">
-                            Quitar del carrito
-                        </button>
-                        <button type="button" id="detail-open-cart-btn" class="flex-1 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] py-3.5 text-xs font-extrabold text-white shadow-sm transition-all cursor-pointer">
-                            Ir al carrito (${cartIds.length})
-                        </button>
-                    </div>
-                `;
-            } else {
-                detailFooter.innerHTML = `
-                    <button type="button" data-cart-toggle="${escapeHTML(game.id)}" class="w-full rounded-full py-3.5 text-sm font-extrabold text-white shadow-md active:scale-[0.98] transition-all cursor-pointer" style="background-color: ${consoleInfo.bg};">
-                        + Agregar al carrito · ${formatCLP(game.priceNum)}
-                    </button>
-                `;
-            }
         }
 
+        // =========================================================
+        // 12. MODAL DETALLE DEL JUEGO ("VER MÁS")
+        // =========================================================
         function openDetailModal(gameId) {
             const game = findGameById(gameId);
-            if (!game || getGameStatus(game) === 'Vendido') return;
+            if (!game || game.availability === 'Vendido') return;
 
             activeDetailGameId = gameId;
             renderDetailModal();
@@ -1562,20 +1384,146 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
             });
         }
 
+        function renderDetailModal() {
+            const game = findGameById(activeDetailGameId);
+            if (!game) return;
+
+            const consoleMeta = CONSOLES_BY_ID[game.consoleId] || CONSOLES[0];
+            const isReserved = game.availability === 'Reservado';
+            const inCart = cartIds.includes(game.id);
+            const meta = getMetacriticMeta(game.metacritic);
+
+            // Cabecera con el color de la consola
+            detailHeaderLabel.style.color = consoleMeta.bg;
+            detailHeaderLabel.innerHTML = `<span class="h-2 w-2 rounded-full" style="background-color: ${consoleMeta.bg};"></span> ${escapeHTML(consoleMeta.name)}`;
+
+            const condBadgeClass = game.condition === 'SELLADO'
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                : 'bg-sky-50 text-sky-700 border-sky-200';
+
+            const savings = game.refPriceNum > game.priceNum ? game.refPriceNum - game.priceNum : 0;
+            const refHtml = game.refPriceNum > game.priceNum
+                ? `<span class="ml-1.5 text-sm font-semibold text-neutral-400 line-through tabular-nums">${formatCLP(game.refPriceNum)}</span>`
+                : '';
+            const savingsHtml = savings > 0
+                ? `<p class="text-xs font-bold text-emerald-600 mt-0.5 tabular-nums">Ahorras ${formatCLP(savings)}</p>`
+                : '';
+
+            const genrePills = game.genre
+                .split('·')
+                .map(s => s.trim())
+                .filter(Boolean)
+                .map(tag => `<span class="inline-flex items-center rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold text-neutral-700">${escapeHTML(tag)}</span>`)
+                .join('');
+
+            const metaBlockHtml = `
+                <div class="rounded-2xl border border-neutral-200/80 bg-white p-3.5 flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-xs font-extrabold text-[#111827]">Nota promedio en Metacritic</p>
+                        <p class="text-[11px] font-medium text-neutral-500 mt-0.5">Recepción crítica: ${escapeHTML(meta.label)}</p>
+                    </div>
+                    <span class="inline-flex h-10 min-w-[40px] items-center justify-center rounded-xl px-2.5 text-sm font-black tabular-nums ${meta.badgeClass}">
+                        ${game.metacritic !== null ? game.metacritic : 'N/A'}
+                    </span>
+                </div>
+            `;
+
+            detailBody.innerHTML = `
+                <div class="flex gap-4">
+                    ${buildCoverHTML(game, 'w-[104px] h-[152px]', false, true)}
+
+                    <div class="flex-1 min-w-0 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide border ${condBadgeClass} mb-2">
+                                ${escapeHTML(game.condition)}
+                            </span>
+                            <h3 class="text-lg font-extrabold text-[#111827] leading-tight">
+                                ${escapeHTML(game.title)}
+                            </h3>
+                        </div>
+
+                        <div class="mt-3">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-neutral-400">Precio Venta de Bodega</p>
+                            <div class="flex items-baseline flex-wrap mt-0.5">
+                                <span class="text-2xl font-black text-[#111827] tabular-nums tracking-tight">${formatCLP(game.priceNum)}</span>
+                                ${refHtml}
+                            </div>
+                            ${savingsHtml}
+                        </div>
+                    </div>
+                </div>
+
+                ${metaBlockHtml}
+
+                ${genrePills ? `<div class="flex flex-wrap gap-1.5">${genrePills}</div>` : ''}
+
+                <div class="rounded-2xl bg-neutral-50 border border-neutral-100 p-4">
+                    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-neutral-400 mb-1.5">¿De qué trata?</h4>
+                    <p class="text-sm leading-relaxed text-[#374151]">${escapeHTML(game.description)}</p>
+                </div>
+            `;
+
+            // Footer de acción
+            if (isReserved) {
+                detailFooter.innerHTML = `
+                    <div class="w-full rounded-2xl border border-amber-300/90 bg-amber-50 px-4 py-3 text-center">
+                        <p class="text-xs font-extrabold text-amber-800 inline-flex items-center gap-1.5">
+                            <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+                            Juego actualmente reservado
+                        </p>
+                        <p class="text-[11px] text-amber-700/80 mt-0.5">
+                            Si se libera la reserva volverá a habilitarse para el carrito.
+                        </p>
+                    </div>
+                `;
+            } else if (inCart) {
+                detailFooter.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <button
+                            type="button"
+                            data-cart-toggle="${escapeHTML(game.id)}"
+                            class="shrink-0 rounded-full border border-neutral-200 bg-neutral-100 hover:bg-neutral-200 active:scale-95 px-4 py-3.5 text-xs font-extrabold text-neutral-700 transition-all cursor-pointer"
+                        >
+                            Quitar
+                        </button>
+                        <button
+                            id="detail-open-cart-btn"
+                            type="button"
+                            class="flex-1 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] py-3.5 px-4 text-sm font-extrabold text-white shadow-md transition-all cursor-pointer"
+                        >
+                            En carrito ✓ · Ver carrito
+                        </button>
+                    </div>
+                `;
+            } else {
+                detailFooter.innerHTML = `
+                    <button
+                        type="button"
+                        data-cart-toggle="${escapeHTML(game.id)}"
+                        style="background-color: ${consoleMeta.bg};"
+                        class="w-full rounded-full py-3.5 px-5 text-sm font-extrabold text-white shadow-md hover:brightness-95 active:scale-[0.98] transition-all cursor-pointer"
+                    >
+                        + Agregar al carrito · ${formatCLP(game.priceNum)}
+                    </button>
+                `;
+            }
+        }
+
         function closeDetailModal() {
             detailOverlay.classList.add('opacity-0');
             detailPanel.classList.add('translate-y-full', 'sm:scale-95');
             detailOverlay.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
-
             setTimeout(() => {
                 detailOverlay.classList.add('hidden');
                 detailOverlay.classList.remove('flex');
+                if (cartOverlay.classList.contains('hidden') && infoOverlay.classList.contains('hidden')) {
+                    document.body.style.overflow = '';
+                }
             }, 220);
         }
 
         // =========================================================
-        // 12B. VISOR DE PORTADA COMPLETA (SIN RECORTE)
+        // 13. VISOR DE PORTADA COMPLETA (SIN RECORTES)
         // =========================================================
         function openCoverViewer(gameId) {
             const game = findGameById(gameId);
@@ -1583,13 +1531,13 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
             const src = resolvePhotoSrc(game.photo);
             if (!src) return;
 
-            coverViewerTitle.textContent = game.title;
             coverViewerImg.src = src;
             coverViewerImg.alt = `Portada de ${game.title}`;
 
             coverViewerOverlay.classList.remove('hidden');
             coverViewerOverlay.classList.add('flex');
             coverViewerOverlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
 
             requestAnimationFrame(() => {
                 coverViewerOverlay.classList.remove('opacity-0');
@@ -1599,70 +1547,21 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
         function closeCoverViewer() {
             coverViewerOverlay.classList.add('opacity-0');
             coverViewerOverlay.setAttribute('aria-hidden', 'true');
-
             setTimeout(() => {
                 coverViewerOverlay.classList.add('hidden');
                 coverViewerOverlay.classList.remove('flex');
                 coverViewerImg.src = '';
+                if (detailOverlay.classList.contains('hidden') && cartOverlay.classList.contains('hidden')) {
+                    document.body.style.overflow = '';
+                }
             }, 200);
         }
 
         // =========================================================
-        // 13. MODAL DEL CARRITO + ENLACE DIRECTO WHATSAPP
+        // 14. MODAL CARRITO Y MODAL "¿CÓMO FUNCIONA?"
         // =========================================================
-        function renderCartModal() {
-            updateCartUI();
-            const items = cartIds.map(findGameById).filter(Boolean);
-
-            if (items.length === 0) {
-                cartEmptyView.classList.remove('hidden');
-                cartContentView.classList.add('hidden');
-                return;
-            }
-
-            cartEmptyView.classList.add('hidden');
-            cartContentView.classList.remove('hidden');
-
-            let total = 0;
-            cartItemsList.innerHTML = items.map(game => {
-                const consoleInfo = CONSOLES_BY_ID[game.consoleId] || CONSOLES[0];
-                total += game.priceNum;
-
-                return `
-                    <div class="flex items-center gap-3 rounded-2xl border border-neutral-200/80 bg-white p-2.5">
-                        ${buildCoverMarkup(game, 'mini')}
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center gap-1.5 mb-0.5">
-                                <span class="inline-block h-2 w-2 rounded-full shrink-0" style="background-color: ${consoleInfo.bg};"></span>
-                                <span class="text-[10px] font-bold uppercase tracking-wide text-neutral-500">${escapeHTML(consoleInfo.shortName)} · ${escapeHTML(game.condition)}</span>
-                            </div>
-                            <p class="text-xs font-extrabold text-[#111827] truncate">${escapeHTML(game.title)}</p>
-                            <p class="text-xs font-black text-[#111827] mt-0.5 tabular-nums">${formatCLP(game.priceNum)}</p>
-                        </div>
-                        <button
-                            type="button"
-                            data-cart-remove="${escapeHTML(game.id)}"
-                            aria-label="Quitar ${escapeHTML(game.title)}"
-                            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-neutral-100 hover:bg-rose-50 hover:text-rose-600 text-neutral-500 transition-colors cursor-pointer"
-                        >
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                            </svg>
-                        </button>
-                    </div>
-                `;
-            }).join('');
-
-            const countLabel = items.length === 1 ? '1 juego' : `${items.length} juegos`;
-            cartSubtotalLabel.textContent = `Total estimado (${countLabel})`;
-            cartSubtotalAmount.textContent = formatCLP(total);
-            cartWhatsappLink.href = buildWhatsAppURL(items);
-            cartWhatsappBtnText.textContent = `Reservar por WhatsApp (${countLabel})`;
-        }
-
         function openCartModal() {
             renderCartModal();
-
             cartOverlay.classList.remove('hidden');
             cartOverlay.classList.add('flex');
             cartOverlay.setAttribute('aria-hidden', 'false');
@@ -1674,21 +1573,101 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
             });
         }
 
+        function renderCartModal() {
+            sanitizeCartIds();
+            const items = cartIds.map(findGameById).filter(Boolean);
+            cartSubtitle.textContent = `${items.length} ${items.length === 1 ? 'juego seleccionado' : 'juegos seleccionados'}`;
+
+            if (items.length === 0) {
+                cartEmptyState.classList.remove('hidden');
+                cartItemsList.classList.add('hidden');
+                cartFooter.classList.add('hidden');
+                cartItemsList.innerHTML = '';
+                return;
+            }
+
+            cartEmptyState.classList.add('hidden');
+            cartItemsList.classList.remove('hidden');
+            cartFooter.classList.remove('hidden');
+
+            let total = 0;
+            let totalSavings = 0;
+
+            cartItemsList.innerHTML = items.map(game => {
+                const consoleMeta = CONSOLES_BY_ID[game.consoleId] || CONSOLES[0];
+                total += game.priceNum;
+                if (game.refPriceNum > game.priceNum) {
+                    totalSavings += (game.refPriceNum - game.priceNum);
+                }
+
+                return `
+                    <div class="flex items-center gap-3 rounded-2xl border border-neutral-200/80 bg-white p-2.5">
+                        ${buildCoverHTML(game, 'w-[46px] h-[68px]', false, false)}
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[10px] font-extrabold uppercase tracking-wider" style="color: ${consoleMeta.bg};">
+                                ${escapeHTML(consoleMeta.shortName)} · ${escapeHTML(game.condition)}
+                            </p>
+                            <h4 class="text-xs font-extrabold text-[#111827] leading-snug line-clamp-2 mt-0.5">
+                                ${escapeHTML(game.title)}
+                            </h4>
+                            <p class="text-sm font-black text-[#111827] tabular-nums mt-1">
+                                ${formatCLP(game.priceNum)}
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            data-cart-remove="${escapeHTML(game.id)}"
+                            aria-label="Quitar ${escapeHTML(game.title)}"
+                            class="flex h-[45px] w-[45px] shrink-0 items-center justify-center rounded-full bg-neutral-100 hover:bg-rose-50 text-neutral-500 hover:text-rose-600 transition-colors cursor-pointer"
+                        >
+                            <svg class="w-[22px] h-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 4.5h6a1.5 1.5 0 011.5 1.5V7h-9V6A1.5 1.5 0 019 4.5z" />
+                                <path d="M4.5 7h15a1.5 1.5 0 011.5 1.5v.5a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 9v-.5A1.5 1.5 0 014.5 7z" />
+                                <path d="M5.8 10.5l.8 9.2A1.8 1.8 0 008.4 21.3h7.2a1.8 1.8 0 001.8-1.6l.8-9.2" />
+                                <path d="M9.5 13.5v4.8M12 13.5v4.8M14.5 13.5v4.8" />
+                            </svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            cartTotalAmount.textContent = formatCLP(total);
+            if (totalSavings > 0) {
+                cartSavingsLabel.textContent = 'No considera envío';
+                cartSavingsLabel.classList.remove('hidden');
+            } else {
+                cartSavingsLabel.classList.add('hidden');
+            }
+
+            // Armar mensaje de WhatsApp
+            const lines = [
+                '¡Hola! Quiero reservar estos juegos de la Venta de Bodega 2027:',
+                '',
+                ...items.map((g, idx) => {
+                    const c = CONSOLES_BY_ID[g.consoleId] || CONSOLES[0];
+                    return `${idx + 1}. ${g.title} (${c.shortName} · ${g.condition}) — ${formatCLP(g.priceNum)}`;
+                }),
+                '',
+                `Total estimado: ${formatCLP(total)}`,
+                '¿Me confirmas disponibilidad para coordinar?'
+            ];
+
+            cartWhatsappBtn.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
+        }
+
         function closeCartModal() {
             cartOverlay.classList.add('opacity-0');
             cartPanel.classList.add('translate-y-full', 'sm:scale-95');
             cartOverlay.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
-
             setTimeout(() => {
                 cartOverlay.classList.add('hidden');
                 cartOverlay.classList.remove('flex');
+                if (detailOverlay.classList.contains('hidden') && infoOverlay.classList.contains('hidden')) {
+                    document.body.style.overflow = '';
+                }
             }, 220);
         }
 
-        // =========================================================
-        // 14. MODAL "¿CÓMO FUNCIONA?"
-        // =========================================================
         function openInfoModal() {
             infoOverlay.classList.remove('hidden');
             infoOverlay.classList.add('flex');
@@ -1705,26 +1684,29 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
             infoOverlay.classList.add('opacity-0');
             infoPanel.classList.add('scale-95');
             infoOverlay.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
-
             setTimeout(() => {
                 infoOverlay.classList.add('hidden');
                 infoOverlay.classList.remove('flex');
+                if (detailOverlay.classList.contains('hidden') && cartOverlay.classList.contains('hidden')) {
+                    document.body.style.overflow = '';
+                }
             }, 200);
         }
 
         // =========================================================
-        // 15. EVENTOS DE INTERFAZ
+        // 15. EVENTOS DEL USUARIO
         // =========================================================
-        // Clic en tarjetas de consolas (Index)
+
+        // Abrir catálogo al tocar una tarjeta de consola
         consoleListEl.addEventListener('click', (e) => {
-            const btn = e.target.closest('[data-console-id]');
-            if (!btn) return;
-            openConsoleCatalog(btn.dataset.consoleId);
+            const card = e.target.closest('[data-console-id]');
+            if (!card) return;
+            openConsoleCatalog(card.dataset.consoleId);
         });
 
         // Volver desde el catálogo al Index
         document.getElementById('back-to-index-btn').addEventListener('click', goBackToIndex);
+        document.getElementById('catalog-top-back-btn').addEventListener('click', goBackToIndex);
 
         // Buscador del catálogo
         catalogSearchInput.addEventListener('input', (e) => {
@@ -1732,7 +1714,7 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
             renderCatalog();
         });
 
-        // Filtros del catálogo (Todos, Disponibles, Menor precio, Más popular, Juegos sellados, Juegos abiertos)
+        // Filtros del catálogo
         document.querySelectorAll('.filter-pill').forEach(pill => {
             pill.addEventListener('click', () => {
                 currentFilter = pill.dataset.filter;
@@ -1791,6 +1773,9 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
 
         // Botones cerrar visor de portada
         document.getElementById('cover-viewer-back-btn').addEventListener('click', closeCoverViewer);
+        coverViewerOverlay.addEventListener('click', (e) => {
+            if (e.target === coverViewerOverlay) closeCoverViewer();
+        });
 
         // Botones cerrar modal Detalle
         document.getElementById('close-detail-btn').addEventListener('click', closeDetailModal);
@@ -1819,6 +1804,8 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
         // 16. CARGA INICIAL Y SINCRONIZACIÓN CON GOOGLE SHEETS
         // =========================================================
         async function initCatalog() {
+            loadCartFromStorage();
+
             // 1. Carga inmediata del catálogo base (cero pantalla en blanco)
             try {
                 const fallbackEl = document.getElementById('fallback-csv');
@@ -1846,17 +1833,9 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
                         if (activeConsoleId) renderCatalog();
                         if (!cartOverlay.classList.contains('hidden')) renderCartModal();
                         if (activeDetailGameId && !detailOverlay.classList.contains('hidden')) renderDetailModal();
-                        if (syncStatusLabel) {
-                            syncStatusLabel.textContent = `Precios sincronizados en vivo (${liveGames.length} juegos)`;
-                        }
-                    } else if (syncStatusLabel) {
-                        syncStatusLabel.textContent = 'Mostrando catálogo base';
                     }
                 } catch (err) {
                     console.warn('No se pudo cargar el Google Sheet en vivo; usando catálogo base:', err);
-                    if (syncStatusLabel) {
-                        syncStatusLabel.textContent = 'Mostrando catálogo base (modo sin conexión)';
-                    }
                 }
             }
         }
