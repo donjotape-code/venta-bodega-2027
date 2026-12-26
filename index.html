@@ -1046,8 +1046,9 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
                     src="${escapeHTML(src)}"
                     alt="${escapeHTML(game.title)}"
                     loading="lazy"
-                    class="relative z-10 w-full h-full object-cover"
-                    onerror="this.style.display='none'"
+                    class="relative z-10 block w-full h-full object-cover object-center bg-white"
+                    onload="const fb = this.parentElement && this.parentElement.querySelector('.cover-fallback'); if (fb) fb.remove();"
+                    onerror="this.remove()"
                 />`
                 : '';
 
