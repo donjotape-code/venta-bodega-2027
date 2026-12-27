@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Venta de Bodega 2027 — Catálogo de Videojuegos</title>
+    <title>Venta Bodega 27´ — Catálogo de Videojuegos</title>
 
-    <!-- Tipografía Inter -->
+    <!-- Tipografías Inter + Jersey 15 + Jersey 25 + Noto Sans JP -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Jersey+15&family=Jersey+25&family=Noto+Sans+JP:wght@800;900&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -17,6 +17,23 @@
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-pixel {
+            font-family: 'Jersey 15', sans-serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        .font-jersey-25 {
+            font-family: 'Jersey 25', sans-serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        .font-jp {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            font-weight: 900;
         }
 
         /* Animaciones suaves de entrada */
@@ -45,7 +62,7 @@
         }
 
         .modal-scale {
-            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
         }
 
         /* Animación breve del badge del carrito */
@@ -59,13 +76,17 @@
             animation: cartPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Interacción táctil de tarjetas de consola */
-        .console-card {
-            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+        /* Interacción táctil de tarjetas solapadas de consola */
+        .stack-card {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
         }
 
-        .console-card:active {
-            transform: scale(0.985);
+        .stack-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .stack-card:active {
+            transform: translateY(-1px) scale(0.99);
         }
 
         /* Ocultar scrollbar horizontal en filtros */
@@ -78,314 +99,351 @@
         }
     </style>
 </head>
-<body class="min-h-screen bg-white text-[#111827] selection:bg-neutral-900 selection:text-white">
+<body class="min-h-screen bg-[#FFCC00] text-[#111827] selection:bg-neutral-900 selection:text-white">
 
-    <!-- ========================================================= -->
-    <!-- TOAST FLOTANTE (AVISOS NO INTRUSIVOS)                     -->
-    <!-- ========================================================= -->
-    <div id="toast-container" class="pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[80] w-full max-w-md px-5 flex justify-center">
-        <div id="toast-box" class="hidden items-center gap-2 rounded-full bg-[#111827] text-white px-4 py-2.5 text-xs font-bold shadow-xl transition-all duration-200 opacity-0 -translate-y-2">
-            <span id="toast-dot" class="h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
-            <span id="toast-message">Agregado al carrito</span>
-        </div>
+    <!-- Aviso flotante (toast) al agregar o quitar juegos -->
+    <div id="toast-box" class="pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[80] hidden items-center gap-2 rounded-full bg-[#111827] text-white px-4 py-2 text-xs font-bold shadow-xl transition-all duration-200 opacity-0 -translate-y-2">
+        <span id="toast-dot" class="h-2 w-2 rounded-full shrink-0 bg-emerald-400"></span>
+        <span id="toast-message"></span>
     </div>
 
     <!-- ========================================================= -->
-    <!-- VISTA 1: INDEX PRINCIPAL                                  -->
+    <!-- VISTA 1: HOME PRINCIPAL (MOBILE + TABLET / DESKTOP)       -->
     <!-- ========================================================= -->
-    <div id="view-index" class="w-full max-w-md md:max-w-3xl lg:max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div id="view-index" class="min-h-[100dvh] w-full bg-[#FFCC00] md:flex md:flex-col md:justify-center">
+        <div class="w-full max-w-[1060px] mx-auto pt-4 pb-[76px] md:py-10 md:px-10 lg:px-12 flex flex-col">
 
-        <!-- 1. Barra superior: ¿Cómo funciona? a la izquierda + Carrito a la derecha -->
-        <nav class="flex items-center justify-between gap-3 mb-7 animate-fade-up">
-            <button
-                id="open-info-btn"
-                type="button"
-                class="inline-flex items-center gap-1.5 md:gap-2 rounded-full bg-neutral-100 hover:bg-neutral-200 active:scale-95 px-3.5 py-2 md:px-[17px] md:py-2.5 text-xs md:text-sm font-semibold text-neutral-700 transition-all cursor-pointer"
-            >
-                <svg class="w-4 h-4 md:w-[19px] md:h-[19px] text-neutral-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span>¿Cómo funciona?</span>
-            </button>
+            <!-- CABECERA MOBILE (2 niveles: Logo + Carrito redondo / Botón ¿Cómo comprar?) -->
+            <div class="md:hidden px-5 mb-4 space-y-3.5">
+                <header class="flex items-end justify-between gap-3">
+                    <div class="select-none min-w-0">
+                        <span class="font-jp block text-[18px] sm:text-[19px] text-white tracking-tight leading-none mb-1">
+                            倉庫セール <span class="font-extrabold">27'</span>
+                        </span>
+                        <h1 class="font-pixel text-[44px] sm:text-[48px] font-normal tracking-normal text-[#111827] leading-[0.82] whitespace-nowrap">
+                            Venta Bodega 27´
+                        </h1>
+                    </div>
 
-            <button
-                id="home-cart-btn"
-                type="button"
-                aria-label="Abrir carrito de reserva"
-                class="relative inline-flex items-center gap-2 md:gap-2.5 rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-95 px-3.5 py-2 md:px-[18px] md:py-2.5 text-xs md:text-base font-bold text-white shadow-sm transition-all cursor-pointer"
-            >
-                <svg class="w-4 h-4 md:w-[21px] md:h-[21px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
-                <span>Carrito</span>
-                <span id="home-cart-badge" class="inline-flex h-5 min-w-[20px] md:h-[26px] md:min-w-[26px] items-center justify-center rounded-full bg-[#E60012] px-1.5 md:px-2 text-[11px] md:text-sm font-extrabold text-white tabular-nums">0</span>
-            </button>
-        </nav>
+                    <button
+                        id="home-cart-btn"
+                        type="button"
+                        aria-label="Abrir carrito"
+                        class="relative inline-flex items-center justify-center h-11 w-11 rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-95 text-white shadow-sm transition-all cursor-pointer shrink-0 mb-0.5"
+                    >
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        <span id="home-cart-badge" class="absolute -top-1 -right-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#E60012] px-1 text-[10px] font-extrabold text-white tabular-nums border-2 border-[#FFCC00]">0</span>
+                    </button>
+                </header>
 
-        <!-- 2. Cabecera principal -->
-        <header class="mb-7 max-w-2xl animate-fade-up" style="animation-delay: 50ms;">
-            <h1 class="text-[30px] sm:text-4xl font-extrabold tracking-tight text-[#111827] leading-[1.1]">
-                Venta de Bodega 2027
-            </h1>
-            <p class="mt-2.5 text-[15px] leading-relaxed text-[#4B5563] font-medium">
-                Elige tus juegos en el catálogo, resérvalos por WhatsApp y coordinamos la venta.
-            </p>
-            <p class="mt-1.5 text-[13px] leading-relaxed text-[#6B7280] font-normal">
-                Son más de 120 juegos; nuevos y usados en perfecto estado. Solo vendo porque necesito liberar espacio 🧹
-            </p>
-        </header>
+                <button
+                    id="open-info-btn"
+                    type="button"
+                    class="font-jersey-25 w-full rounded-full bg-white/85 hover:bg-white active:scale-[0.98] px-5 py-2.5 text-left text-[20px] leading-tight text-[#111827] transition-all cursor-pointer shadow-sm"
+                >
+                    ¿Cómo comprar?
+                </button>
+            </div>
 
-        <!-- 3. Lista de tarjetas de consolas (1 col móvil, 2x2 en iPad y Desktop) -->
-        <main id="console-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5" aria-label="Consolas disponibles"></main>
+            <!-- CABECERA TABLET / DESKTOP (1 sola línea alineada a la base) -->
+            <header class="hidden md:flex items-end justify-between gap-6 w-full mb-5">
+                <div class="select-none">
+                    <span class="font-jp block text-[20px] lg:text-[25px] text-white tracking-tight leading-none mb-1">
+                        倉庫セール <span class="font-extrabold">27'</span>
+                    </span>
+                    <h1 class="font-pixel text-[62px] lg:text-[78px] text-[#111827] leading-[0.80] tracking-normal">
+                        Venta Bodega 27´
+                    </h1>
+                </div>
 
-        <!-- 4. Pie discreto con contacto WhatsApp y crédito -->
-        <footer class="mt-8 pb-4 text-center space-y-2">
-            <p class="text-[11px] font-medium text-neutral-500 flex flex-wrap items-center justify-center gap-1.5 leading-relaxed">
-                <span>Si necesitas ayuda</span>
+                <div class="flex items-center gap-3.5 justify-end pb-1">
+                    <button
+                        id="open-info-btn-desktop"
+                        type="button"
+                        class="font-jersey-25 inline-flex items-center justify-center h-[48px] lg:h-[52px] rounded-full bg-white hover:bg-neutral-50 active:scale-[0.98] px-7 text-[21px] lg:text-[23px] leading-none text-[#111827] shadow-sm transition-all cursor-pointer shrink-0"
+                    >
+                        ¿Cómo comprar?
+                    </button>
+
+                    <button
+                        id="home-cart-btn-desktop"
+                        type="button"
+                        aria-label="Abrir carrito"
+                        class="inline-flex items-center gap-3 h-[52px] lg:h-[56px] rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-95 px-6 text-[17px] lg:text-[18px] font-bold text-white shadow-md transition-all cursor-pointer shrink-0"
+                    >
+                        <svg class="w-[22px] h-[22px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        <span>Carrito</span>
+                        <span id="home-cart-badge-desktop" class="inline-flex h-[28px] min-w-[28px] items-center justify-center rounded-full bg-[#E60012] px-2 text-[14px] font-extrabold text-white tabular-nums">0</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- TARJETAS SOLAPADAS DE LAS 4 CONSOLAS -->
+            <main id="console-list" class="flex flex-col w-full px-2.5 md:px-0" aria-label="Consolas disponibles"></main>
+
+            <!-- BOTÓN VERDE DE AYUDA (Fijo abajo en mobile / Flotando sobre Wii U en tablet y desktop) -->
+            <div class="fixed bottom-3 inset-x-0 z-50 px-4 pointer-events-none flex justify-center md:static md:px-0 md:-mt-6">
                 <a
                     href="https://wa.me/56987560216?text=%C2%A1Hola!%20Necesito%20ayuda%20con%20la%20Venta%20de%20Bodega%202027."
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center rounded-full bg-[#25D366] hover:bg-[#1ebe5d] active:scale-95 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm transition-all"
+                    class="pointer-events-auto w-[80%] md:w-[430px] max-w-[90%] rounded-full bg-[#1DB954] hover:bg-[#19a64b] active:scale-[0.98] px-5 md:px-7 py-2.5 md:py-3.5 text-center text-white shadow-[0_12px_26px_-8px_rgba(29,185,84,0.55)] md:shadow-[0_14px_30px_-6px_rgba(0,0,0,0.28)] border border-white transition-all text-[13px] md:text-[15px] lg:text-[16px] font-extrabold leading-tight"
                 >
-                    escríbeme por WhatsApp
+                    Si necesitas ayuda escríbeme aquí
                 </a>
-            </p>
-            <p class="text-[10px] font-medium text-neutral-400">
-                Catálogo online desarrollado por Jotapé con la ayuda de la IA
-            </p>
-        </footer>
+            </div>
+        </div>
     </div>
 
     <!-- ========================================================= -->
-    <!-- VISTA 2: CATÁLOGO DINÁMICO (SWITCH, PS4, PS3 Y WII U)     -->
+    <!-- VISTA 2: CATÁLOGO INTERNO POR CONSOLA                     -->
     <!-- ========================================================= -->
-    <div id="view-catalog" class="hidden w-full max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-28 lg:pb-40">
+    <div id="view-catalog" class="hidden flex-col min-h-[100dvh] bg-[#FFCC00]">
+        <!-- Cabezal amarillo con marca, buscador y filtros hasta el borde real -->
+        <header class="bg-[#FFCC00] pt-3.5 pb-7 space-y-2.5 shrink-0">
+            <div class="max-w-6xl mx-auto px-4 flex items-center justify-between gap-3">
+                <div class="flex items-baseline gap-2 min-w-0">
+                    <span class="font-pixel text-[26px] sm:text-[30px] text-[#111827] leading-none whitespace-nowrap">Venta Bodega 27´</span>
+                    <span class="font-jp text-[11px] sm:text-[12px] text-white leading-none whitespace-nowrap">倉庫セール</span>
+                </div>
+                <span id="catalog-console-pill" class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-extrabold text-white uppercase tracking-wide shrink-0">
+                    Switch
+                </span>
+            </div>
 
-        <!-- Buscador rápido con botón volver a la izquierda + filtros -->
-        <section class="mb-5 space-y-3 animate-fade-up" style="animation-delay: 60ms;">
-            <div class="flex items-center gap-2 sm:gap-2.5">
+            <div class="max-w-6xl mx-auto px-4 flex items-center gap-2.5">
                 <button
                     id="catalog-top-back-btn"
                     type="button"
                     aria-label="Volver al inicio"
-                    class="self-stretch w-[56px] sm:w-[66px] md:w-auto md:px-5 shrink-0 inline-flex items-center justify-center gap-1.5 rounded-2xl bg-[#E60012] hover:brightness-95 active:scale-95 text-white shadow-sm transition-all cursor-pointer"
+                    class="h-11 w-[52px] shrink-0 inline-flex items-center justify-center rounded-2xl bg-[#111827] hover:bg-neutral-800 active:scale-95 text-white shadow-sm transition-all cursor-pointer"
                 >
-                    <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                     </svg>
-                    <span class="hidden md:inline text-sm font-bold whitespace-nowrap">Volver</span>
                 </button>
+
                 <div class="relative flex-1 min-w-0">
                     <svg class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
                     </svg>
                     <input
                         id="catalog-search-input"
-                        type="text"
+                        type="search"
+                        autocomplete="off"
                         placeholder="Buscar juego..."
-                        class="w-full rounded-2xl border border-neutral-200 bg-neutral-50 pl-10 pr-4 py-2.5 text-sm font-medium text-[#111827] placeholder:text-neutral-400 focus:bg-white focus:border-[#111827] focus:outline-none focus:ring-2 focus:ring-neutral-900/10 transition-all"
+                        class="w-full h-11 rounded-2xl bg-white pl-10 pr-4 text-sm font-medium text-[#111827] placeholder:text-neutral-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#111827]/15"
                     />
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar">
-                <button type="button" data-filter="Todos" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer bg-[#111827] text-white">
-                    <span id="filter-all-label">Todos</span>
-                </button>
-                <button type="button" data-filter="Disponibles" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer bg-neutral-100 text-neutral-700 hover:bg-neutral-200">
-                    Disponibles
-                </button>
-                <button type="button" data-filter="MenorPrecio" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer bg-neutral-100 text-neutral-700 hover:bg-neutral-200">
-                    Menor precio
-                </button>
-                <button type="button" data-filter="Popular" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer bg-neutral-100 text-neutral-700 hover:bg-neutral-200">
-                    Más popular
-                </button>
-                <button type="button" data-filter="Sellado" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer bg-neutral-100 text-neutral-700 hover:bg-neutral-200">
-                    Juegos nuevos
-                </button>
-                <button type="button" data-filter="Abierto" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer bg-neutral-100 text-neutral-700 hover:bg-neutral-200">
-                    Juegos usados
-                </button>
-            </div>
-        </section>
-
-        <!-- Lista de juegos (1 col móvil, 2 cols iPad/tablet, 3 cols desktop) -->
-        <section id="catalog-games-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 md:gap-4" aria-label="Listado de juegos"></section>
-
-        <!-- Estado vacío cuando la búsqueda o filtro no coincide -->
-        <div id="catalog-empty-state" class="hidden rounded-2xl border border-dashed border-neutral-200 bg-neutral-50 p-8 text-center">
-            <p class="text-sm font-bold text-[#111827]">No encontramos juegos con ese filtro</p>
-            <p class="text-xs text-neutral-500 mt-1">Prueba buscando otro nombre o cambiando a "Todos".</p>
-        </div>
-
-        <footer class="mt-7 mb-4 text-center">
-            <p id="catalog-footer-note" class="text-[11px] font-medium text-neutral-400">
-                Catálogo personal · Precios en CLP
-            </p>
-        </footer>
-
-        <!-- Footer flotante fijo de la consola activa (al alcance del pulgar) -->
-        <div class="fixed bottom-4 lg:bottom-6 left-1/2 -translate-x-1/2 z-40 w-full max-w-md md:max-w-lg lg:max-w-3xl px-4 sm:px-5">
-            <nav id="catalog-footer-bar" aria-label="Navegación de consola" class="relative overflow-hidden rounded-full bg-[#E60012] p-3 sm:p-3.5 lg:px-6 lg:py-5 text-white shadow-2xl transition-colors duration-200">
-                <!-- Marca de agua sutil -->
-                <div id="catalog-watermark" class="pointer-events-none absolute -right-5 -bottom-5 w-32 h-32 lg:w-48 lg:h-48 text-white/10 flex items-center justify-center [&>svg]:w-full [&>svg]:h-full"></div>
-
-                <!-- Volver + Título con ícono + Carrito -->
-                <div class="relative z-10 flex items-center justify-between gap-2 lg:gap-4">
-                    <button
-                        id="back-to-index-btn"
-                        type="button"
-                        class="inline-flex items-center gap-1 lg:gap-2 rounded-full bg-black/20 hover:bg-black/30 active:scale-95 px-3 py-1.5 lg:px-5 lg:py-2.5 text-xs lg:text-base font-bold text-white transition-all cursor-pointer shrink-0"
-                    >
-                        <svg class="w-4 h-4 lg:w-5 lg:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                        </svg>
-                        <span>Volver</span>
+            <!-- Carril de filtros sin recorte lateral -->
+            <div class="max-w-6xl mx-auto overflow-x-auto no-scrollbar">
+                <div class="flex items-center gap-2 px-4 pr-8 w-max">
+                    <button type="button" data-filter="Todos" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs shadow-sm transition-all cursor-pointer">
+                        <span id="filter-all-label">Todos</span>
                     </button>
-
-                    <div class="flex items-center gap-2 lg:gap-3.5 min-w-0">
-                        <div id="catalog-console-icon" class="w-8 h-8 lg:w-12 lg:h-12 rounded-xl lg:rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0 text-white [&>svg]:w-5 [&>svg]:h-5 lg:[&>svg]:w-7 lg:[&>svg]:h-7"></div>
-                        <div class="min-w-0">
-                            <h1 id="catalog-console-title" class="text-sm sm:text-base lg:text-2xl font-extrabold tracking-tight leading-tight truncate">
-                                Nintendo Switch
-                            </h1>
-                            <p id="catalog-header-counter" class="text-[11px] lg:text-sm font-semibold text-white/85 tabular-nums leading-tight">
-                                0 disponibles
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Botón Carrito en footer del catálogo -->
-                    <button
-                        id="catalog-cart-btn"
-                        type="button"
-                        aria-label="Abrir carrito de reserva"
-                        class="relative inline-flex items-center justify-center h-9 w-9 lg:h-14 lg:w-14 rounded-full bg-white text-[#E60012] hover:bg-neutral-100 active:scale-95 shadow-sm transition-all cursor-pointer shrink-0"
-                    >
-                        <svg class="w-4 h-4 lg:w-6 lg:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                        </svg>
-                        <span id="catalog-cart-badge" class="absolute -top-1 -right-1 lg:-top-1.5 lg:-right-1.5 inline-flex h-5 min-w-[20px] lg:h-7 lg:min-w-[28px] items-center justify-center rounded-full bg-[#111827] px-1 text-[10px] lg:text-xs font-extrabold text-white tabular-nums border-2 border-[#E60012]">0</span>
+                    <button type="button" data-filter="Disponibles" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs shadow-sm transition-all cursor-pointer">
+                        Disponibles
+                    </button>
+                    <button type="button" data-filter="MenorPrecio" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs shadow-sm transition-all cursor-pointer">
+                        Menor precio
+                    </button>
+                    <button type="button" data-filter="Popular" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs shadow-sm transition-all cursor-pointer">
+                        Más popular
+                    </button>
+                    <button type="button" data-filter="Sellado" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs shadow-sm transition-all cursor-pointer">
+                        Sellado
+                    </button>
+                    <button type="button" data-filter="Abierto" class="filter-pill shrink-0 rounded-full px-4 py-1.5 text-xs shadow-sm transition-all cursor-pointer">
+                        Abierto
                     </button>
                 </div>
+            </div>
+        </header>
+
+        <!-- Hoja blanca solapada con los juegos -->
+        <main class="relative z-10 -mt-4 flex-1 rounded-t-[30px] bg-white pt-5 pb-32 shadow-[0_-8px_20px_rgba(0,0,0,0.08)]">
+            <div class="max-w-6xl mx-auto px-4">
+                <div id="catalog-games-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></div>
+
+                <div id="catalog-empty-state" class="hidden py-16 text-center space-y-2">
+                    <p class="text-3xl" aria-hidden="true">🎮</p>
+                    <p class="text-sm font-extrabold text-[#111827]">No encontramos juegos con ese filtro</p>
+                    <p class="text-xs text-neutral-500">Prueba borrando la búsqueda o cambiando la categoría.</p>
+                </div>
+
+                <p id="catalog-footer-note" class="mt-8 text-center text-[11px] font-medium text-neutral-400"></p>
+            </div>
+        </main>
+
+        <!-- Barra flotante inferior de la consola activa -->
+        <div class="fixed bottom-3.5 inset-x-0 z-40 px-4 pointer-events-none flex justify-center">
+            <nav id="catalog-footer-bar" class="pointer-events-auto relative w-full max-w-xl min-h-[82px] md:min-h-[72px] rounded-full px-4 py-3.5 text-white shadow-2xl flex items-center justify-between gap-2.5 overflow-visible">
+                <!-- Marca de agua contenida sin cortar el badge del carrito -->
+                <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
+                    <div id="catalog-watermark" class="absolute -right-2 top-1/2 -translate-y-1/2 w-28 h-28 text-white/15 flex items-center justify-center [&>svg]:w-full [&>svg]:h-full"></div>
+                </div>
+
+                <!-- Botón Volver con contraste visible en todas las consolas (incluyendo PS3) -->
+                <button
+                    id="back-to-index-btn"
+                    type="button"
+                    class="relative z-10 inline-flex items-center gap-1 rounded-full bg-white/20 hover:bg-white/30 active:scale-95 px-4 py-2.5 text-xs font-extrabold text-white shrink-0 cursor-pointer transition-all"
+                >
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                    <span>Volver</span>
+                </button>
+
+                <!-- Ícono + Consola + Disponibles -->
+                <div class="relative z-10 flex items-center gap-2.5 min-w-0 flex-1">
+                    <div id="catalog-console-icon" class="w-11 h-11 lg:w-12 lg:h-12 rounded-xl lg:rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0 text-white"></div>
+                    <div class="min-w-0 leading-tight">
+                        <h2 id="catalog-console-title" class="text-[15px] sm:text-base font-extrabold tracking-tight truncate"></h2>
+                        <p id="catalog-header-counter" class="text-[11px] font-semibold text-white/90 tabular-nums"></p>
+                    </div>
+                </div>
+
+                <!-- Carrito circular blanco con contador -->
+                <button
+                    id="catalog-cart-btn"
+                    type="button"
+                    aria-label="Abrir carrito"
+                    class="relative z-10 inline-flex items-center justify-center h-12 w-12 rounded-full bg-white shadow-sm shrink-0 cursor-pointer active:scale-95 transition-transform"
+                >
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span id="catalog-cart-badge" class="absolute -top-1 -right-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#111827] px-1 text-[10px] font-extrabold text-white tabular-nums border-2 border-white">0</span>
+                </button>
             </nav>
         </div>
     </div>
 
     <!-- ========================================================= -->
-    <!-- PANTALLA FLOTANTE: DETALLE DEL JUEGO ("VER MÁS")          -->
+    <!-- MODAL DETALLE DEL JUEGO ("VER MÁS")                       -->
     <!-- ========================================================= -->
-    <div id="detail-overlay" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/55 backdrop-blur-[2px] sm:p-5 overlay-fade opacity-0" aria-hidden="true">
-        <div id="detail-panel" class="w-full max-w-md sm:max-w-lg max-h-[90vh] flex flex-col rounded-t-[30px] sm:rounded-[30px] bg-white overflow-hidden shadow-2xl sheet-slide translate-y-full sm:translate-y-0 sm:scale-95">
-            <!-- Barra superior del modal -->
-            <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-neutral-100 shrink-0">
-                <span id="detail-header-label" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#E60012]">
-                    <span id="detail-header-dot" class="h-2 w-2 rounded-full bg-[#E60012]"></span>
-                    Ficha del juego
-                </span>
+    <div id="detail-overlay" class="fixed inset-0 z-[60] hidden items-end sm:items-center justify-center bg-black/55 backdrop-blur-[2px] sm:p-5 overlay-fade opacity-0" aria-hidden="true">
+        <div id="detail-panel" class="w-full sm:max-w-lg max-h-[90dvh] rounded-t-[30px] sm:rounded-[30px] bg-white overflow-hidden shadow-2xl flex flex-col sheet-slide translate-y-full sm:translate-y-0 sm:scale-95">
+            <!-- Cabecera amarilla con logo y botón cerrar ámbar -->
+            <div class="bg-[#FFCC00] px-5 py-3.5 sm:px-6 sm:py-4 flex items-center justify-between gap-3 shrink-0">
+                <div class="select-none">
+                    <span class="font-jp block text-[11px] sm:text-[12px] text-white tracking-tight leading-none mb-0.5">
+                        倉庫セール <span class="font-extrabold">27'</span>
+                    </span>
+                    <p class="font-pixel text-[30px] sm:text-[34px] text-[#111827] leading-[0.82] whitespace-nowrap">
+                        Venta Bodega 27´
+                    </p>
+                </div>
+
                 <button
                     id="close-detail-btn"
                     type="button"
-                    aria-label="Cerrar ficha"
-                    class="flex h-8 w-8 items-center justify-center rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-600 transition-colors cursor-pointer"
+                    aria-label="Cerrar detalle"
+                    class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-[#E5A800] hover:bg-[#D99B00] active:scale-95 text-[#111827] transition-all cursor-pointer"
                 >
-                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
             </div>
 
-            <!-- Cuerpo scrolleable -->
-            <div id="detail-body" class="overflow-y-auto px-5 py-4 flex-1 space-y-4"></div>
-
-            <!-- Footer de acción fija -->
-            <div id="detail-footer" class="px-5 py-4 border-t border-neutral-100 bg-white shrink-0"></div>
+            <div id="detail-body" class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4 bg-white"></div>
+            <div id="detail-footer" class="p-4 sm:p-5 border-t border-neutral-100 bg-white shrink-0"></div>
         </div>
     </div>
 
     <!-- ========================================================= -->
-    <!-- VISOR DE PORTADA EN DETALLE (SIN RECORTES)                -->
+    <!-- VISOR DE PORTADA A PANTALLA COMPLETA                      -->
     <!-- ========================================================= -->
-    <div id="cover-viewer-overlay" class="fixed inset-0 z-[75] hidden flex-col bg-black/95 backdrop-blur-sm overlay-fade opacity-0" aria-hidden="true">
-        <div class="flex-1 min-h-0 flex items-center justify-center px-5 pt-8 pb-4">
-            <img
-                id="cover-viewer-img"
-                src=""
-                alt=""
-                class="max-h-full max-w-full w-auto h-auto object-contain rounded-2xl shadow-2xl select-none"
-            />
-        </div>
-
-        <div class="shrink-0 flex justify-center px-5 pt-2 pb-8">
-            <button
-                id="cover-viewer-back-btn"
-                type="button"
-                class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#111827] hover:bg-neutral-100 active:scale-95 px-9 py-3.5 text-sm font-extrabold shadow-xl transition-all cursor-pointer min-w-[180px]"
-            >
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                </svg>
-                <span>Volver</span>
-            </button>
-        </div>
+    <div id="cover-viewer-overlay" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4 overlay-fade opacity-0" aria-hidden="true">
+        <button
+            id="cover-viewer-back-btn"
+            type="button"
+            class="fixed top-4 left-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md px-4 py-2 text-xs font-extrabold text-white transition-all cursor-pointer"
+        >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Volver</span>
+        </button>
+        <img id="cover-viewer-img" src="" alt="Portada completa" class="max-h-[86dvh] max-w-[92vw] rounded-2xl shadow-2xl object-contain" />
     </div>
 
     <!-- ========================================================= -->
-    <!-- MODAL CARRITO DE RESERVA                                  -->
+    <!-- MODAL CARRITO DE RESERVA (BRANDING AMARILLO)              -->
     <!-- ========================================================= -->
-    <div id="cart-overlay" class="fixed inset-0 z-[60] hidden items-end sm:items-center justify-center bg-black/55 backdrop-blur-[2px] sm:p-5 overlay-fade opacity-0" aria-hidden="true">
-        <div id="cart-panel" class="w-full max-w-md sm:max-w-lg md:max-w-[680px] max-h-[88vh] flex flex-col rounded-t-[30px] sm:rounded-[30px] bg-white overflow-hidden shadow-2xl sheet-slide translate-y-full sm:translate-y-0 sm:scale-95">
-            <!-- Cabecera del carrito -->
-            <div class="flex items-center justify-between px-5 md:px-7 pt-4 md:pt-6 pb-3 md:pb-4 border-b border-neutral-100 shrink-0">
-                <div>
-                    <h2 class="text-base md:text-xl font-extrabold text-[#111827]">Tu carrito de reserva</h2>
-                    <p id="cart-subtitle" class="text-[11px] md:text-sm font-medium text-neutral-500">0 juegos seleccionados</p>
+    <div id="cart-overlay" class="fixed inset-0 z-[65] hidden items-end sm:items-center justify-center bg-black/55 backdrop-blur-[2px] sm:p-5 overlay-fade opacity-0" aria-hidden="true">
+        <div id="cart-panel" class="w-full sm:max-w-lg max-h-[90dvh] rounded-t-[32px] sm:rounded-[32px] bg-[#FFCC00] overflow-hidden shadow-2xl flex flex-col sheet-slide translate-y-full sm:translate-y-0 sm:scale-95">
+            <!-- Cabecera del carrito con logo -->
+            <div class="px-5 pt-5 pb-3 sm:px-6 flex items-center justify-between gap-3 shrink-0">
+                <div class="select-none">
+                    <span class="font-jp block text-[12px] sm:text-[13px] text-white tracking-tight leading-none mb-0.5">
+                        倉庫セール <span class="font-extrabold">27'</span>
+                    </span>
+                    <p class="font-pixel text-[34px] sm:text-[38px] text-[#111827] leading-[0.82] whitespace-nowrap">
+                        Venta Bodega 27´
+                    </p>
                 </div>
+
                 <button
                     id="close-cart-btn"
                     type="button"
                     aria-label="Cerrar carrito"
-                    class="flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-600 transition-colors cursor-pointer"
+                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black/10 hover:bg-black/15 active:scale-95 text-[#111827] transition-all cursor-pointer"
                 >
-                    <svg class="h-4 w-4 md:h-5 md:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
             </div>
 
-            <!-- Estado vacío -->
-            <div id="cart-empty-state" class="hidden px-6 py-12 text-center space-y-3">
-                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-neutral-100 text-neutral-400">
-                    <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                    </svg>
-                </div>
-                <div>
-                    <p class="text-sm font-extrabold text-[#111827]">Tu carrito está vacío</p>
-                    <p class="text-xs text-neutral-500 mt-1">Agrega los juegos que te interesen y envíame tu lista por WhatsApp.</p>
-                </div>
-                <button
-                    id="cart-explore-btn"
-                    type="button"
-                    class="inline-flex items-center justify-center rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-95 text-white px-5 py-2.5 text-xs font-bold transition-all cursor-pointer"
-                >
-                    Explorar catálogo
-                </button>
+            <!-- Fila de títulos del carrito -->
+            <div class="px-5 pb-3 sm:px-6 flex items-baseline justify-between gap-3 border-b border-black/10 shrink-0">
+                <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-[#111827]">
+                    Tu carrito de reserva
+                </h2>
+                <p id="cart-subtitle" class="text-xs font-bold text-[#111827]/70 tabular-nums shrink-0">
+                    0 juegos seleccionados
+                </p>
             </div>
 
-            <!-- Lista de juegos en carrito -->
-            <div id="cart-items-list" class="overflow-y-auto px-5 md:px-7 py-3 md:py-4 flex-1 space-y-2.5 md:space-y-3.5"></div>
-
-            <!-- Resumen y botón WhatsApp -->
-            <div id="cart-footer" class="hidden px-5 md:px-7 py-4 md:py-6 border-t border-neutral-100 bg-neutral-50/70 space-y-3 md:space-y-4 shrink-0">
-                <div class="flex items-end justify-between">
-                    <div>
-                        <p class="text-[11px] md:text-sm font-bold uppercase tracking-wider text-neutral-400">Total estimado</p>
-                        <p id="cart-savings-label" class="hidden text-xs md:text-base font-bold text-emerald-600 mt-0.5"></p>
+            <!-- Lista de juegos con mayor aire vertical -->
+            <div class="flex-1 overflow-y-auto px-5 py-6 sm:px-6">
+                <div id="cart-empty-state" class="py-10 text-center space-y-3">
+                    <p class="text-4xl" aria-hidden="true">🛒</p>
+                    <div class="space-y-1">
+                        <p class="text-base font-extrabold text-[#111827]">Tu carrito está vacío</p>
+                        <p class="text-xs font-medium text-[#111827]/75 max-w-xs mx-auto">
+                            Explora las consolas y suma los juegos que te interesen para reservarlos por WhatsApp.
+                        </p>
                     </div>
-                    <p id="cart-total-amount" class="text-2xl md:text-3xl font-black text-[#111827] tabular-nums tracking-tight">$0</p>
+                    <button
+                        id="cart-explore-btn"
+                        type="button"
+                        class="mt-2 inline-flex items-center justify-center rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-95 px-6 py-2.5 text-xs font-extrabold text-white shadow-sm transition-all cursor-pointer"
+                    >
+                        Explorar catálogo
+                    </button>
+                </div>
+
+                <div id="cart-items-list" class="hidden space-y-3"></div>
+            </div>
+
+            <!-- Footer de total + WhatsApp -->
+            <div id="cart-footer" class="hidden px-5 pt-4 pb-6 sm:px-6 border-t border-black/10 space-y-3.5 shrink-0">
+                <div class="flex items-end justify-between gap-3">
+                    <div>
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#111827]/65">Total estimado</p>
+                        <p id="cart-savings-label" class="hidden text-xs font-extrabold text-emerald-900 mt-0.5">No considera envío</p>
+                    </div>
+                    <p id="cart-total-amount" class="text-2xl font-black text-[#111827] tabular-nums tracking-tight">$0</p>
                 </div>
 
                 <a
@@ -393,14 +451,15 @@
                     href="#"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.98] text-white py-3.5 md:py-4.5 px-5 md:px-7 text-sm md:text-lg font-extrabold shadow-md transition-all cursor-pointer"
+                    class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#1DB954] hover:bg-[#19a64b] active:scale-[0.98] py-3.5 px-5 text-sm font-extrabold text-white shadow-md border border-white/60 transition-all"
                 >
-                    <svg class="w-5 h-5 md:w-6 md:h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.95L0 24l6.31-1.65a11.88 11.88 0 005.75 1.46h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.41zM12.07 21.8h-.01a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 012.9 7c0 5.46-4.44 9.87-9.91 9.87zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.461 3.477 1.336 4.992L2 22l5.18-1.359a9.92 9.92 0 004.851 1.266h.004c5.512 0 9.965-4.453 9.965-9.969 0-2.664-1.039-5.168-2.922-7.051A9.908 9.908 0 0012.031 2zm5.805 14.125c-.242.684-1.418 1.309-1.969 1.391-.504.074-1.16.105-1.871-.121-.434-.137-.992-.32-1.703-.629-2.996-1.293-4.953-4.316-5.102-4.516-.148-.199-1.219-1.621-1.219-3.094 0-1.473.77-2.199 1.043-2.496.273-.301.598-.375.797-.375.199 0 .398.004.574.012.184.008.43-.07.672.512.246.598.844 2.062.918 2.211.074.148.125.324.023.523-.098.199-.148.324-.297.496-.148.176-.312.391-.445.523-.148.148-.305.309-.133.605.176.301.777 1.281 1.668 2.074 1.145 1.02 2.113 1.336 2.41 1.484.301.148.473.125.648-.074.176-.199.746-.871.945-1.172.199-.301.398-.25.672-.148.273.098 1.742.82 2.039.969.301.148.496.223.57.348.074.125.074.723-.168 1.406z"/>
                     </svg>
                     <span>Reservar por WhatsApp</span>
                 </a>
-                <p class="text-[11px] md:text-sm text-center text-neutral-400">
+
+                <p class="text-[11px] font-medium text-center text-[#111827]/70">
                     Se abrirá un mensaje con tu selección para coordinar conmigo.
                 </p>
             </div>
@@ -408,64 +467,107 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- MODAL "¿CÓMO FUNCIONA?"                                   -->
+    <!-- MODAL "¿CÓMO COMPRAR?" + INFO SOBRE EL VENDEDOR           -->
     <!-- ========================================================= -->
     <div id="info-overlay" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/55 backdrop-blur-[2px] p-5 overlay-fade opacity-0" aria-hidden="true">
-        <div id="info-panel" class="w-full max-w-sm sm:max-w-md rounded-[30px] bg-white p-6 sm:p-7 shadow-2xl border border-neutral-100 modal-scale scale-95">
-            <div class="flex items-center justify-between gap-3 mb-5">
-                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#111827] leading-tight">
-                    Comprar es súper fácil 👋
-                </h2>
-                <button
-                    id="close-info-x"
-                    type="button"
-                    aria-label="Cerrar información"
-                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-600 transition-colors cursor-pointer"
-                >
-                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
+        <!-- Vista 1: ¿Cómo comprar? -->
+        <div id="info-panel" class="relative w-full max-w-sm sm:max-w-md rounded-[34px] bg-[#FFCC00] px-6 pt-14 pb-7 sm:px-8 sm:pt-16 sm:pb-8 shadow-2xl modal-scale scale-95 text-center">
+            <!-- Botón cerrar 15% más grande y separado del logo/textos -->
+            <button
+                id="close-info-x"
+                type="button"
+                aria-label="Cerrar información"
+                class="absolute top-4 right-4 flex h-[38px] w-[38px] items-center justify-center rounded-full bg-black/10 hover:bg-black/15 active:scale-95 text-[#111827] transition-all cursor-pointer"
+            >
+                <svg class="h-[19px] w-[19px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <!-- Logo grande y centrado -->
+            <div class="inline-block text-left select-none mx-auto mb-6">
+                <span class="font-jp block text-[17px] sm:text-[19px] text-white tracking-tight leading-none mb-0.5">
+                    倉庫セール <span class="font-extrabold">27'</span>
+                </span>
+                <p class="font-pixel text-[44px] sm:text-[50px] text-[#111827] leading-[0.82] whitespace-nowrap">
+                    Venta Bodega 27´
+                </p>
             </div>
 
-            <ol class="space-y-4 text-sm text-[#4B5563]">
+            <!-- Instrucciones alineadas a la izquierda dentro del bloque centrado -->
+            <ol class="space-y-4 text-left text-sm text-[#111827]/85 max-w-[310px] mx-auto">
                 <li class="flex items-start gap-3">
                     <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white text-xs font-extrabold">1</span>
                     <div>
-                        <p class="font-bold text-[#111827] leading-snug">🛒 Suma tus juegos al carrito</p>
-                        <p class="text-[13px] leading-relaxed text-[#4B5563] mt-0.5">Revisa el catálogo y agrega los juegos que más te tinquen.</p>
+                        <p class="font-extrabold text-white leading-snug">🛒 Suma tus juegos al carrito</p>
+                        <p class="text-[13px] font-medium leading-relaxed text-[#111827]/80 mt-0.5">Revisa el catálogo y agrega los juegos que más te tinquen.</p>
                     </div>
                 </li>
                 <li class="flex items-start gap-3">
                     <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white text-xs font-extrabold">2</span>
                     <div>
-                        <p class="font-bold text-[#111827] leading-snug">💬 Reserva por WhatsApp</p>
-                        <p class="text-[13px] leading-relaxed text-[#4B5563] mt-0.5">Abre tu carrito y toca "Reservar por WhatsApp" para enviarme tu lista por mensaje.</p>
+                        <p class="font-extrabold text-white leading-snug">💬 Reserva por WhatsApp</p>
+                        <p class="text-[13px] font-medium leading-relaxed text-[#111827]/80 mt-0.5">Abre tu carrito y toca "Reservar por WhatsApp" para enviarme tu lista por mensaje.</p>
                     </div>
                 </li>
                 <li class="flex items-start gap-3">
                     <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white text-xs font-extrabold">3</span>
                     <div>
-                        <p class="font-bold text-[#111827] leading-snug">🗣️ Coordinamos</p>
-                        <p class="text-[13px] leading-relaxed text-[#4B5563] mt-0.5">Te confirmo por WhatsApp y acordamos el pago por transferencia.</p>
+                        <p class="font-extrabold text-white leading-snug">🗣️ Coordinamos</p>
+                        <p class="text-[13px] font-medium leading-relaxed text-[#111827]/80 mt-0.5">Te confirmo por WhatsApp y acordamos el pago por transferencia.</p>
                     </div>
                 </li>
                 <li class="flex items-start gap-3">
                     <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white text-xs font-extrabold">4</span>
                     <div>
-                        <p class="font-bold text-[#111827] leading-snug">🚚 Envío y entrega</p>
-                        <p class="text-[13px] leading-relaxed text-[#4B5563] mt-0.5">En persona o por Chilexpress (tú pagas el envío 😘)</p>
+                        <p class="font-extrabold text-white leading-snug">🚚 Envío y entrega</p>
+                        <p class="text-[13px] font-medium leading-relaxed text-[#111827]/80 mt-0.5">En persona o por Chilexpress (tú pagas el envío 😘)</p>
                     </div>
                 </li>
             </ol>
 
+            <!-- Botón negro que abre la info del vendedor -->
             <button
-                id="close-info-btn"
+                id="open-seller-btn"
                 type="button"
-                class="mt-6 w-full rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-[0.98] py-3.5 text-sm font-extrabold text-white shadow-sm transition-all cursor-pointer"
+                class="mt-7 w-full max-w-[260px] mx-auto block rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-[0.98] py-3.5 px-6 text-sm font-extrabold text-white shadow-md transition-all cursor-pointer"
             >
-                Entendido
+                Info sobre el vendedor
             </button>
+        </div>
+
+        <!-- Vista 2: Info sobre el vendedor (aparece con animación al tocar el botón) -->
+        <div id="seller-panel" class="hidden w-full max-w-sm sm:max-w-md rounded-[34px] bg-white overflow-hidden shadow-2xl modal-scale opacity-0 translate-x-4 scale-95">
+            <!-- Cabecera amarilla con emoji y titular en tipografía del logo -->
+            <div class="bg-[#FFCC00] px-6 py-6 sm:px-7 sm:py-7 flex items-center gap-4">
+                <span class="text-[54px] sm:text-[62px] leading-none shrink-0 select-none" aria-hidden="true">🤔</span>
+                <h2 class="font-pixel text-[38px] sm:text-[44px] leading-[0.88] text-[#111827] tracking-normal">
+                    ¿Por qué estoy vendiendo?
+                </h2>
+            </div>
+
+            <!-- Cuerpo blanco con bajada + emoji y botón de cierre -->
+            <div class="px-6 py-6 sm:px-7 sm:py-7 space-y-6">
+                <div class="flex items-center justify-between gap-4">
+                    <div class="space-y-3 text-[14px] sm:text-[15px] leading-relaxed text-[#111827]">
+                        <p class="font-medium text-[#1F2937]">
+                            Hola, me llamo <strong class="font-extrabold text-[#111827]">Jotapé</strong> y todos los juegos que ves son parte de mi colección. ¿La razón por la que vendo?:
+                        </p>
+                        <p class="font-extrabold text-[#111827]">
+                            Lo menos glamaroso del mundo: Necesito liberar espacio en mi depa.
+                        </p>
+                    </div>
+                    <span class="text-[54px] sm:text-[62px] leading-none shrink-0 select-none" aria-hidden="true">🏠</span>
+                </div>
+
+                <button
+                    id="close-seller-btn"
+                    type="button"
+                    class="w-full max-w-[260px] mx-auto block rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-[0.98] py-3.5 px-6 text-sm font-extrabold text-white shadow-md transition-all cursor-pointer"
+                >
+                    Ah... Ok.
+                </button>
+            </div>
         </div>
     </div>
 
@@ -733,6 +835,7 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
 
         const catalogTopBackBtn = document.getElementById('catalog-top-back-btn');
         const catalogSearchInput = document.getElementById('catalog-search-input');
+        const catalogConsolePill = document.getElementById('catalog-console-pill');
         const catalogGamesList = document.getElementById('catalog-games-list');
         const catalogEmptyState = document.getElementById('catalog-empty-state');
         const catalogFooterBar = document.getElementById('catalog-footer-bar');
@@ -744,13 +847,12 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
         const filterAllLabel = document.getElementById('filter-all-label');
 
         const homeCartBadge = document.getElementById('home-cart-badge');
+        const homeCartBadgeDesktop = document.getElementById('home-cart-badge-desktop');
         const catalogCartBtn = document.getElementById('catalog-cart-btn');
         const catalogCartBadge = document.getElementById('catalog-cart-badge');
 
         const detailOverlay = document.getElementById('detail-overlay');
         const detailPanel = document.getElementById('detail-panel');
-        const detailHeaderLabel = document.getElementById('detail-header-label');
-        const detailHeaderDot = document.getElementById('detail-header-dot');
         const detailBody = document.getElementById('detail-body');
         const detailFooter = document.getElementById('detail-footer');
 
@@ -769,6 +871,7 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
 
         const infoOverlay = document.getElementById('info-overlay');
         const infoPanel = document.getElementById('info-panel');
+        const sellerPanel = document.getElementById('seller-panel');
 
         const toastBox = document.getElementById('toast-box');
         const toastDot = document.getElementById('toast-dot');
@@ -985,9 +1088,11 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
             sanitizeCartIds();
             const count = cartIds.length;
             homeCartBadge.textContent = count;
+            if (homeCartBadgeDesktop) homeCartBadgeDesktop.textContent = count;
             catalogCartBadge.textContent = count;
             if (shouldPulse) {
                 pulseBadge(homeCartBadge);
+                pulseBadge(homeCartBadgeDesktop);
                 pulseBadge(catalogCartBadge);
             }
         }
@@ -1068,44 +1173,63 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
         // 9. RENDERIZADO DE VISTA 1: TARJETAS DE CONSOLAS
         // =========================================================
         function renderCards() {
+            const zClasses = ['z-10', 'z-20', 'z-30', 'z-40'];
+            const stackShadows = [
+                '',
+                'shadow-[0_-8px_20px_rgba(0,0,0,0.10)]',
+                'shadow-[0_-8px_20px_rgba(0,0,0,0.14)]',
+                'shadow-[0_-8px_20px_rgba(0,0,0,0.12)]'
+            ];
+            const watermarkOpacities = {
+                switch: 'text-white/[0.13] md:text-white/[0.14]',
+                ps4: 'text-white/[0.13] md:text-white/[0.14]',
+                ps3: 'text-white/[0.10] md:text-white/[0.11]',
+                wiiu: 'text-white/[0.14] md:text-white/[0.15]'
+            };
+
             const html = CONSOLES.map((c, index) => {
                 const consoleGames = allGames.filter(g => g.consoleId === c.id);
                 const availCount = consoleGames.filter(g => g.availability === 'Disponible').length;
                 const watermark = c.watermarkIcon || c.icon;
+                const isLast = index === CONSOLES.length - 1;
+
+                const zClass = zClasses[index] || 'z-10';
+                const overlapClass = index === 0 ? '' : '-mt-7 md:-mt-5';
+                const radiusClass = isLast
+                    ? 'rounded-[30px] md:rounded-[24px]'
+                    : 'rounded-t-[30px] md:rounded-t-[24px] rounded-b-none';
+                const padBottomClass = isLast ? 'pb-8 md:pb-7' : 'pb-11 md:pb-10';
+                const shadowClass = stackShadows[index] || '';
+                const wmOpacity = watermarkOpacities[c.id] || 'text-white/[0.13]';
 
                 return `
                     <button
                         type="button"
                         data-console-id="${c.id}"
-                        style="background-color: ${c.bg}; box-shadow: ${c.shadow}; animation-delay: ${90 + index * 55}ms;"
-                        class="console-card animate-fade-up relative w-full overflow-hidden rounded-[28px] p-5 text-left text-white cursor-pointer focus:outline-none"
+                        style="background-color: ${c.bg};"
+                        class="stack-card relative ${zClass} ${overlapClass} w-full h-[204px] md:h-[126px] lg:h-[138px] overflow-hidden ${radiusClass} px-6 md:px-7 lg:px-8 pt-6 md:pt-4 ${padBottomClass} text-left text-white cursor-pointer focus:outline-none flex flex-col justify-between ${shadowClass}"
                     >
-                        <!-- Marca de agua decorativa -->
-                        <div class="pointer-events-none absolute -right-4 -bottom-4 w-40 h-40 text-white/10 flex items-center justify-center [&>svg]:w-full [&>svg]:h-full">
+                        <!-- Marca de agua en opacidad -->
+                        <div class="pointer-events-none absolute -right-2 md:right-16 lg:right-20 top-1/2 -translate-y-1/2 w-36 h-36 md:w-28 md:h-28 lg:w-32 lg:h-32 ${wmOpacity} flex items-center justify-center [&>svg]:w-full [&>svg]:h-full">
                             ${watermark}
                         </div>
 
-                        <div class="relative z-10">
-                            <div class="flex items-center gap-3.5 min-w-0">
-                                <div style="background-color: ${c.badgeBg};" class="h-14 w-14 rounded-2xl backdrop-blur-sm flex items-center justify-center shrink-0 text-white ${c.badgeIconClass}">
-                                    ${c.icon}
-                                </div>
-                                <div class="min-w-0">
-                                    <h2 class="text-2xl font-extrabold tracking-tight leading-tight truncate">
-                                        ${escapeHTML(c.name)}
-                                    </h2>
-                                    <p class="text-sm font-bold text-white/90 mt-0.5 tabular-nums">
-                                        ${availCount} ${availCount === 1 ? 'disponible' : 'disponibles'}
-                                    </p>
-                                </div>
-                            </div>
+                        <div class="relative z-10 flex items-start justify-between gap-3 w-full">
+                            <h2 class="text-[28px] md:text-[24px] lg:text-[28px] font-bold md:font-extrabold tracking-[-0.03em] md:tracking-[-0.02em] leading-tight truncate">
+                                ${escapeHTML(c.name)}
+                            </h2>
 
-                            <div class="mt-5 w-full rounded-full bg-white px-5 py-3 flex items-center justify-between text-sm font-extrabold text-[#111827] shadow-sm">
-                                <span>Ver catálogo</span>
-                                <svg class="w-4 h-4 text-[#111827]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            <span class="inline-flex h-9 w-9 md:h-8 md:w-8 lg:h-9 lg:w-9 items-center justify-center rounded-full bg-white text-[#111827] shadow-sm shrink-0">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
                                 </svg>
-                            </div>
+                            </span>
+                        </div>
+
+                        <div class="relative z-10 flex items-center justify-between gap-3">
+                            <span class="font-jersey-25 inline-flex items-center rounded-full bg-white/20 px-4 md:px-3.5 py-1 md:py-0.5 text-[17px] md:text-[16px] lg:text-[17px] leading-tight text-white tracking-[0.01em] backdrop-blur-[4px] tabular-nums">
+                                ${availCount} ${availCount === 1 ? 'disponible' : 'disponibles'}
+                            </span>
                         </div>
                     </button>
                 `;
@@ -1127,19 +1251,25 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
             catalogSearchInput.value = '';
             catalogSearchInput.placeholder = `Buscar en ${consoleMeta.name}...`;
 
-            // Aplicar color e íconos de la consola en el botón volver superior y barra inferior flotante
-            catalogTopBackBtn.style.backgroundColor = consoleMeta.bg;
+            // Aplicar color e íconos de la consola (botón volver superior se mantiene negro)
+            if (catalogConsolePill) {
+                catalogConsolePill.style.backgroundColor = consoleMeta.bg;
+                catalogConsolePill.textContent = consoleMeta.shortName;
+            }
             catalogFooterBar.style.backgroundColor = consoleMeta.bg;
             catalogWatermark.innerHTML = consoleMeta.watermarkIcon || consoleMeta.icon;
-            catalogConsoleIcon.className = `w-8 h-8 lg:w-12 lg:h-12 rounded-xl lg:rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0 text-white ${consoleMeta.footerIconClass}`;
+            catalogConsoleIcon.className = `w-11 h-11 lg:w-12 lg:h-12 rounded-xl lg:rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0 text-white ${consoleMeta.footerIconClass}`;
             catalogConsoleIcon.innerHTML = consoleMeta.icon;
             catalogConsoleTitle.textContent = consoleMeta.name;
             catalogCartBtn.style.color = consoleMeta.bg;
             catalogCartBadge.style.borderColor = consoleMeta.bg;
             catalogFooterNote.textContent = `${consoleMeta.name} · Catálogo personal · Precios en CLP`;
 
+            document.body.classList.remove('bg-[#FFCC00]');
+            document.body.classList.add('bg-white');
             viewIndex.classList.add('hidden');
             viewCatalog.classList.remove('hidden');
+            viewCatalog.classList.add('flex');
             window.scrollTo({ top: 0, behavior: 'instant' });
 
             renderCatalog();
@@ -1147,7 +1277,10 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
 
         function goBackToIndex() {
             activeConsoleId = null;
+            document.body.classList.remove('bg-white');
+            document.body.classList.add('bg-[#FFCC00]');
             viewCatalog.classList.add('hidden');
+            viewCatalog.classList.remove('flex');
             viewIndex.classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
@@ -1160,18 +1293,21 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
 
             const consoleGames = allGames.filter(g => g.consoleId === activeConsoleId);
             const availCount = consoleGames.filter(g => g.availability === 'Disponible').length;
-
             catalogHeaderCounter.textContent = `${availCount} ${availCount === 1 ? 'disponible' : 'disponibles'}`;
             filterAllLabel.textContent = `Todos (${consoleGames.length})`;
 
-            // Actualizar estilos de las pastillas de filtro
+            // Actualizar estilos de las pastillas de filtro (activo en amarillo más intenso)
             document.querySelectorAll('.filter-pill').forEach(pill => {
                 const isActive = pill.dataset.filter === currentFilter;
-                pill.classList.toggle('bg-[#111827]', isActive);
-                pill.classList.toggle('text-white', isActive);
-                pill.classList.toggle('bg-neutral-100', !isActive);
+                pill.classList.toggle('bg-[#E09500]', isActive);
+                pill.classList.toggle('text-[#111827]', isActive);
+                pill.classList.toggle('font-extrabold', isActive);
+                pill.classList.toggle('ring-1', isActive);
+                pill.classList.toggle('ring-[#B87700]/35', isActive);
+                pill.classList.toggle('bg-white', !isActive);
                 pill.classList.toggle('text-neutral-700', !isActive);
-                pill.classList.toggle('hover:bg-neutral-200', !isActive);
+                pill.classList.toggle('font-bold', !isActive);
+                pill.classList.toggle('hover:bg-neutral-100', !isActive);
             });
 
             // Filtrado
@@ -1393,10 +1529,6 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
             const inCart = cartIds.includes(game.id);
             const meta = getMetacriticMeta(game.metacritic);
 
-            // Cabecera con el color de la consola
-            detailHeaderLabel.style.color = consoleMeta.bg;
-            detailHeaderLabel.innerHTML = `<span class="h-2 w-2 rounded-full" style="background-color: ${consoleMeta.bg};"></span> ${escapeHTML(consoleMeta.name)}`;
-
             const condBadgeClass = game.condition === 'SELLADO'
                 ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                 : 'bg-sky-50 text-sky-700 border-sky-200';
@@ -1429,15 +1561,20 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
             `;
 
             detailBody.innerHTML = `
-                <div class="flex gap-4">
+                <div class="flex gap-4 items-stretch">
                     ${buildCoverHTML(game, 'w-[104px] h-[152px]', false, true)}
 
-                    <div class="flex-1 min-w-0 flex flex-col justify-between">
+                    <div class="flex-1 min-w-0 flex flex-col justify-between py-0.5">
                         <div>
-                            <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide border ${condBadgeClass} mb-2">
-                                ${escapeHTML(game.condition)}
-                            </span>
-                            <h3 class="text-lg font-extrabold text-[#111827] leading-tight">
+                            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                                <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider border ${condBadgeClass}">
+                                    ${escapeHTML(game.condition)}
+                                </span>
+                                <span style="background-color: ${consoleMeta.bg};" class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white border border-transparent">
+                                    ${escapeHTML(consoleMeta.shortName)}
+                                </span>
+                            </div>
+                            <h3 class="text-[17px] sm:text-lg font-extrabold text-[#111827] leading-tight">
                                 ${escapeHTML(game.title)}
                             </h3>
                         </div>
@@ -1601,7 +1738,7 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
                 }
 
                 return `
-                    <div class="flex items-center gap-3 rounded-2xl border border-neutral-200/80 bg-white p-2.5">
+                    <div class="flex items-center gap-3.5 rounded-2xl border border-black/5 bg-white p-3 shadow-sm">
                         ${buildCoverHTML(game, 'w-[46px] h-[68px]', false, false)}
                         <div class="flex-1 min-w-0">
                             <p class="text-[10px] font-extrabold uppercase tracking-wider" style="color: ${consoleMeta.bg};">
@@ -1669,6 +1806,10 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
         }
 
         function openInfoModal() {
+            // Siempre abrir en la vista "¿Cómo comprar?" y reiniciar el panel del vendedor
+            infoPanel.classList.remove('hidden', 'opacity-0', '-translate-x-4');
+            sellerPanel.classList.add('hidden', 'opacity-0', 'translate-x-4', 'scale-95');
+
             infoOverlay.classList.remove('hidden');
             infoOverlay.classList.add('flex');
             infoOverlay.setAttribute('aria-hidden', 'false');
@@ -1680,13 +1821,27 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
             });
         }
 
+        function switchToSellerModal() {
+            infoPanel.classList.add('opacity-0', '-translate-x-4', 'scale-95');
+            setTimeout(() => {
+                infoPanel.classList.add('hidden');
+                sellerPanel.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    sellerPanel.classList.remove('opacity-0', 'translate-x-4', 'scale-95');
+                });
+            }, 180);
+        }
+
         function closeInfoModal() {
             infoOverlay.classList.add('opacity-0');
             infoPanel.classList.add('scale-95');
+            sellerPanel.classList.add('opacity-0', 'scale-95');
             infoOverlay.setAttribute('aria-hidden', 'true');
             setTimeout(() => {
                 infoOverlay.classList.add('hidden');
                 infoOverlay.classList.remove('flex');
+                infoPanel.classList.remove('hidden', 'opacity-0', '-translate-x-4');
+                sellerPanel.classList.add('hidden', 'opacity-0', 'translate-x-4', 'scale-95');
                 if (detailOverlay.classList.contains('hidden') && cartOverlay.classList.contains('hidden')) {
                     document.body.style.overflow = '';
                 }
@@ -1764,6 +1919,7 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
 
         // Botones abrir/cerrar Carrito
         document.getElementById('home-cart-btn').addEventListener('click', openCartModal);
+        document.getElementById('home-cart-btn-desktop').addEventListener('click', openCartModal);
         catalogCartBtn.addEventListener('click', openCartModal);
         document.getElementById('close-cart-btn').addEventListener('click', closeCartModal);
         document.getElementById('cart-explore-btn').addEventListener('click', closeCartModal);
@@ -1782,11 +1938,12 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
         detailOverlay.addEventListener('click', (e) => {
             if (e.target === detailOverlay) closeDetailModal();
         });
-
-        // Botones abrir/cerrar modal "¿Cómo funciona?"
+        // Botones abrir/cerrar modal "¿Cómo comprar?" e "Info sobre el vendedor"
         document.getElementById('open-info-btn').addEventListener('click', openInfoModal);
+        document.getElementById('open-info-btn-desktop').addEventListener('click', openInfoModal);
         document.getElementById('close-info-x').addEventListener('click', closeInfoModal);
-        document.getElementById('close-info-btn').addEventListener('click', closeInfoModal);
+        document.getElementById('open-seller-btn').addEventListener('click', switchToSellerModal);
+        document.getElementById('close-seller-btn').addEventListener('click', closeInfoModal);
         infoOverlay.addEventListener('click', (e) => {
             if (e.target === infoOverlay) closeInfoModal();
         });
