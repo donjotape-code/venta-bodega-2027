@@ -770,7 +770,8 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
         // =========================================================
 
         // Enlace CSV publicado desde Google Sheets (Archivo -> Compartir -> Publicar en la web -> CATALOGO -> .csv)
-        const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSjlWJ6LUycz6xsIIgjolU1-Tda4i8F-wHIjMuE5OEMN_iwZjjGXnD_bWANzUwJ7Q/pub?gid=909930728&single=true&output=csv';
+        const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRtNGeB_Zdv071L1qvUkfzSURxd6aaevA4xuRwW3tm8YVxlTuvO6A3Y5zkAASn5pX9Db3SmLPQ1u2XH/pub?gid=909930728&single=true&output=csv';
+        const GOOGLE_SHEET_CSV_ALT_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRtNGeB_Zdv071L1qvUkfzSURxd6aaevA4xuRwW3tm8YVxITuvO6A3Y5zkAASn5pX9Db3SmLPQ1u2XH/pub?gid=909930728&single=true&output=csv';
 
         // Carpeta relativa donde se alojan las carátulas (ej: fotos/sw-001.jpg)
         const FOTO_BASE_PATH = 'fotos/';
@@ -2037,7 +2038,10 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
             // 2. Sincronización en vivo con Google Sheets publicado como CSV
             if (GOOGLE_SHEET_CSV_URL && GOOGLE_SHEET_CSV_URL.trim() !== '') {
                 try {
-                    const response = await fetch(GOOGLE_SHEET_CSV_URL.trim(), { cache: 'no-store' });
+                    let response = await fetch(GOOGLE_SHEET_CSV_URL.trim(), { cache: 'no-store' });
+                    if (!response.ok && GOOGLE_SHEET_CSV_ALT_URL) {
+                        response = await fetch(GOOGLE_SHEET_CSV_ALT_URL.trim(), { cache: 'no-store' });
+                    }
                     if (!response.ok) throw new Error('HTTP ' + response.status);
                     const liveCsv = await response.text();
                     const liveGames = parseCSVToGames(liveCsv);
