@@ -8,9 +8,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>Venta Bodega 27´ — Catálogo de Videojuegos</title>
 
-    <!-- Favicon e ícono para pantalla de inicio (guardar como favicon.png junto a index.html) -->
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="apple-touch-icon" href="favicon.png">
+    <!-- Favicon e ícono para pantalla de inicio (con ?v=2 para forzar refresco de caché en navegador) -->
+    <link rel="icon" type="image/png" href="./favicon.png?v=2">
+    <link rel="shortcut icon" type="image/png" href="./favicon.png?v=2">
+    <link rel="apple-touch-icon" href="./favicon.png?v=2">
 
     <!-- Tipografías Inter + Jersey 15 + Jersey 25 + Noto Sans JP -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -141,10 +142,10 @@
                 <header class="flex items-end justify-between gap-3">
                     <div class="select-none min-w-0">
                         <div class="flex items-end gap-1.5 mb-1">
-                            <img src="favicon.png" alt="" aria-hidden="true" onerror="this.style.display='none'" class="h-[22px] w-[22px] sm:h-[24px] sm:w-[24px] object-contain shrink-0 [image-rendering:pixelated]" />
                             <span class="font-jp block text-[18px] sm:text-[19px] text-white tracking-tight leading-none">
                                 倉庫セール <span class="font-extrabold">27'</span>
                             </span>
+                            <img src="./favicon.png?v=2" alt="" aria-hidden="true" onerror="this.style.display='none'" class="h-[22px] w-[22px] sm:h-[24px] sm:w-[24px] object-contain shrink-0 [image-rendering:pixelated]" />
                         </div>
                         <h1 class="font-pixel text-[44px] sm:text-[48px] font-normal tracking-normal text-[#111827] leading-[0.82] whitespace-nowrap">
                             Venta Bodega 27´
@@ -177,10 +178,10 @@
             <header class="hidden md:flex items-end justify-between gap-6 w-full mb-5">
                 <div class="select-none">
                     <div class="flex items-end gap-2 mb-1">
-                        <img src="favicon.png" alt="" aria-hidden="true" onerror="this.style.display='none'" class="h-[24px] w-[24px] lg:h-[30px] lg:w-[30px] object-contain shrink-0 [image-rendering:pixelated]" />
                         <span class="font-jp block text-[20px] lg:text-[25px] text-white tracking-tight leading-none">
                             倉庫セール <span class="font-extrabold">27'</span>
                         </span>
+                        <img src="./favicon.png?v=2" alt="" aria-hidden="true" onerror="this.style.display='none'" class="h-[24px] w-[24px] lg:h-[30px] lg:w-[30px] object-contain shrink-0 [image-rendering:pixelated]" />
                     </div>
                     <h1 class="font-pixel text-[62px] lg:text-[78px] text-[#111827] leading-[0.80] tracking-normal">
                         Venta Bodega 27´
@@ -392,7 +393,7 @@
     <!-- ========================================================= -->
     <!-- VISOR DE PORTADA A PANTALLA COMPLETA                      -->
     <!-- ========================================================= -->
-    <div id="cover-viewer-overlay" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/92 backdrop-blur-sm p-5 sm:p-8 overlay-fade opacity-0" aria-hidden="true">
+    <div id="cover-viewer-overlay" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black p-5 sm:p-8 overlay-fade opacity-0" aria-hidden="true">
         <div class="pointer-events-none flex flex-col md:flex-row items-center md:items-stretch justify-center gap-6 md:gap-10 lg:gap-14 max-w-5xl w-full">
             <!-- Portada: arriba y centrada en vertical / centro-izquierda en horizontal -->
             <div class="pointer-events-auto flex items-center justify-center shrink-0">
