@@ -2,8 +2,15 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#FFCC00">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>Venta Bodega 27´ — Catálogo de Videojuegos</title>
+
+    <!-- Favicon e ícono para pantalla de inicio (guardar como favicon.png junto a index.html) -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
 
     <!-- Tipografías Inter + Jersey 15 + Jersey 25 + Noto Sans JP -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,9 +21,24 @@
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
+        html {
+            background-color: #FFCC00;
+        }
+
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-tap-highlight-color: transparent;
+            background-color: #FFCC00;
+        }
+
+        /* Respeta el notch / Dynamic Island en iPhone horizontal sin dejar franjas blancas */
+        .safe-x {
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+
+        .safe-top-catalog {
+            padding-top: calc(0.875rem + env(safe-area-inset-top));
         }
 
         .font-pixel {
@@ -110,7 +132,7 @@
     <!-- ========================================================= -->
     <!-- VISTA 1: HOME PRINCIPAL (MOBILE + TABLET / DESKTOP)       -->
     <!-- ========================================================= -->
-    <div id="view-index" class="w-full bg-[#FFCC00]">
+    <div id="view-index" class="w-full bg-[#FFCC00] safe-x">
         <div class="min-h-[100dvh] w-full md:flex md:flex-col md:justify-center">
             <div class="w-full max-w-[1060px] mx-auto pt-4 pb-[76px] md:py-10 md:px-10 lg:px-12 flex flex-col">
 
@@ -118,9 +140,12 @@
             <div class="md:hidden px-5 mb-4 space-y-3.5">
                 <header class="flex items-end justify-between gap-3">
                     <div class="select-none min-w-0">
-                        <span class="font-jp block text-[18px] sm:text-[19px] text-white tracking-tight leading-none mb-1">
-                            倉庫セール <span class="font-extrabold">27'</span>
-                        </span>
+                        <div class="flex items-end gap-1.5 mb-1">
+                            <img src="favicon.png" alt="" aria-hidden="true" onerror="this.style.display='none'" class="h-[22px] w-[22px] sm:h-[24px] sm:w-[24px] object-contain shrink-0 [image-rendering:pixelated]" />
+                            <span class="font-jp block text-[18px] sm:text-[19px] text-white tracking-tight leading-none">
+                                倉庫セール <span class="font-extrabold">27'</span>
+                            </span>
+                        </div>
                         <h1 class="font-pixel text-[44px] sm:text-[48px] font-normal tracking-normal text-[#111827] leading-[0.82] whitespace-nowrap">
                             Venta Bodega 27´
                         </h1>
@@ -151,9 +176,12 @@
             <!-- CABECERA TABLET / DESKTOP (1 sola línea alineada a la base) -->
             <header class="hidden md:flex items-end justify-between gap-6 w-full mb-5">
                 <div class="select-none">
-                    <span class="font-jp block text-[20px] lg:text-[25px] text-white tracking-tight leading-none mb-1">
-                        倉庫セール <span class="font-extrabold">27'</span>
-                    </span>
+                    <div class="flex items-end gap-2 mb-1">
+                        <img src="favicon.png" alt="" aria-hidden="true" onerror="this.style.display='none'" class="h-[24px] w-[24px] lg:h-[30px] lg:w-[30px] object-contain shrink-0 [image-rendering:pixelated]" />
+                        <span class="font-jp block text-[20px] lg:text-[25px] text-white tracking-tight leading-none">
+                            倉庫セール <span class="font-extrabold">27'</span>
+                        </span>
+                    </div>
                     <h1 class="font-pixel text-[62px] lg:text-[78px] text-[#111827] leading-[0.80] tracking-normal">
                         Venta Bodega 27´
                     </h1>
@@ -206,11 +234,11 @@
     <!-- ========================================================= -->
     <div id="view-catalog" class="hidden flex-col min-h-[100dvh] bg-[#FFCC00]">
         <!-- Cabezal amarillo con marca, buscador y filtros hasta el borde real -->
-        <header class="bg-[#FFCC00] pt-3.5 pb-7 space-y-2.5 shrink-0">
+        <header class="bg-[#FFCC00] safe-top-catalog safe-x pb-7 space-y-2.5 shrink-0">
             <div class="max-w-6xl mx-auto px-4 flex items-center justify-between gap-3">
                 <div class="flex items-baseline gap-2 min-w-0">
                     <span class="font-pixel text-[26px] sm:text-[30px] text-[#111827] leading-none whitespace-nowrap">Venta Bodega 27´</span>
-                    <span class="font-jp text-[11px] sm:text-[12px] text-white leading-none whitespace-nowrap">倉庫セール</span>
+                    <span class="font-jp text-[11px] sm:text-[12px] text-white leading-none whitespace-nowrap">倉庫セール <span class="font-extrabold">27'</span></span>
                 </div>
                 <span id="catalog-console-pill" class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-extrabold text-white uppercase tracking-wide shrink-0">
                     Switch
@@ -269,7 +297,7 @@
         </header>
 
         <!-- Hoja blanca solapada con los juegos -->
-        <main class="relative z-10 -mt-4 flex-1 rounded-t-[30px] bg-white pt-5 pb-32 shadow-[0_-8px_20px_rgba(0,0,0,0.08)]">
+        <main class="relative z-10 -mt-4 flex-1 rounded-t-[30px] bg-white safe-x pt-5 pb-32 shadow-[0_-8px_20px_rgba(0,0,0,0.08)]">
             <div class="max-w-6xl mx-auto px-4">
                 <div id="catalog-games-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></div>
 
@@ -364,18 +392,48 @@
     <!-- ========================================================= -->
     <!-- VISOR DE PORTADA A PANTALLA COMPLETA                      -->
     <!-- ========================================================= -->
-    <div id="cover-viewer-overlay" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4 overlay-fade opacity-0" aria-hidden="true">
-        <button
-            id="cover-viewer-back-btn"
-            type="button"
-            class="fixed top-4 left-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md px-4 py-2 text-xs font-extrabold text-white transition-all cursor-pointer"
-        >
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-            <span>Volver</span>
-        </button>
-        <img id="cover-viewer-img" src="" alt="Portada completa" class="max-h-[86dvh] max-w-[92vw] rounded-2xl shadow-2xl object-contain" />
+    <div id="cover-viewer-overlay" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/92 backdrop-blur-sm p-5 sm:p-8 overlay-fade opacity-0" aria-hidden="true">
+        <div class="pointer-events-none flex flex-col md:flex-row items-center md:items-stretch justify-center gap-6 md:gap-10 lg:gap-14 max-w-5xl w-full">
+            <!-- Portada: arriba y centrada en vertical / centro-izquierda en horizontal -->
+            <div class="pointer-events-auto flex items-center justify-center shrink-0">
+                <img
+                    id="cover-viewer-img"
+                    src=""
+                    alt="Portada completa"
+                    class="max-h-[64dvh] md:max-h-[82dvh] max-w-[88vw] md:max-w-[54vw] rounded-2xl shadow-2xl object-contain"
+                />
+            </div>
+
+            <!-- Columna de acciones y marca: debajo en vertical / a la derecha en horizontal -->
+            <div class="pointer-events-none flex flex-col items-center md:items-start justify-between gap-6 md:gap-0 shrink-0 md:min-w-[240px] lg:min-w-[280px] md:py-2">
+                <!-- Espaciador superior en horizontal para centrar verticalmente el botón Volver -->
+                <div class="hidden md:block flex-1" aria-hidden="true"></div>
+
+                <!-- Botón Volver amarillo, más grande y con la tipografía Jersey 25 -->
+                <button
+                    id="cover-viewer-back-btn"
+                    type="button"
+                    class="pointer-events-auto font-jersey-25 inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FFCC00] hover:bg-[#f2c200] active:scale-95 px-10 py-3 md:px-12 md:py-3.5 text-[26px] md:text-[30px] leading-none text-[#111827] shadow-[0_12px_28px_-6px_rgba(255,204,0,0.35)] transition-all cursor-pointer"
+                >
+                    <svg class="w-5 h-5 md:w-6 md:h-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                    <span>Volver</span>
+                </button>
+
+                <!-- Firma en blanco abajo: centrada en vertical / alineada al inicio del botón en horizontal -->
+                <div class="flex-1 flex items-end justify-center md:justify-start">
+                    <div class="select-none text-center md:text-left">
+                        <span class="font-jp block text-[11px] md:text-[10px] text-white/95 tracking-tight leading-none mb-1">
+                            倉庫セール <span class="font-extrabold">27'</span>
+                        </span>
+                        <p class="font-pixel text-[27px] md:text-[31px] text-white leading-[0.82] tracking-normal whitespace-nowrap">
+                            Venta Bodega 27´
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- ========================================================= -->
@@ -501,28 +559,28 @@
                 <li class="flex items-start gap-3">
                     <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white text-xs font-extrabold">1</span>
                     <div>
-                        <p class="font-extrabold text-white leading-snug">🛒 Suma tus juegos al carrito</p>
+                        <p class="font-extrabold text-[#111827] leading-snug">🛒 Suma tus juegos al carrito</p>
                         <p class="text-[13px] font-medium leading-relaxed text-[#111827]/80 mt-0.5">Revisa el catálogo y agrega los juegos que más te tinquen.</p>
                     </div>
                 </li>
                 <li class="flex items-start gap-3">
                     <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white text-xs font-extrabold">2</span>
                     <div>
-                        <p class="font-extrabold text-white leading-snug">💬 Reserva por WhatsApp</p>
+                        <p class="font-extrabold text-[#111827] leading-snug">💬 Reserva por WhatsApp</p>
                         <p class="text-[13px] font-medium leading-relaxed text-[#111827]/80 mt-0.5">Abre tu carrito y toca "Reservar por WhatsApp" para enviarme tu lista por mensaje.</p>
                     </div>
                 </li>
                 <li class="flex items-start gap-3">
                     <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white text-xs font-extrabold">3</span>
                     <div>
-                        <p class="font-extrabold text-white leading-snug">🗣️ Coordinamos</p>
+                        <p class="font-extrabold text-[#111827] leading-snug">🗣️ Coordinamos</p>
                         <p class="text-[13px] font-medium leading-relaxed text-[#111827]/80 mt-0.5">Te confirmo por WhatsApp y acordamos el pago por transferencia.</p>
                     </div>
                 </li>
                 <li class="flex items-start gap-3">
                     <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111827] text-white text-xs font-extrabold">4</span>
                     <div>
-                        <p class="font-extrabold text-white leading-snug">🚚 Envío y entrega</p>
+                        <p class="font-extrabold text-[#111827] leading-snug">🚚 Envío y entrega</p>
                         <p class="text-[13px] font-medium leading-relaxed text-[#111827]/80 mt-0.5">En persona o por Chilexpress (tú pagas el envío 😘)</p>
                     </div>
                 </li>
@@ -1267,8 +1325,6 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
             catalogCartBadge.style.borderColor = consoleMeta.bg;
             catalogFooterNote.textContent = `${consoleMeta.name} · Catálogo personal · Precios en CLP`;
 
-            document.body.classList.remove('bg-[#FFCC00]');
-            document.body.classList.add('bg-white');
             viewIndex.classList.add('hidden');
             viewCatalog.classList.remove('hidden');
             viewCatalog.classList.add('flex');
@@ -1279,8 +1335,6 @@ ps3-007,ps3,"CATHERINE",ABIERTO,14500,18182,Disponible,82,"Puzles · Historia Ad
 
         function goBackToIndex() {
             activeConsoleId = null;
-            document.body.classList.remove('bg-white');
-            document.body.classList.add('bg-[#FFCC00]');
             viewCatalog.classList.add('hidden');
             viewCatalog.classList.remove('flex');
             viewIndex.classList.remove('hidden');
