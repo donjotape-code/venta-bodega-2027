@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#FFCC00">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Admin — Venta Bodega 27´</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
+
+    <!-- Tipografías del proyecto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Jersey+15&family=Noto+Sans+JP:wght@800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        html, body {
+            background-color: #FFCC00;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-pixel { font-family: 'Jersey 15', sans-serif; font-weight: 400; }
+        .font-jp { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-weight: 900; }
+        .safe-x { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+        .safe-top { padding-top: calc(0.9rem + env(safe-area-inset-top)); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-[100dvh] bg-[#FFCC00] text-[#111827]">
+
+    <div id="toast-box" class="pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[90] hidden items-center gap-2 rounded-full bg-[#111827] text-white px-4 py-2.5 text-xs font-extrabold shadow-2xl transition-all duration-200 opacity-0 -translate-y-2 max-w-[90vw]">
+        <span id="toast-dot" class="h-2 w-2 rounded-full shrink-0 bg-emerald-400"></span>
+        <span id="toast-msg" class="truncate"></span>
+    </div>
+
+    <!-- PANTALLA 1: ACCESO -->
+    <section id="login-view" class="min-h-[100dvh] flex flex-col items-center justify-center px-5 py-10 safe-x">
+        <div class="w-full max-w-sm rounded-[32px] bg-white p-6 sm:p-7 shadow-2xl border border-black/5 space-y-5">
+            <div class="flex items-center justify-between gap-3">
+                <div class="leading-none select-none">
+                    <div class="flex items-end gap-1.5 mb-1">
+                        <img src="favicon.png" alt="" aria-hidden="true" onerror="this.style.display='none'" class="h-5 w-5 object-contain [image-rendering:pixelated]" />
+                        <span class="font-jp text-[13px] text-[#E09500] leading-none">倉庫セール 27'</span>
+                    </div>
+                    <h1 class="font-pixel text-[38px] text-[#111827] leading-[0.82]">Venta Bodega 27´</h1>
+                </div>
+                <span class="rounded-full bg-[#111827] text-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider shrink-0">Admin</span>
+            </div>
+
+            <p class="text-xs font-medium text-neutral-500 leading-relaxed">
+                Ingresa tu clave privada para cargar el inventario desde Google Sheets y gestionar reservas, ventas y envíos.
+            </p>
+
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label for="pin-input" class="block text-[10px] font-extrabold uppercase tracking-wider text-neutral-400 mb-1.5">Clave de administrador</label>
+                    <input id="pin-input" type="password" autocomplete="current-password" placeholder="Ingresa tu clave..." required class="w-full h-12 rounded-2xl border border-neutral-200 bg-neutral-50 px-4 text-sm font-bold text-[#111827] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#111827]" />
+                </div>
+                <label class="flex items-center gap-2.5 text-xs font-semibold text-neutral-600 cursor-pointer select-none">
+                    <input id="remember-pin" type="checkbox" checked class="h-4 w-4 rounded accent-[#111827]" />
+                    <span>Recordar clave en este dispositivo</span>
+                </label>
+                <p id="login-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs font-bold text-rose-700"></p>
+                <button id="login-submit-btn" type="submit" class="w-full h-12 rounded-full bg-[#111827] hover:bg-neutral-800 active:scale-[0.98] text-white text-sm font-extrabold shadow-md transition-all cursor-pointer flex items-center justify-center gap-2">
+                    <span>Entrar al inventario</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- PANTALLA 2: INVENTARIO -->
+    <section id="app-view" class="hidden min-h-[100dvh] flex-col bg-[#FFCC00]">
+        <header class="bg-[#FFCC00] safe-top safe-x pb-6 shrink-0">
+            <div class="max-w-xl mx-auto px-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="leading-none select-none">
+                        <div class="flex items-end gap-1.5 mb-0.5">
+                            <img src="favicon.png" alt="" aria-hidden="true" onerror="this.style.display='none'" class="h-4 w-4 object-contain [image-rendering:pixelated]" />
+                            <span class="font-jp text-[11px] text-white leading-none">倉庫セール 27'</span>
+                        </div>
+                        <span class="font-pixel text-[32px] text-[#111827] leading-[0.82]">Venta Bodega 27´</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button id="refresh-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-white/85 hover:bg-white active:scale-95 px-3 py-1.5 text-[11px] font-extrabold text-[#111827] shadow-sm transition-all cursor-pointer">
+                            <svg id="refresh-icon" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            <span>Sync</span>
+                        </button>
+                        <button id="logout-btn" type="button" class="inline-flex items-center justify-center rounded-full bg-[#111827] text-white px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider cursor-pointer active:scale-95">Salir</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-4 gap-1.5">
+                    <div class="rounded-2xl bg-white/90 px-2.5 py-2 text-center shadow-sm"><p id="stat-disp" class="text-sm font-black text-emerald-700 tabular-nums leading-none">0</p><p class="text-[9px] font-extrabold uppercase text-neutral-500 mt-1">Disp.</p></div>
+                    <div class="rounded-2xl bg-white/90 px-2.5 py-2 text-center shadow-sm"><p id="stat-res" class="text-sm font-black text-amber-700 tabular-nums leading-none">0</p><p class="text-[9px] font-extrabold uppercase text-neutral-500 mt-1">Reserv.</p></div>
+                    <div class="rounded-2xl bg-white/90 px-2.5 py-2 text-center shadow-sm"><p id="stat-vend" class="text-sm font-black text-[#111827] tabular-nums leading-none">0</p><p class="text-[9px] font-extrabold uppercase text-neutral-500 mt-1">Vendidos</p></div>
+                    <div class="rounded-2xl bg-white/90 px-2.5 py-2 text-center shadow-sm"><p id="stat-pend" class="text-sm font-black text-rose-600 tabular-nums leading-none">0</p><p class="text-[9px] font-extrabold uppercase text-neutral-500 mt-1">Por enviar</p></div>
+                </div>
+
+                <div class="relative">
+                    <svg class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+                    </svg>
+                    <input id="search-input" type="search" autocomplete="off" placeholder="Buscar juego, ID o comprador..." class="w-full h-11 rounded-2xl bg-white pl-10 pr-4 text-sm font-semibold text-[#111827] placeholder:text-neutral-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#111827]/15" />
+                </div>
+
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                    <button type="button" data-filter="ALL" class="admin-filter shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-extrabold transition-all cursor-pointer">Todos</button>
+                    <button type="button" data-filter="RESERVADO" class="admin-filter shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer">Reservados</button>
+                    <button type="button" data-filter="VENDIDO" class="admin-filter shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer">Vendidos</button>
+                    <button type="button" data-filter="POR_ENVIAR" class="admin-filter shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer">Envío pendiente</button>
+                    <button type="button" data-filter="DISPONIBLE" class="admin-filter shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer">Disponibles</button>
+                    <button type="button" data-filter="switch" class="admin-filter shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer">Switch</button>
+                    <button type="button" data-filter="ps4" class="admin-filter shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer">PS4</button>
+                    <button type="button" data-filter="ps3" class="admin-filter shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer">PS3</button>
+                    <button type="button" data-filter="wiiu" class="admin-filter shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer">Wii U</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="relative z-10 -mt-3 flex-1 rounded-t-[30px] bg-white safe-x pt-4 pb-14 shadow-[0_-8px_20px_rgba(0,0,0,0.08)]">
+            <div class="max-w-xl mx-auto px-4 space-y-2.5">
+                <div class="flex items-center justify-between px-1 pb-1">
+                    <p id="results-count" class="text-[11px] font-extrabold text-neutral-400 uppercase tracking-wider">0 productos</p>
+                    <p class="text-[11px] font-semibold text-neutral-400">Toca un juego para desplegar</p>
+                </div>
+                <div id="accordion-list" class="space-y-2.5"></div>
+                <div id="empty-state" class="hidden py-14 text-center space-y-2">
+                    <p class="text-3xl">📦</p>
+                    <p class="text-sm font-extrabold text-[#111827]">No hay juegos en esta vista</p>
+                    <p class="text-xs text-neutral-500">Prueba cambiando el filtro o limpiando el buscador.</p>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <script>
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxxyPwUQVLx11vIjlzUi2DNBAtLAxndVz_bLpELq03EjqIllKhzXA2KmEd1iZBBBfVG/exec';
+        const PIN_STORAGE_KEY = 'vb27_admin_saved_pin';
+
+        let sessionPin = '', inventory = [], expandedId = null, currentFilter = 'ALL', currentSearch = '', savingId = null, toastTimer = null;
+
+        const loginView = document.getElementById('login-view'), appView = document.getElementById('app-view'), loginForm = document.getElementById('login-form');
+        const pinInput = document.getElementById('pin-input'), rememberPinCheckbox = document.getElementById('remember-pin'), loginError = document.getElementById('login-error'), loginSubmitBtn = document.getElementById('login-submit-btn');
+        const accordionList = document.getElementById('accordion-list'), emptyState = document.getElementById('empty-state'), resultsCount = document.getElementById('results-count');
+        const searchInput = document.getElementById('search-input'), refreshBtn = document.getElementById('refresh-btn'), refreshIcon = document.getElementById('refresh-icon'), logoutBtn = document.getElementById('logout-btn');
+        const statDisp = document.getElementById('stat-disp'), statRes = document.getElementById('stat-res'), statVend = document.getElementById('stat-vend'), statPend = document.getElementById('stat-pend');
+        const toastBox = document.getElementById('toast-box'), toastDot = document.getElementById('toast-dot'), toastMsg = document.getElementById('toast-msg');
+
+        function escapeHTML(str) {
+            return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+        }
+        function formatCLP(num) { return '$' + Math.round(Number(num) || 0).toLocaleString('es-CL'); }
+        function consoleLabel(id) { return ({ switch:'SWITCH', ps4:'PS4', ps3:'PS3', wiiu:'WII U' })[String(id||'').toLowerCase()] || String(id||'').toUpperCase(); }
+        function consolePillColor(id) { return ({ switch:'bg-[#E60012] text-white', ps4:'bg-[#0070D1] text-white', ps3:'bg-[#18181B] text-white', wiiu:'bg-[#009AC7] text-white' })[String(id||'').toLowerCase()] || 'bg-neutral-700 text-white'; }
+        function statusBadgeClass(s) { return s === 'VENDIDO' ? 'bg-[#111827] text-white' : s === 'RESERVADO' ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-emerald-100 text-emerald-900 border border-emerald-300'; }
+        function deliveryBadgeClass(d) { return d === 'ENVIADO' ? 'bg-sky-100 text-sky-900 border border-sky-300' : 'bg-neutral-100 text-neutral-700 border border-neutral-300'; }
+
+        function showToast(message, dotClass = 'bg-emerald-400') {
+            if (toastTimer) clearTimeout(toastTimer);
+            toastMsg.textContent = message;
+            toastDot.className = `h-2 w-2 rounded-full shrink-0 ${dotClass}`;
+            toastBox.classList.remove('hidden'); toastBox.classList.add('inline-flex');
+            requestAnimationFrame(() => toastBox.classList.remove('opacity-0', '-translate-y-2'));
+            toastTimer = setTimeout(() => {
+                toastBox.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => { toastBox.classList.add('hidden'); toastBox.classList.remove('inline-flex'); }, 200);
+            }, 2600);
+        }
+
+        async function callBridge(payload) {
+            const response = await fetch(APPS_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+            if (!response.ok) throw new Error('Error de red HTTP ' + response.status);
+            const data = await response.json();
+            if (!data.ok) throw new Error(data.error || 'No se pudo completar la operación.');
+            return data;
+        }
+
+        async function fetchInventory(pinToUse, showSyncToast = false) {
+            refreshIcon.classList.add('animate-spin');
+            try {
+                const data = await callBridge({ pin: pinToUse, action: 'list' });
+                inventory = Array.isArray(data.items) ? data.items : [];
+                sessionPin = pinToUse;
+                updateStats(); renderFilterPills(); renderAccordion();
+                if (showSyncToast) showToast(`Inventario sincronizado (${inventory.length} juegos)`);
+            } finally { refreshIcon.classList.remove('animate-spin'); }
+        }
+
+        async function saveProductCard(cardEl, productId) {
+            if (savingId) return;
+            const payloadItem = {
+                id: productId,
+                status: cardEl.querySelector('[data-field="status"]')?.value || 'DISPONIBLE',
+                delivery: cardEl.querySelector('[data-field="delivery"]')?.value || 'PENDIENTE',
+                buyer: cardEl.querySelector('[data-field="buyer"]')?.value.trim() || '',
+                email: cardEl.querySelector('[data-field="email"]')?.value.trim() || '',
+                profile: cardEl.querySelector('[data-field="profile"]')?.value.trim() || '',
+                phone: cardEl.querySelector('[data-field="phone"]')?.value.trim() || ''
+            };
+            const saveBtn = cardEl.querySelector('[data-save-id]');
+            savingId = productId;
+            if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Guardando en Google Sheets...'; saveBtn.classList.add('opacity-70'); }
+            try {
+                const res = await callBridge({ pin: sessionPin, action: 'update', item: payloadItem });
+                const idx = inventory.findIndex(i => i.id === productId);
+                if (idx >= 0 && res.item) inventory[idx] = { ...inventory[idx], ...res.item };
+                updateStats(); renderAccordion();
+                showToast('Guardado en CATALOGO y VENTAS ✓', 'bg-emerald-400');
+            } catch (err) {
+                showToast(err.message || 'Error al guardar', 'bg-rose-400');
+                if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Actualizar juego'; saveBtn.classList.remove('opacity-70'); }
+            } finally { savingId = null; }
+        }
+
+        function updateStats() {
+            statDisp.textContent = inventory.filter(i => i.status === 'DISPONIBLE').length;
+            statRes.textContent = inventory.filter(i => i.status === 'RESERVADO').length;
+            statVend.textContent = inventory.filter(i => i.status === 'VENDIDO').length;
+            statPend.textContent = inventory.filter(i => (i.status === 'VENDIDO' || i.status === 'RESERVADO') && i.delivery !== 'ENVIADO').length;
+        }
+
+        function renderFilterPills() {
+            document.querySelectorAll('.admin-filter').forEach(btn => {
+                const active = btn.dataset.filter === currentFilter;
+                btn.classList.toggle('bg-[#111827]', active); btn.classList.toggle('text-white', active);
+                btn.classList.toggle('font-extrabold', active); btn.classList.toggle('shadow-sm', active);
+                btn.classList.toggle('bg-white/90', !active); btn.classList.toggle('text-[#111827]', !active);
+            });
+        }
+
+        function getFilteredItems() {
+            const q = currentSearch.trim().toLowerCase();
+            return inventory.filter(item => {
+                if (currentFilter === 'DISPONIBLE' && item.status !== 'DISPONIBLE') return false;
+                if (currentFilter === 'RESERVADO' && item.status !== 'RESERVADO') return false;
+                if (currentFilter === 'VENDIDO' && item.status !== 'VENDIDO') return false;
+                if (currentFilter === 'POR_ENVIAR' && (!(item.status === 'VENDIDO' || item.status === 'RESERVADO') || item.delivery === 'ENVIADO')) return false;
+                if (['switch','ps4','ps3','wiiu'].includes(currentFilter) && item.consoleId !== currentFilter) return false;
+                if (q && !`${item.id} ${item.title} ${item.consoleId} ${item.buyer} ${item.email} ${item.profile} ${item.phone}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+        }
+
+        function buildProductDropdownOptions(selectedProductId) {
+            return inventory.map(p => `<option value="${escapeHTML(p.id)}" ${p.id === selectedProductId ? 'selected' : ''}>${escapeHTML(consoleLabel(p.consoleId))} · ${escapeHTML(p.title)} (${escapeHTML(p.id)})</option>`).join('');
+        }
+
+        function renderAccordion() {
+            const filtered = getFilteredItems();
+            resultsCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'producto' : 'productos'}`;
+            if (!filtered.length) { accordionList.innerHTML = ''; emptyState.classList.remove('hidden'); return; }
+            emptyState.classList.add('hidden');
+            accordionList.innerHTML = filtered.map(p => {
+                const isOpen = expandedId === p.id;
+                const showDeliveryTag = p.status !== 'DISPONIBLE' || p.delivery === 'ENVIADO';
+                return `
+                    <article data-card-id="${escapeHTML(p.id)}" class="rounded-2xl border ${isOpen ? 'border-[#111827] shadow-md' : 'border-neutral-200 shadow-sm'} bg-white overflow-hidden transition-all">
+                        <button type="button" data-toggle-acc="${escapeHTML(p.id)}" class="w-full px-3.5 py-3 flex items-center justify-between gap-2.5 text-left cursor-pointer hover:bg-neutral-50/70 transition-colors">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5 mb-1">
+                                    <span class="rounded-md px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider ${consolePillColor(p.consoleId)}">${escapeHTML(consoleLabel(p.consoleId))}</span>
+                                    <span class="text-[10px] font-bold text-neutral-400 tabular-nums">${escapeHTML(p.id)}</span>
+                                    <span class="text-[11px] font-extrabold text-neutral-500 tabular-nums ml-auto">${formatCLP(p.price)}</span>
+                                </div>
+                                <p class="text-[13px] font-extrabold text-[#111827] leading-snug truncate">${escapeHTML(p.title)}</p>
+                                <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                                    <span class="rounded-full px-2.5 py-0.5 text-[9px] font-extrabold uppercase ${statusBadgeClass(p.status)}">${escapeHTML(p.status)}</span>
+                                    ${showDeliveryTag ? `<span class="rounded-full px-2.5 py-0.5 text-[9px] font-extrabold uppercase ${deliveryBadgeClass(p.delivery)}">${escapeHTML(p.delivery)}</span>` : ''}
+                                    ${p.buyer ? `<span class="text-[10px] font-bold text-neutral-500 truncate max-w-[160px]">· 👤 ${escapeHTML(p.buyer)}</span>` : ''}
+                                </div>
+                            </div>
+                            <span class="h-7 w-7 rounded-full ${isOpen ? 'bg-[#111827] text-white' : 'bg-neutral-100 text-neutral-500'} flex items-center justify-center text-sm font-extrabold shrink-0">${isOpen ? '−' : '+'}</span>
+                        </button>
+                        ${isOpen ? `
+                            <div class="px-3.5 pb-4 pt-3 border-t border-neutral-100 space-y-3 bg-neutral-50/40">
+                                <div><label class="block text-[9px] font-extrabold uppercase tracking-wider text-neutral-400 mb-1">Nombre producto</label><select data-switch-product class="w-full h-10 rounded-xl border border-neutral-200 bg-white px-2.5 text-xs font-extrabold text-[#111827]">${buildProductDropdownOptions(p.id)}</select></div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div><label class="block text-[9px] font-extrabold uppercase tracking-wider text-neutral-400 mb-1">Status</label><select data-field="status" class="w-full h-10 rounded-xl border border-neutral-200 bg-white px-2.5 text-xs font-extrabold text-[#111827]"><option value="DISPONIBLE" ${p.status==='DISPONIBLE'?'selected':''}>DISPONIBLE</option><option value="RESERVADO" ${p.status==='RESERVADO'?'selected':''}>RESERVADO</option><option value="VENDIDO" ${p.status==='VENDIDO'?'selected':''}>VENDIDO</option></select></div>
+                                    <div><label class="block text-[9px] font-extrabold uppercase tracking-wider text-neutral-400 mb-1">Entrega</label><select data-field="delivery" class="w-full h-10 rounded-xl border border-neutral-200 bg-white px-2.5 text-xs font-extrabold text-[#111827]"><option value="PENDIENTE" ${p.delivery==='PENDIENTE'?'selected':''}>PENDIENTE</option><option value="ENVIADO" ${p.delivery==='ENVIADO'?'selected':''}>ENVIADO</option></select></div>
+                                </div>
+                                <div class="pt-1 space-y-2.5">
+                                    <div><label class="block text-[9px] font-extrabold uppercase tracking-wider text-neutral-400 mb-1">Nombre comprador</label><input type="text" data-field="buyer" value="${escapeHTML(p.buyer)}" placeholder="Ej: Francisca Soto" class="w-full h-10 rounded-xl border border-neutral-200 bg-white px-3 text-xs font-semibold text-[#111827]" /></div>
+                                    <div><label class="block text-[9px] font-extrabold uppercase tracking-wider text-neutral-400 mb-1">Correo</label><input type="email" data-field="email" value="${escapeHTML(p.email)}" placeholder="correo@ejemplo.cl" class="w-full h-10 rounded-xl border border-neutral-200 bg-white px-3 text-xs font-semibold text-[#111827]" /></div>
+                                    <div class="grid grid-cols-2 gap-2.5">
+                                        <div><label class="block text-[9px] font-extrabold uppercase tracking-wider text-neutral-400 mb-1">Perfil</label><input type="text" data-field="profile" value="${escapeHTML(p.profile)}" placeholder="@usuario / IG" class="w-full h-10 rounded-xl border border-neutral-200 bg-white px-3 text-xs font-semibold text-[#111827]" /></div>
+                                        <div><label class="block text-[9px] font-extrabold uppercase tracking-wider text-neutral-400 mb-1">Teléfono</label><input type="tel" data-field="phone" value="${escapeHTML(p.phone)}" placeholder="+56 9 ..." class="w-full h-10 rounded-xl border border-neutral-200 bg-white px-3 text-xs font-semibold text-[#111827]" /></div>
+                                    </div>
+                                </div>
+                                ${p.updatedAt ? `<p class="text-[10px] font-semibold text-neutral-400 text-right">Última actualización: ${escapeHTML(p.updatedAt)}</p>` : ''}
+                                <button type="button" data-save-id="${escapeHTML(p.id)}" class="w-full h-11 rounded-full bg-[#FFCC00] hover:bg-[#f2c200] active:scale-[0.98] text-[#111827] text-xs font-extrabold shadow-sm transition-all cursor-pointer">Actualizar juego</button>
+                            </div>
+                        ` : ''}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const typedPin = pinInput.value.trim();
+            if (!typedPin) return;
+            loginError.classList.add('hidden'); loginSubmitBtn.disabled = true; loginSubmitBtn.innerHTML = '<span>Conectando con Google Sheets...</span>';
+            try {
+                await fetchInventory(typedPin, false);
+                if (rememberPinCheckbox.checked) localStorage.setItem(PIN_STORAGE_KEY, typedPin);
+                else localStorage.removeItem(PIN_STORAGE_KEY);
+                loginView.classList.add('hidden'); appView.classList.remove('hidden'); appView.classList.add('flex');
+                showToast(`Bienvenido · ${inventory.length} juegos cargados`);
+            } catch (err) {
+                loginError.textContent = err.message || 'No se pudo conectar con Google Sheets.';
+                loginError.classList.remove('hidden');
+            } finally { loginSubmitBtn.disabled = false; loginSubmitBtn.innerHTML = '<span>Entrar al inventario</span>'; }
+        });
+
+        accordionList.addEventListener('click', (e) => {
+            const toggleBtn = e.target.closest('[data-toggle-acc]');
+            if (toggleBtn) { expandedId = expandedId === toggleBtn.dataset.toggleAcc ? null : toggleBtn.dataset.toggleAcc; renderAccordion(); return; }
+            const saveBtn = e.target.closest('[data-save-id]');
+            if (saveBtn) { const cardEl = saveBtn.closest('[data-card-id]'); if (cardEl) saveProductCard(cardEl, saveBtn.dataset.saveId); }
+        });
+
+        accordionList.addEventListener('change', (e) => {
+            const switchSelect = e.target.closest('[data-switch-product]');
+            if (!switchSelect) return;
+            const newId = switchSelect.value;
+            currentFilter = 'ALL'; currentSearch = ''; searchInput.value = ''; expandedId = newId;
+            renderFilterPills(); renderAccordion();
+            requestAnimationFrame(() => accordionList.querySelector(`[data-card-id="${CSS.escape(newId)}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+        });
+
+        searchInput.addEventListener('input', (e) => { currentSearch = e.target.value; renderAccordion(); });
+        document.querySelectorAll('.admin-filter').forEach(btn => btn.addEventListener('click', () => { currentFilter = btn.dataset.filter; renderFilterPills(); renderAccordion(); }));
+        refreshBtn.addEventListener('click', () => sessionPin && fetchInventory(sessionPin, true).catch(err => showToast(err.message || 'Error al sincronizar', 'bg-rose-400')));
+        logoutBtn.addEventListener('click', () => { localStorage.removeItem(PIN_STORAGE_KEY); sessionPin = ''; inventory = []; pinInput.value = ''; appView.classList.add('hidden'); appView.classList.remove('flex'); loginView.classList.remove('hidden'); });
+
+        (function initSavedSession() {
+            try { const savedPin = localStorage.getItem(PIN_STORAGE_KEY); if (savedPin) { pinInput.value = savedPin; loginForm.requestSubmit(); } } catch (err) {}
+        })();
+    </script>
+</body>
+</html>
